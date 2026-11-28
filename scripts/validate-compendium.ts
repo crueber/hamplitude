@@ -11,6 +11,7 @@ import { join, resolve } from 'node:path'
 import { FLAT, SECTIONS, resolveArticle } from '../src/compendium/taxonomy'
 import { getGroup } from '../src/data'
 import { cardFile, cardHash } from '../src/lib/og-card'
+import { OG_SITE_JSON, readPublicOgHash } from './og-site-hash'
 
 const ROOT = resolve(import.meta.dir, '..')
 const CONTENT = join(ROOT, 'src/compendium/content')
@@ -118,6 +119,9 @@ for (const a of FLAT) {
   const h = cardHash({ title: a.title, summary: a.summary, section: a.section.title, adjacent: a.section.adjacent })
   if (cards[a.path] !== h || !existsSync(join(ROOT, 'public', cardFile(a.path)))) warn(a.path, 'social card missing or out of date (run: bun run cards)')
 }
+const ogSiteFile = join(ROOT, OG_SITE_JSON)
+const ogSiteHash = existsSync(ogSiteFile) ? (JSON.parse(readFileSync(ogSiteFile, 'utf8')) as { hash?: string }).hash : undefined
+if (ogSiteHash !== readPublicOgHash(ROOT)) warn('og.png', 'cache-bust hash is missing or stale (run: bun run brand)')
 
 const total = FLAT.length
 console.log(`\n${checked} article(s) checked, ${errors} error(s), ${warnings} warning(s)`)

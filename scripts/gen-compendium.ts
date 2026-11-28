@@ -11,8 +11,10 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { FLAT } from '../src/compendium/taxonomy'
 import { gitDates } from './git-dates'
+import { writeOgSiteHash } from './og-site-hash'
 
 const ROOT = resolve(import.meta.dir, '..')
+writeOgSiteHash(ROOT)
 const OUT = join(ROOT, 'src/compendium/generated')
 mkdirSync(OUT, { recursive: true })
 

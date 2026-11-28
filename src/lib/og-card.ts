@@ -23,3 +23,10 @@ export function cardHash(c: CardInput): string {
 }
 
 export const cardFile = (articlePath: string) => `og/${articlePath}.jpg`
+
+/** FNV-1a over the bytes of public/og.png, used as the site card's ?v= cache-buster. */
+export function siteOgHash(bytes: Uint8Array): string {
+  let h = 0x811c9dc5
+  for (let i = 0; i < bytes.length; i++) h = Math.imul(h ^ bytes[i], 0x01000193) >>> 0
+  return h.toString(36)
+}

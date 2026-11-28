@@ -161,7 +161,7 @@ bun run build                          # prerenders every page; the page count r
 
 Each compendium article also has its own social card, `public/og/<section>/<sub>/<article>.jpg`, rendered at 2400x1260 (2x a 1200x630 layout) as a high-quality JPEG. After adding an article or changing its
 title, summary or section, run `bun run cards` (incremental, a few seconds) and commit the new JPEG and `src/data/og-cards.json`. Until
-then the page falls back to `og.png` and `bun run validate` prints a warning for it. `public/og.png` is the same 2400x1260 size, as PNG.
+then the page falls back to `og.png` and `bun run validate` prints a warning for it. `public/og.png` is the same 2400x1260 size, as PNG, and is cache-busted with a content hash (`?v=`) the same way the article cards are.
 
 ## Domain, SEO and analytics
 

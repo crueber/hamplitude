@@ -8,11 +8,12 @@ import { FLAT, SECTIONS, getArticle, getSection, getSub } from '@/compendium/tax
 import { articleDates } from '@/compendium/dates'
 import { CARD_SIZE, cardFile, cardHash } from '@/lib/og-card'
 import ogCards from '@/data/og-cards.json'
+import ogSite from '@/data/og-site.json'
 import seoConfig from '../../seo.config.json'
 
 export const SITE_NAME = 'Hamplitude'
 export const SITE_URL: string = __SITE_URL__
-export const OG_IMAGE = `${SITE_URL}/og.png`
+export const OG_IMAGE = `${SITE_URL}/og.png?v=${ogSite.hash}`
 /** The site's one canonical description (home meta description and WebSite JSON-LD); reuse it verbatim elsewhere. */
 export const SITE_DESCRIPTION = 'Understand amateur radio instead of memorizing it: concept-first lessons built from the official FCC question pools, and a free compendium of concept articles.'
 const OG_ALT = 'Hamplitude: do not memorize ham radio, understand it'

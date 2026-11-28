@@ -13,6 +13,7 @@ import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { FLAT } from '../src/compendium/taxonomy'
 import { CARD_LAYOUT, CARD_SIZE, cardFile, cardHash } from '../src/lib/og-card'
+import { writeOgSiteHash } from './og-site-hash'
 
 const onlyCards = process.argv.includes('--cards')
 const allCards = process.argv.includes('--all')
@@ -73,8 +74,10 @@ async function shot(html: string, w: number, h: number, file: string, opts: { tr
   await page.close()
   console.log('wrote public/' + file)
 }
+if (onlyCards) console.log('og.png cache-bust ?v=' + writeOgSiteHash(ROOT))
 if (!onlyCards) {
   await shot(OG, CW, CH, 'og.png', { scale: SCALE })
+  console.log('wrote src/data/og-site.json (?v=' + writeOgSiteHash(ROOT) + ')')
   await shot(ICON(512, 112), 512, 512, 'icon-512.png', { transparent: true })
   await shot(ICON(192, 42), 192, 192, 'icon-192.png', { transparent: true })
   await shot(ICON(180, 0), 180, 180, 'apple-touch-icon.png') // iOS rounds the corners itself
