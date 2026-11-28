@@ -8,7 +8,7 @@ import { ContactEmail } from './ContactEmail'
 import { Seo } from './Seo'
 
 const TELEGRAM_URL = 'https://t.me/+jKyxHkUB_sYyOGQx'
-const KOFI_URL = 'https://ko-fi.com/hamplitude'
+const KOFI_URL = 'https://ko-fi.com/crueber'
 
 export function Layout() {
   useApplyTheme()
