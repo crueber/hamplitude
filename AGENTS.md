@@ -77,7 +77,7 @@ These come from the authoring guides. Read the full guides before writing (**CON
 compendium articles). They are the contract that `bun run validate` enforces.
 
 1. **Concept first, then the answer.** Explain the mechanism so the reader can reason to the result. Exam lessons never contradict the official answer key.
-2. **Concise.** Cut filler. A diagram plus a few crisp sentences beats a page of prose. Articles are roughly 250 to 600 words.
+2. **Concise.** Cut filler. A diagram plus a few crisp sentences beats a page of prose. Articles aim for 350 to 500 words (500 is a soft cap; 750 is a hard stop).
 3. **Show it.** Almost every card or article has a visual or at least a table.
 4. **Be correct or be silent.** People take real exams and build real antennas from this. If you are not certain of a number, regulation, date or product fact, leave it out or say "typically". Recompute calculations with a script. Never invent standards or part numbers.
 5. **Plain voice.** Direct, friendly, no jargon without a one-line definition, no exclamation marks, no "simply".

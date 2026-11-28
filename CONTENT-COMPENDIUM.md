@@ -40,7 +40,7 @@ Markdown works (bold, lists, GFM tables). MDX gotchas from `CONTENT.md` apply (n
 
 | | target | limits |
 |---|---|---|
-| prose | 250-600 words | 120 min, 1100 max (validator); `reference/tables/*` (glossary, formula sheet, band chart...) may run to 3200 |
+| prose | 350-500 words | 120 min, 500 soft cap (warn), 750 hard stop (validator); `reference/tables/*` (glossary, formula sheet, band chart...) may run to 3200 |
 | `##` sections | 2-5 | 2 min, 8 max |
 | visuals | 1-3 | text-only is flagged |
 

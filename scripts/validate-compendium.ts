@@ -52,10 +52,10 @@ for (const a of FLAT) {
   const n = words(prose)
   // reference tables (glossary, formula sheet, band chart...) are legitimately long
   const ref = p.startsWith('reference/tables/')
-  const [hard, soft] = ref ? [3200, 2600] : [1100, 750]
+  const [hard, soft] = ref ? [3200, 2600] : [750, 500]
   if (n < 120) err(p, `only ~${n} words (min 120)`)
-  else if (n > hard) err(p, `~${n} words (max ${hard}, aim 250-600)`)
-  else if (n > soft) warn(p, `~${n} words (aim 250-600; be concise)`)
+  else if (n > hard) err(p, `~${n} words (max ${hard}, aim 350-500)`)
+  else if (n > soft) warn(p, `~${n} words (aim 350-500; be concise)`)
 
   // optional hand-written meta description (see SEO.md): about 120-155 characters, ending cleanly
   if (a.description !== undefined) {
