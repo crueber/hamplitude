@@ -9,7 +9,7 @@ const px = (f: number) => X0 + ((f - F0) / (F1 - F0)) * (X1 - X0)
 // Technician segments by mode: 47 CFR 97.301(e), 97.305(a) and (c), 97.307(f)(10), as of November 2026.
 const RULE: Record<Mode, { name: string; segs: [number, number][]; verdict: string }> = {
   cw: { name: 'CW', segs: [[28.0, 28.5]], verdict: 'CW: anywhere from 28.0 to 28.5 MHz. The plan keeps it near the bottom.' },
-  data: { name: 'data', segs: [[28.0, 28.3]], verdict: 'Data: 28.0 to 28.3 MHz. In the plan, RTTY sits at 28.07 to 28.15 MHz.' },
+  data: { name: 'data', segs: [[28.0, 28.3]], verdict: 'Data: 28.0 to 28.3 MHz. The plan\'s RTTY and data sit at 28.07 to 28.15 MHz.' },
   ssb: { name: 'SSB voice', segs: [[28.3, 28.5]], verdict: 'SSB voice: 28.3 to 28.5 MHz only, the one HF voice segment you get.' },
   fm: { name: 'FM or AM', segs: [], verdict: 'FM and AM: not for a Technician on 10 m. Voice must be SSB.' },
 }
