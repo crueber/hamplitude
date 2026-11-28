@@ -17,7 +17,7 @@ const RULE: Record<Mode, { name: string; segs: [number, number][]; verdict: stri
 // ARRL band plan, 10 m, simplified to the part drawn (the phone segment runs on to 29.3 MHz).
 const PLAN: { a: number; b: number; label: string; kind: Mode | 'beacon' }[] = [
   { a: 28.0, b: 28.07, label: 'CW', kind: 'cw' },
-  { a: 28.07, b: 28.15, label: 'RTTY', kind: 'data' },
+  { a: 28.07, b: 28.15, label: 'data', kind: 'data' },
   { a: 28.15, b: 28.19, label: 'CW', kind: 'cw' },
   { a: 28.2, b: 28.3, label: 'beacons', kind: 'beacon' },
   { a: 28.3, b: 28.6, label: 'phone', kind: 'ssb' },
@@ -67,7 +67,7 @@ export function TenMetersForTechnicians_Modes() {
         <T x={X1} y={172} anchor="end" size={12} color={C.muted}>MHz</T>
 
         <T x={X0} y={192} size={14} bold color={khz ? C.ink : C.bad}>{r.verdict}</T>
-        <T x={X0} y={214} size={12.5} color={C.muted}>Power: up to 200 W PEP on all of 28.0 to 28.5 MHz (97.313(c)(2)).</T>
+        {khz > 0 && <T x={X0} y={214} size={12.5} color={C.muted}>Power: up to 200 W PEP on all of 28.0 to 28.5 MHz (97.313(c)(2)).</T>}
       </Diagram>
       <div style={{ margin: '-6px 0 14px' }}>
         <Choice label="Mode" value={mode} onChange={setMode} options={[{ value: 'cw', label: 'CW' }, { value: 'data', label: 'Data' }, { value: 'ssb', label: 'SSB voice' }, { value: 'fm', label: 'FM or AM' }]} />
