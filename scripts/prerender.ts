@@ -51,7 +51,7 @@ async function one(path: string) {
   const { html, status } = await ssr.render(path)
   const seo = ssr.seoFor(path)
   // an article's opening paragraph makes a far better description than its one-line summary
-  const lead = path.startsWith('/compendium/') ? leads[path.replace('/compendium/', '')] : ''
+  const lead = path.startsWith('/compendium/') && !seo.handWritten ? leads[path.replace('/compendium/', '')] : ''
   if (lead) seo.description = ssr.clip(lead.length >= 80 ? lead : `${seo.description} ${lead}`)
   if (status !== 200 || !html.includes('<h1')) throw new Error(`bad render (status ${status}, ${html.includes('<h1') ? 'has' : 'no'} <h1>)`)
   const out = assemble(seo, html, path)

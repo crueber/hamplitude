@@ -15,6 +15,8 @@ export interface ArticleDef {
   title: string
   /** One line (<= ~100 chars): shown in listings and search results. */
   summary: string
+  /** Optional hand-written meta description (100-160 chars, ends with a full stop); used instead of the clipped opening paragraph. */
+  description?: string
 }
 export interface SubDef {
   slug: string
@@ -36,10 +38,10 @@ export interface SectionDef {
   subs: SubDef[]
 }
 
-/** [slug, title, summary] */
-type A = [string, string, string]
+/** [slug, title, summary] or [slug, title, summary, meta description] */
+type A = [string, string, string] | [string, string, string, string]
 const sub = (slug: string, title: string, blurb: string, articles: A[], note?: string): SubDef => ({
-  slug, title, blurb, ...(note ? { note } : {}), articles: articles.map(([s, t, d]) => ({ slug: s, title: t, summary: d })),
+  slug, title, blurb, ...(note ? { note } : {}), articles: articles.map(([s, t, d, m]) => ({ slug: s, title: t, summary: d, ...(m ? { description: m } : {}) })),
 })
 
 export const SECTIONS: SectionDef[] = [
@@ -374,6 +376,7 @@ export const SECTIONS: SectionDef[] = [
         ['dxing', 'DXing', 'Chasing distant stations.'],
         ['dx-etiquette-and-split', 'DX etiquette and split operation', 'Working a pile-up.'],
         ['contesting', 'Contesting', 'Timed competitions: rules, strategy and scoring.'],
+        ['ten-meters-for-technicians', 'Ten meters for Technicians', 'The one HF band with Technician voice: the rules, what opens it, and the December contest.', 'Technicians may transmit on 28.0 to 28.5 MHz at up to 200 W PEP, with CW, data and SSB voice. Why 10 m opens and closes, and the December contest.'],
         ['awards', 'Awards and certificates', 'DXCC, WAS, WAC and more.'],
         ['logging-software', 'Logging and contest software', 'Keeping track and avoiding dupes.'],
       ]),

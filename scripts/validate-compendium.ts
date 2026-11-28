@@ -57,6 +57,12 @@ for (const a of FLAT) {
   else if (n > hard) err(p, `~${n} words (max ${hard}, aim 250-600)`)
   else if (n > soft) warn(p, `~${n} words (aim 250-600; be concise)`)
 
+  // optional hand-written meta description (see SEO.md): about 120-155 characters, ending cleanly
+  if (a.description !== undefined) {
+    if (a.description.length < 100 || a.description.length > 160) err(p, `description must be 100-160 characters (is ${a.description.length})`)
+    else if (/(…|\.\.\.)$/.test(a.description) || !/[.!?]$/.test(a.description)) err(p, 'description must end with a full stop, not an ellipsis')
+  }
+
   if (/^# /m.test(mdx)) err(p, 'do not use an h1: the page title comes from the taxonomy')
   const h2s = [...mdx.matchAll(/^## (.+)$/gm)].map((m) => m[1])
   if (h2s.length < 2) warn(p, 'fewer than 2 "##" sections')

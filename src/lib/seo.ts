@@ -27,6 +27,8 @@ export interface Seo {
   robots?: string
   type: 'website' | 'article'
   jsonLd: object[]
+  /** true when the description was written by hand, so the prerenderer keeps it */
+  handWritten?: boolean
   /** social card; the site-wide og.png when absent */
   image?: { url: string; alt: string }
 }
@@ -127,11 +129,12 @@ export function seoFor(rawPath: string): Seo {
     const image = cards[a.path] === h ? { url: `${SITE_URL}/${cardFile(a.path)}?v=${h}`, alt: `${a.title}. ${a.summary.replace(/([^.?!])$/, '$1.')} Hamplitude compendium, ${s.title}.` } : undefined
     return {
       title: `${a.title} | Ham radio compendium`,
-      description: clip(a.summary),
+      description: a.description ?? clip(a.summary),
+      ...(a.description && { handWritten: true }),
       path, type: 'article', image,
       jsonLd: [
         {
-          '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.summary, inLanguage: 'en',
+          '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description ?? a.summary, inLanguage: 'en',
           isAccessibleForFree: true, mainEntityOfPage: canonicalUrl(path), url: canonicalUrl(path),
           image: image ? { '@type': 'ImageObject', url: image.url, width: 1200, height: 630, caption: image.alt } : OG_IMAGE,
           ...(dates && { datePublished: dates.published, dateModified: dates.modified }),
