@@ -376,7 +376,7 @@ export const SECTIONS: SectionDef[] = [
         ['dxing', 'DXing', 'Chasing distant stations.'],
         ['dx-etiquette-and-split', 'DX etiquette and split operation', 'Working a pile-up.'],
         ['contesting', 'Contesting', 'Timed competitions: rules, strategy and scoring.'],
-        ['ten-meters-for-technicians', 'Ten meters for Technicians', 'The one HF band with Technician voice: the rules, what opens it, and the December contest.', 'Technicians may transmit on 28.0 to 28.5 MHz at up to 200 W PEP, with CW, data and SSB voice. Why 10 m opens and closes, and the December contest.'],
+        ['ten-meters-for-technicians', 'Ten meters for Technicians', 'The one HF band with Technician voice: the rules, what opens it, and the December contest.', 'Technicians: CW anywhere 28.0-28.5 MHz, data 28.0-28.3, SSB voice 28.3-28.5, at 200 W PEP. Why 10 m opens and closes, and the December contest.'],
         ['awards', 'Awards and certificates', 'DXCC, WAS, WAC and more.'],
         ['logging-software', 'Logging and contest software', 'Keeping track and avoiding dupes.'],
       ]),
