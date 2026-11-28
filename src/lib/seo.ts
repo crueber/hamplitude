@@ -6,7 +6,7 @@ import { LICENSES, POOLS, allGroups, getGroup, isLicense } from '@/data'
 import { getGroupContent } from '@/content'
 import { FLAT, SECTIONS, getArticle, getSection, getSub } from '@/compendium/taxonomy'
 import { articleDates } from '@/compendium/dates'
-import { cardFile, cardHash } from '@/lib/og-card'
+import { CARD_SIZE, cardFile, cardHash } from '@/lib/og-card'
 import ogCards from '@/data/og-cards.json'
 import seoConfig from '../../seo.config.json'
 
@@ -136,7 +136,7 @@ export function seoFor(rawPath: string): Seo {
         {
           '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description ?? a.summary, inLanguage: 'en',
           isAccessibleForFree: true, mainEntityOfPage: canonicalUrl(path), url: canonicalUrl(path),
-          image: image ? { '@type': 'ImageObject', url: image.url, width: 1200, height: 630, caption: image.alt } : OG_IMAGE,
+          image: image ? { '@type': 'ImageObject', url: image.url, width: CARD_SIZE.width, height: CARD_SIZE.height, caption: image.alt } : OG_IMAGE,
           ...(dates && { datePublished: dates.published, dateModified: dates.modified }),
           articleSection: s.title, about: b.title, author, publisher,
         },
@@ -215,7 +215,7 @@ export function headHtml(s: Seo): string {
     s.robots ? tag('robots', s.robots) : tag('robots', 'index, follow, max-image-preview:large, max-snippet:-1'),
     tag('og:type', s.type, 'property'), tag('og:site_name', SITE_NAME, 'property'), tag('og:locale', 'en_US', 'property'),
     tag('og:title', s.title, 'property'), tag('og:description', s.description, 'property'), tag('og:url', url, 'property'),
-    tag('og:image', img.url, 'property'), tag('og:image:width', '1200', 'property'), tag('og:image:height', '630', 'property'),
+    tag('og:image', img.url, 'property'), tag('og:image:width', String(CARD_SIZE.width), 'property'), tag('og:image:height', String(CARD_SIZE.height), 'property'),
     tag('og:image:alt', img.alt, 'property'),
     tag('twitter:card', 'summary_large_image'), tag('twitter:title', s.title), tag('twitter:description', s.description), tag('twitter:image', img.url),
     tag('twitter:image:alt', img.alt),

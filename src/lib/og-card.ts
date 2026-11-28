@@ -2,8 +2,15 @@
  * Per-article social cards (og:image). scripts/make-brand-assets.ts renders public/og/<article path>.jpg and records each
  * card's hash in src/data/og-cards.json. seo.ts uses a card only when its recorded hash matches the article's current title,
  * summary and section, so a new or renamed article falls back to the site-wide og.png until `bun run cards` is re-run.
+ *
+ * Cards are laid out at 1200x630 CSS pixels and captured at 2x (2400x1260) so X and other previews stay sharp on retina.
  */
-export const CARD_VERSION = 1
+export const CARD_VERSION = 2
+
+/** CSS layout size of every social card (and of public/og.png). */
+export const CARD_LAYOUT = { width: 1200, height: 630 } as const
+/** Rendered pixel size: 2x the layout. og:image:width / height and JSON-LD must use these. */
+export const CARD_SIZE = { width: 2400, height: 1260 } as const
 
 export interface CardInput { title: string; summary: string; section: string; adjacent?: boolean }
 

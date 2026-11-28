@@ -159,9 +159,9 @@ bun run build                          # prerenders every page; the page count r
 
 `bun run brand` regenerates `public/og.png` (the social card), the app icons and the favicon from `scripts/make-brand-assets.ts`. Run it whenever the tagline or logo changes, and open `public/og.png` to check that the headline fits.
 
-Each compendium article also has its own social card, `public/og/<section>/<sub>/<article>.jpg`. After adding an article or changing its
+Each compendium article also has its own social card, `public/og/<section>/<sub>/<article>.jpg`, rendered at 2400x1260 (2x a 1200x630 layout) as a high-quality JPEG. After adding an article or changing its
 title, summary or section, run `bun run cards` (incremental, a few seconds) and commit the new JPEG and `src/data/og-cards.json`. Until
-then the page falls back to `og.png` and `bun run validate` prints a warning for it.
+then the page falls back to `og.png` and `bun run validate` prints a warning for it. `public/og.png` is the same 2400x1260 size, as PNG.
 
 ## Domain, SEO and analytics
 
