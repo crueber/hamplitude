@@ -1,9 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { POOLS, isLicense } from '@/data'
+import { POOLS, isLicense, type LicenseId } from '@/data'
 import { getWhy } from '@/content'
 import { Rich } from '@/components/Rich'
 import { longDate } from '@/lib/longDate'
+
+/** A real question id from each pool, for the search hint (checked with scripts/show-group.ts). */
+const EXAMPLE_ID: Record<LicenseId, string> = { technician: 'T5D02', general: 'G5B03', extra: 'E5A01' }
 
 export function Browse() {
   const { license } = useParams()
@@ -20,7 +23,7 @@ export function Browse() {
     <div className="wrap" data-license={license} style={{ maxWidth: 820 }}>
       <div className="page-head">
         <h1>{pool.name} question bank</h1>
-        <p className="meta">All {pool.questions.length} official questions. Search by words or id (e.g. "T5D02").</p>
+        <p className="meta">All {pool.questions.length} official questions. Search by words or id (e.g. "{EXAMPLE_ID[license]}").</p>
         <p>
           Every question in the {pool.name} pool, word for word as the NCVEC Question Pool Committee published it, valid
           {' '}{longDate(pool.valid.from)} to {longDate(pool.valid.to)}. Open a question to see the correct answer, why it is right and a link

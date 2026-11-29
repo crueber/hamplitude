@@ -5,7 +5,7 @@ import { shuffled } from './shuffle'
 
 const byId = (license: LicenseId) => new Map(POOLS[license].questions.map((q) => [q.id, q]))
 
-/** Practise one group: weakest first, mastered last, ties shuffled. */
+/** Practice one group: weakest first, mastered last, ties shuffled. */
 export function groupSession(groupId: string): Question[] {
   const info = getGroup(groupId)
   if (!info) return []

@@ -7,7 +7,7 @@ const LEFT: N[] = [
   { t: 'Volunteer examiners', d: ['Run exam sessions, often', 'hosted by a local club'], c: C.power },
 ]
 const RIGHT: N[] = [
-  { t: 'Nets', d: ['Practise on-air procedure', 'in friendly company'], c: C.resist },
+  { t: 'Nets', d: ['Practice on-air procedure', 'in friendly company'], c: C.resist },
   { t: 'Hamfests', d: ['Swap meets, talks, demos', 'and sometimes exams'], c: C.good },
   { t: 'Online groups', d: ['Forums, video calls and', 'study groups, any hour'], c: C.voltage },
 ]

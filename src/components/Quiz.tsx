@@ -85,7 +85,7 @@ export function Quiz({ license, questions, backTo, backLabel, title, onRestart, 
     return (
       <div className="quiz" data-license={license}>
         <div className="summary">
-          <h2>Nothing to practise yet</h2>
+          <h2>Nothing to practice yet</h2>
           <p>You're all caught up. New cards appear as you learn more lessons.</p>
           <div className="actions"><Link className="btn btn-primary" to={backTo}>{backLabel}</Link></div>
         </div>
@@ -106,7 +106,7 @@ export function Quiz({ license, questions, backTo, backLabel, title, onRestart, 
           </p>
           <p style={{ fontSize: 14, color: 'var(--muted)' }}>{title}</p>
           <div className="actions">
-            {onRestart && <button className="btn btn-primary" onClick={onRestart}>Practise again</button>}
+            {onRestart && <button className="btn btn-primary" onClick={onRestart}>Practice again</button>}
             {extraAction && <Link className="btn btn-primary" to={extraAction.to}>{extraAction.label}</Link>}
             <Link className="btn" to={backTo}>{backLabel}</Link>
           </div>

@@ -193,7 +193,7 @@ export function seoFor(rawPath: string): Seo {
   if (!info || info.license !== lic) return none('Not found')
   if (extra) {
     if (extra !== 'practice' || parts.length > 3) return none('Not found')
-    return { ...none(`Practise ${group}: ${getGroupContent(group)?.title ?? info.group.topics.split(';')[0]}`), description: clip(`Practise all ${info.group.questions.length} ${pool.name} questions in group ${group}, weakest first, with an explanation after every answer.`) }
+    return { ...none(`Practice ${group}: ${getGroupContent(group)?.title ?? info.group.topics.split(';')[0]}`), description: clip(`Practice all ${info.group.questions.length} ${pool.name} questions in group ${group}, weakest first, with an explanation after every answer.`) }
   }
   const c = getGroupContent(group)
   const title = c?.title ?? info.group.topics.split(';')[0]

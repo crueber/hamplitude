@@ -88,7 +88,7 @@ export function LessonPage() {
           ) : (
             <div className="soon-box">
               <h3>Lesson coming soon</h3>
-              <p>The visual lesson for this group is still being written. You can already practise its {info.group.questions.length} questions.</p>
+              <p>The visual lesson for this group is still being written. You can already practice its {info.group.questions.length} questions.</p>
             </div>
           )}
         </div>
@@ -103,8 +103,8 @@ export function LessonPage() {
 
         <div className="lesson-foot" ref={footRef}>
           <h2>Check what stuck</h2>
-          <p>Practise the {info.group.questions.length} pool questions for this group. Answers are shuffled, and every one comes with a one-line "why".</p>
-          <div><Link className="btn btn-primary btn-lg" to={`/${license}/${group}/practice`}>Practise {group} →</Link></div>
+          <p>Practice the {info.group.questions.length} pool questions for this group. Answers are shuffled, and every one comes with a one-line "why".</p>
+          <div><Link className="btn btn-primary btn-lg" to={`/${license}/${group}/practice`}>Practice {group} →</Link></div>
         </div>
         <div className="pager">
           {prev ? <Link className="btn btn-ghost" to={`/${license}/${prev.id}`}>← {prev.id}{getGroupContent(prev.id) ? ` · ${getGroupContent(prev.id)!.title}` : ''}</Link> : <span />}

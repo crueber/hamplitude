@@ -34,7 +34,7 @@ export const isDue = (c: CardState | undefined, now = Date.now()) => !!c && isSe
 export function streakDays(activity: Record<string, number>): number {
   let n = 0
   const d = new Date()
-  // today not yet practised doesn't break the streak
+  // today not yet practiced doesn't break the streak
   if (!activity[dayKey(d)]) d.setDate(d.getDate() - 1)
   while (activity[dayKey(d)]) {
     n++

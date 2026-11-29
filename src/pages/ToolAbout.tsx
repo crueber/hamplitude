@@ -105,7 +105,7 @@ export function PracticeAbout({ license, group }: { license: LicenseId; group: s
   return (
     <>
       <p>
-        Practise all {n} questions in group {group}{title ? ` (${title})` : ''} of the {pool.name} pool. Questions you are still
+        Practice all {n} questions in group {group}{title ? ` (${title})` : ''} of the {pool.name} pool. Questions you are still
         learning come first, then ones you have not seen, then the ones you have mastered, with ties shuffled.
       </p>
       <p>

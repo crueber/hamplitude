@@ -17,7 +17,7 @@ export function GroupPractice() {
   if (!isLicense(license) || !info || info.license !== license) return <Navigate to="/" replace />
   const title = getGroupContent(group!)?.title ?? group!
   return (
-    <ToolPage mounted={mounted} license={license} title={`Practise ${group}: ${title}`} about={`About practising ${group}`}
+    <ToolPage mounted={mounted} license={license} title={`Practice ${group}: ${title}`} about={`About practicing ${group}`}
       tool={<GroupQuiz key={`${group}:${run}`} license={license} group={group!} title={title} onRestart={() => setRun((n) => n + 1)} />}>
       <PracticeAbout license={license} group={group!} />
     </ToolPage>
