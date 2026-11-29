@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { POOLS, isLicense } from '@/data'
 import { getWhy } from '@/content'
 import { Rich } from '@/components/Rich'
+import { longDate } from '@/lib/longDate'
 
 export function Browse() {
   const { license } = useParams()
@@ -20,6 +21,12 @@ export function Browse() {
       <div className="page-head">
         <h1>{pool.name} question bank</h1>
         <p className="meta">All {pool.questions.length} official questions. Search by words or id (e.g. "T5D02").</p>
+        <p>
+          Every question in the {pool.name} pool, word for word as the NCVEC Question Pool Committee published it, valid
+          {' '}{longDate(pool.valid.from)} to {longDate(pool.valid.to)}. Open a question to see the correct answer, why it is right and a link
+          to the lesson that teaches it. The real exam asks {pool.exam.questions} of these, one from each group, and you need {pool.exam.toPass} correct
+          to pass: try a <Link to={`/${license}/exam`}>{pool.name} practice exam</Link>, or work through the <Link to={`/${license}`}>{pool.name} lessons</Link>.
+        </p>
       </div>
       <input className="search" placeholder="Search questions…" value={term} onChange={(e) => setTerm(e.target.value)} autoFocus />
       <div className="qlist">

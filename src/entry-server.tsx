@@ -3,7 +3,7 @@ import { prerender } from 'react-dom/static'
 import { StaticRouterProvider, createStaticHandler, createStaticRouter } from 'react-router-dom'
 import { basename, routes } from './routes'
 
-export { allPages, canonicalUrl, clip, headHtml, seoFor } from './lib/seo'
+export { allPages, appPages, canonicalUrl, clip, headHtml, seoFor } from './lib/seo'
 
 export async function render(path: string): Promise<{ html: string; status: number }> {
   const handler = createStaticHandler(routes, { basename })

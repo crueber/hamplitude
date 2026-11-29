@@ -148,7 +148,17 @@ export function seoFor(rawPath: string): Seo {
 
   // exam material
   const [lic, group, extra] = parts
-  if (['settings'].includes(lic) || (lic === 'browse' && parts.length === 2)) return none(lic === 'browse' ? 'Question bank' : 'Settings')
+  if (lic === 'settings' && parts.length === 1) return { ...none('Settings'), description: 'Hamplitude settings: answer shuffling, rule citations, theme, and exporting, importing or resetting the study progress saved in this browser.' }
+  if (lic === 'browse' && parts.length === 2) {
+    if (!isLicense(group)) return none('Not found')
+    const p = POOLS[group]
+    return {
+      title: `${p.name} question pool: all ${p.questions.length} questions with answers | ${SITE_NAME}`,
+      description: `All ${p.questions.length} questions in the ${p.name} pool (${p.valid.from.slice(0, 4)}-${p.valid.to.slice(0, 4)}), word for word, with answers, explanations and a link to the lesson for each one.`,
+      handWritten: true, path, type: 'website',
+      jsonLd: [breadcrumb([['Home', '/'], [`${p.name} class`, `/${group}`], ['Question pool', path]])],
+    }
+  }
   if (!isLicense(lic)) return none('Not found')
   const pool = POOLS[lic]
   if (!group) {
@@ -166,10 +176,25 @@ export function seoFor(rawPath: string): Seo {
       }, breadcrumb([['Home', '/'], [`${pool.name} class`, `/${lic}`]])],
     }
   }
-  if (group === 'review' || group === 'exam') return none(`${pool.name} ${group === 'exam' ? 'practice exam' : 'review'}`)
+  if (group === 'exam' && !extra) {
+    const groups = allGroups(lic).length
+    return {
+      title: `${pool.name} practice exam: ${pool.exam.questions} questions, ${pool.exam.toPass} to pass | ${SITE_NAME}`,
+      description: `Free ${pool.name} practice exam: ${pool.exam.questions} questions drawn one per group from all ${groups} groups of the ${pool.questions.length}-question pool, scored against the real pass line of ${pool.exam.toPass}.`,
+      handWritten: true, path, type: 'website',
+      jsonLd: [breadcrumb([['Home', '/'], [`${pool.name} class`, `/${lic}`], ['Practice exam', path]])],
+    }
+  }
+  // personal tools (they depend on this browser's saved progress): real pages for people, kept out of the index
+  if (group === 'review' && !extra) {
+    return { ...none(`${pool.name} smart practice`), description: `${pool.name} smart practice: 15 questions picked by spaced repetition, due questions first, then new ones from lessons you have read.` }
+  }
   const info = getGroup(group)
   if (!info || info.license !== lic) return none('Not found')
-  if (extra) return none(`${group} practice`)
+  if (extra) {
+    if (extra !== 'practice' || parts.length > 3) return none('Not found')
+    return { ...none(`Practise ${group}: ${getGroupContent(group)?.title ?? info.group.topics.split(';')[0]}`), description: clip(`Practise all ${info.group.questions.length} ${pool.name} questions in group ${group}, weakest first, with an explanation after every answer.`) }
+  }
   const c = getGroupContent(group)
   const title = c?.title ?? info.group.topics.split(';')[0]
   const blurb = c?.blurb ?? info.group.topics
@@ -193,10 +218,21 @@ export function seoFor(rawPath: string): Seo {
 /** Every URL that should be indexed (prerendered and listed in the sitemap), in a sensible order. */
 export function allPages(): string[] {
   const out = ['/', '/acknowledgements']
-  for (const l of LICENSES) { out.push(`/${l}`); for (const g of allGroups(l)) out.push(`/${l}/${g.id}`) }
+  for (const l of LICENSES) { out.push(`/${l}`); for (const g of allGroups(l)) out.push(`/${l}/${g.id}`); out.push(`/${l}/exam`, `/browse/${l}`) }
   out.push('/compendium')
   for (const s of SECTIONS) { out.push(`/compendium/${s.slug}`); for (const b of s.subs) out.push(`/compendium/${s.slug}/${b.slug}`) }
   for (const a of FLAT) out.push(`/compendium/${a.path}`)
+  return out
+}
+
+/**
+ * App routes that are prerendered as real pages (so they answer HTTP 200 with readable content) but are noindex and
+ * left out of the sitemap: they depend on this browser's saved progress, and per-group practice would only repeat
+ * its lesson page, which is the indexable page for that group.
+ */
+export function appPages(): string[] {
+  const out = ['/settings']
+  for (const l of LICENSES) { out.push(`/${l}/review`); for (const g of allGroups(l)) out.push(`/${l}/${g.id}/practice`) }
   return out
 }
 

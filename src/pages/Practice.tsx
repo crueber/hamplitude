@@ -1,19 +1,26 @@
 import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { useRouteParams } from '@/lib/useRouteParams'
-import { getGroup, isLicense } from '@/data'
+import { POOLS, getGroup, isLicense } from '@/data'
 import { getGroupContent } from '@/content'
 import { groupSession, reviewSession } from '@/lib/sessions'
 import { Quiz } from '@/components/Quiz'
 import { ExamRunner } from '@/components/ExamRunner'
+import { useMounted } from '@/lib/useMounted'
+import { ExamAbout, PracticeAbout, ReviewAbout, ToolPage } from '@/pages/ToolAbout'
 
 export function GroupPractice() {
   const { license, group } = useRouteParams()
   const [run, setRun] = useState(0)
+  const mounted = useMounted()
   const info = group ? getGroup(group) : undefined
   if (!isLicense(license) || !info || info.license !== license) return <Navigate to="/" replace />
+  const title = getGroupContent(group!)?.title ?? group!
   return (
-    <GroupQuiz key={`${group}:${run}`} license={license} group={group!} title={getGroupContent(group!)?.title ?? group!} onRestart={() => setRun((n) => n + 1)} />
+    <ToolPage mounted={mounted} license={license} title={`Practise ${group}: ${title}`} about={`About practising ${group}`}
+      tool={<GroupQuiz key={`${group}:${run}`} license={license} group={group!} title={title} onRestart={() => setRun((n) => n + 1)} />}>
+      <PracticeAbout license={license} group={group!} />
+    </ToolPage>
   )
 }
 
@@ -25,8 +32,14 @@ function GroupQuiz({ license, group, title, onRestart }: { license: 'technician'
 export function Review() {
   const { license } = useRouteParams()
   const [run, setRun] = useState(0)
+  const mounted = useMounted()
   if (!isLicense(license)) return <Navigate to="/" replace />
-  return <ReviewQuiz key={`${license}:${run}`} license={license} onRestart={() => setRun((n) => n + 1)} />
+  return (
+    <ToolPage mounted={mounted} license={license} title={`${POOLS[license].name} smart practice`} about="About smart practice"
+      tool={<ReviewQuiz key={`${license}:${run}`} license={license} onRestart={() => setRun((n) => n + 1)} />}>
+      <ReviewAbout license={license} />
+    </ToolPage>
+  )
 }
 
 function ReviewQuiz({ license, onRestart }: { license: 'technician' | 'general' | 'extra'; onRestart: () => void }) {
@@ -36,6 +49,12 @@ function ReviewQuiz({ license, onRestart }: { license: 'technician' | 'general' 
 
 export function ExamPage() {
   const { license } = useRouteParams()
+  const mounted = useMounted()
   if (!isLicense(license)) return <Navigate to="/" replace />
-  return <ExamRunner key={license} license={license} />
+  return (
+    <ToolPage mounted={mounted} license={license} title={`${POOLS[license].name} practice exam`} about="About this practice exam"
+      tool={<ExamRunner key={license} license={license} />}>
+      <ExamAbout license={license} />
+    </ToolPage>
+  )
 }

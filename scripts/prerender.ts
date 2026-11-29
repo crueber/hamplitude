@@ -2,7 +2,8 @@
  * Static site generation. Runs after `vite build` and `vite build --ssr`:
  * renders every indexable route to dist/<route>/index.html with full content and SEO tags, so crawlers get real
  * pages without running JavaScript, and the browser hydrates them. Also writes sitemap.xml, robots.txt,
- * site.webmanifest, 404.html (the SPA fallback for practice/exam/etc.) and the IndexNow key file.
+ * site.webmanifest, 404.html (the SPA fallback for unknown paths) and the IndexNow key file. App routes (practice exam,
+ * smart practice, group practice, settings) are prerendered too, so every link on the site answers 200.
  */
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -43,6 +44,8 @@ const write = (rel: string, data: string) => {
 
 // ---- pages ----
 const paths: string[] = ssr.allPages()
+// app routes (smart practice, group practice, settings): real 200 pages with a readable intro, but noindex and not in the sitemap
+const appPaths: string[] = ssr.appPages()
 let largest = { path: '', bytes: 0 }
 let total = 0
 const failures: string[] = []
@@ -53,6 +56,8 @@ async function one(path: string) {
   // an article's opening paragraph makes a far better description than its one-line summary
   const lead = path.startsWith('/compendium/') && !seo.handWritten ? leads[path.replace('/compendium/', '')] : ''
   if (lead) seo.description = ssr.clip(lead.length >= 80 ? lead : `${seo.description} ${lead}`)
+  const noindex = /noindex/.test(seo.robots ?? '')
+  if (noindex !== appPaths.includes(path)) throw new Error(noindex ? 'sitemap page is noindex' : 'app page is indexable')
   if (status !== 200 || !html.includes('<h1')) throw new Error(`bad render (status ${status}, ${html.includes('<h1') ? 'has' : 'no'} <h1>)`)
   const out = assemble(seo, html, path)
   write(path === '/' ? 'index.html' : `${path}/index.html`, out)
@@ -61,14 +66,15 @@ async function one(path: string) {
 }
 
 const t0 = Date.now()
-for (let i = 0; i < paths.length; i += 8)
-  await Promise.all(paths.slice(i, i + 8).map((p) => one(p).catch((e) => failures.push(`${p}: ${e instanceof Error ? e.message : e}`))))
+const everything = [...paths, ...appPaths]
+for (let i = 0; i < everything.length; i += 8)
+  await Promise.all(everything.slice(i, i + 8).map((p) => one(p).catch((e) => failures.push(`${p}: ${e instanceof Error ? e.message : e}`))))
 if (failures.length) {
   console.error(`prerender failed for ${failures.length} page(s):\n  ${failures.slice(0, 15).join('\n  ')}`)
   process.exit(1)
 }
 
-// ---- SPA fallback (GitHub Pages serves 404.html for unknown paths): practice, exam, review, settings... ----
+// ---- SPA fallback (GitHub Pages serves 404.html for unknown paths) ----
 write('404.html', assemble(ssr.seoFor('/404'), '', null))
 
 // ---- sitemap, robots, manifest, IndexNow key ----
@@ -87,6 +93,8 @@ function sourcesOf(p: string): string[] {
     return tracked.filter((f) => f.startsWith(prefix) && f.endsWith('.mdx') && existsSync(join(ROOT, f)))
   }
   const [lic, group] = p.split('/').filter(Boolean)
+  if (lic === 'browse') return ['src/pages/Browse.tsx', `src/data/pools/${group}.json`]
+  if (group === 'exam') return ['src/pages/Practice.tsx', 'src/pages/ToolAbout.tsx', 'src/components/ExamRunner.tsx', `src/data/pools/${lic}.json`]
   if (!group) return ['src/pages/License.tsx', `src/data/pools/${lic}.json`]
   return [`src/content/${lic}/${group}.mdx`, `src/content/${lic}/${group}.json`]
 }
@@ -114,6 +122,6 @@ write('site.webmanifest', JSON.stringify({
 if (seoConfig.indexNowKey) write(`${seoConfig.indexNowKey}.txt`, seoConfig.indexNowKey)
 
 const mb = (n: number) => (n / 1e6).toFixed(1)
-console.log(`prerendered ${paths.length} pages in ${((Date.now() - t0) / 1000).toFixed(1)}s (${mb(total)} MB HTML; largest ${largest.path} ${(largest.bytes / 1e3).toFixed(0)} KB)`)
+console.log(`prerendered ${paths.length} indexable + ${appPaths.length} noindex app pages in ${((Date.now() - t0) / 1000).toFixed(1)}s (${mb(total)} MB HTML; largest ${largest.path} ${(largest.bytes / 1e3).toFixed(0)} KB)`)
 console.log(`site: ${site.url}/  (base ${site.base})  ·  wrote 404.html, sitemap.xml (${dated}/${paths.length} dated from git), robots.txt, site.webmanifest`)
 void statSync
