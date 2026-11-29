@@ -26,7 +26,7 @@ export function Layout() {
           <Link to="/" className="logo" aria-label="Hamplitude home">
             <LogoMark /> <span>Ham<b>plitude</b></span>
           </Link>
-          <nav className="nav" aria-label="License classes">
+          <nav className="nav" aria-label="Main">
             {LICENSES.map((l) => (
               <NavLink key={l} to={`/${l}`} data-license={l} className={({ isActive }) => (isActive || pathname.startsWith(`/${l}/`) ? 'active' : '')}>
                 <i className="dot" />{l === 'technician' ? <><span className="full">Technician</span><span className="short">Tech</span></> : POOLS[l].name}
@@ -35,6 +35,7 @@ export function Layout() {
             <NavLink to="/compendium" className={({ isActive }) => `cmp-link${isActive || pathname.startsWith('/compendium') ? ' active' : ''}`}>
               <i className="dot" />Compendium
             </NavLink>
+            <NavLink to="/about" className="nav-about">About</NavLink>
             {streak > 1 && <span className="streak" title="Days in a row you've practiced">🔥 {streak}</span>}
             <button className="icon-btn" onClick={cycleTheme} aria-label={`Theme: ${theme}. Click to change.`} title={`Theme: ${theme}`}>
               <ThemeIcon theme={theme} />
@@ -70,11 +71,11 @@ function Footer() {
           Always check <a href="https://www.ncvec.org" target="_blank" rel="noreferrer">ncvec.org</a> for the pool in effect on your exam date.
         </p>
         <p>
-          <Link to="/settings">Settings &amp; progress</Link> · <Link to="/about">About</Link> · <Link to="/acknowledgements">Acknowledgements</Link> · Progress is saved only in this browser.
+          <Link to="/settings">Settings &amp; progress</Link> · <Link to="/acknowledgements">Acknowledgements</Link> · Progress is saved only in this browser.
           Visits are counted anonymously (no cookies, no personal data).
         </p>
         <div className="credit">
-          <strong>Brought to you by N0ZSY (Chris) and AI; Keep up the Hamplitude!</strong>
+          <strong><Link to="/about">Brought to you by N0ZSY (Chris)</Link> and AI; Keep up the Hamplitude!</strong>
           <span>
             Found something wrong with a question, an explanation or an article?{' '}
             <a href="https://github.com/crueber/hamplitude/issues" target="_blank" rel="noreferrer">Report it on GitHub Issues</a>.

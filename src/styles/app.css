@@ -53,6 +53,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 720px) {
   .nav a .full { display: none; }
   .nav a .short { display: inline; }
+  .nav .nav-about { display: none; }
   .nav .dot { display: none; }
   .logo span { display: none; }
   .nav { gap: 2px; }

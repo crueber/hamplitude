@@ -183,8 +183,6 @@ export function Home() {
           </div>
         </div>
       </section>
-
-      <p className="hm-about">Hamplitude is free and independent. <Link to="/about">About Hamplitude and who makes it</Link></p>
       </div>
     </div>
   )
