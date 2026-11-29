@@ -44,7 +44,7 @@ export function About() {
         <h2 id="abt-why" className="abt-h2">Why I built it</h2>
         <p>
           I'm a visual learner. Non-fiction that is mostly words is hard for me to stay with, and a huge pool of multiple-choice
-          questions is about as words-only as it gets. That frustrated me, most of all while I was studying for my Extra.
+          questions is about as words-only as it gets. That frustrated me, most of all while I've been studying for my Extra.
         </p>
         <p>
           Eventually I got tired of learning the question pools and dug into the ideas behind them instead. That became the{' '}
