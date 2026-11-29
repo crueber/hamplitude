@@ -30,6 +30,7 @@ export const SITE_PROFILES: Profile[] = [
   { label: 'X', handle: '@hamplitudenet', url: 'https://x.com/hamplitudenet' },
   { label: 'Mastodon', handle: '@hamplitude@mastodon.social', url: 'https://mastodon.social/@hamplitude' },
   { label: 'Bluesky', handle: '@hamplitude.bsky.social', url: 'https://bsky.app/profile/hamplitude.bsky.social' },
+  { label: 'Facebook', handle: 'Hamplitude', url: 'https://www.facebook.com/profile.php?id=61595673174526' },
 ]
 
 export const KEYDOWN_LABS_URL = 'https://github.com/keydownlabs'
