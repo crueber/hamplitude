@@ -9,6 +9,8 @@ export interface Profile {
   /** shown after the link, e.g. a handle */
   handle?: string
   url: string
+  /** false for links that do not identify the account, such as a private invite link: shown on the page, left out of sameAs */
+  sameAs?: false
 }
 
 export const AUTHOR_NAME = 'Christopher Rueber'
@@ -25,12 +27,16 @@ export const AUTHOR_PROFILES: Profile[] = [
   { label: 'GitHub Sponsors', handle: 'crueber', url: 'https://github.com/sponsors/crueber' },
 ]
 
-/** Hamplitude's own accounts (Organization.sameAs). */
+/** The Hamplitude Telegram group's invite link (a t.me/+ invite, not a public username), shared with the footer. */
+export const TELEGRAM_URL = 'https://t.me/+jKyxHkUB_sYyOGQx'
+
+/** Hamplitude's own accounts (Organization.sameAs, except entries marked sameAs: false). */
 export const SITE_PROFILES: Profile[] = [
   { label: 'X', handle: '@hamplitudenet', url: 'https://x.com/hamplitudenet' },
   { label: 'Mastodon', handle: '@hamplitude@mastodon.social', url: 'https://mastodon.social/@hamplitude' },
   { label: 'Bluesky', handle: '@hamplitude.bsky.social', url: 'https://bsky.app/profile/hamplitude.bsky.social' },
   { label: 'Facebook', handle: 'Hamplitude', url: 'https://www.facebook.com/profile.php?id=61595673174526' },
+  { label: 'Telegram', handle: 'Hamplitude group', url: TELEGRAM_URL, sameAs: false },
 ]
 
 export const KEYDOWN_LABS_URL = 'https://github.com/keydownlabs'

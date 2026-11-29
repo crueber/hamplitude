@@ -6,8 +6,8 @@ import { useStore } from '@/lib/store'
 import { LogoMark } from './Logo'
 import { ContactEmail } from './ContactEmail'
 import { Seo } from './Seo'
+import { TELEGRAM_URL } from '@/lib/author'
 
-const TELEGRAM_URL = 'https://t.me/+jKyxHkUB_sYyOGQx'
 const KOFI_URL = 'https://ko-fi.com/crueber'
 
 export function Layout() {
@@ -35,7 +35,7 @@ export function Layout() {
             <NavLink to="/compendium" className={({ isActive }) => `cmp-link${isActive || pathname.startsWith('/compendium') ? ' active' : ''}`}>
               <i className="dot" />Compendium
             </NavLink>
-            <NavLink to="/about" className="nav-about">About</NavLink>
+            <NavLink to="/about/" className={({ isActive }) => `nav-about${isActive || pathname.startsWith('/about') ? ' active' : ''}`}>About</NavLink>
             {streak > 1 && <span className="streak" title="Days in a row you've practiced">🔥 {streak}</span>}
             <button className="icon-btn" onClick={cycleTheme} aria-label={`Theme: ${theme}. Click to change.`} title={`Theme: ${theme}`}>
               <ThemeIcon theme={theme} />
@@ -75,7 +75,7 @@ function Footer() {
           Visits are counted anonymously (no cookies, no personal data).
         </p>
         <div className="credit">
-          <strong><Link to="/about">Brought to you by N0ZSY (Chris)</Link> and AI; Keep up the Hamplitude!</strong>
+          <strong><Link to="/about/">Brought to you by N0ZSY (Chris)</Link> and AI; Keep up the Hamplitude!</strong>
           <span>
             Found something wrong with a question, an explanation or an article?{' '}
             <a href="https://github.com/crueber/hamplitude/issues" target="_blank" rel="noreferrer">Report it on GitHub Issues</a>.

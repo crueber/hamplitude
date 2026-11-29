@@ -56,7 +56,7 @@ function breadcrumb(items: [string, string][]): object {
   }
 }
 
-const publisher = { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/`, sameAs: SITE_PROFILES.map((p) => p.url) }
+const publisher = { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/`, sameAs: SITE_PROFILES.filter((p) => p.sameAs !== false).map((p) => p.url) }
 /** The articles' named author: his About page, plus the same profiles that page lists. */
 const author = {
   '@type': 'Person', name: AUTHOR_NAME, alternateName: AUTHOR_CALLSIGN, url: canonicalUrl('/about'), image: `${SITE_URL}/${AUTHOR_PHOTO}`,
