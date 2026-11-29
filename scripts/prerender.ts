@@ -84,6 +84,7 @@ const history = gitDates(ROOT)
 const tracked = history ? [...history.keys()] : []
 function sourcesOf(p: string): string[] {
   if (p === '/') return ['src/pages/Home.tsx', 'src/pages/home-data.ts']
+  if (p === '/about') return ['src/pages/About.tsx', 'src/lib/author.ts']
   if (p === '/acknowledgements') return ['src/pages/Acknowledgements.tsx', 'src/data/contributors.json']
   if (p.startsWith('/compendium')) {
     const rest = p.replace(/^\/compendium\/?/, '')

@@ -1,0 +1,32 @@
+/**
+ * Who makes Hamplitude, in one place: the About page renders these and src/lib/seo.ts builds the author Person and the
+ * publisher Organization from them, so the page and its JSON-LD always list the same name, call sign and profiles.
+ * Every URL here was opened and checked to belong to Christopher or to Hamplitude.
+ */
+export interface Profile {
+  /** shown as the link text */
+  label: string
+  /** shown after the link, e.g. a handle */
+  handle?: string
+  url: string
+}
+
+export const AUTHOR_NAME = 'Christopher Rueber'
+export const AUTHOR_CALLSIGN = 'N0ZSY'
+
+/** Christopher's own profiles (Person.sameAs). */
+export const AUTHOR_PROFILES: Profile[] = [
+  { label: 'GitHub', handle: 'crueber', url: 'https://github.com/crueber' },
+  { label: 'X', handle: '@crueber', url: 'https://x.com/crueber' },
+  { label: 'Ko-fi', handle: 'crueber', url: 'https://ko-fi.com/crueber' },
+  { label: 'GitHub Sponsors', handle: 'crueber', url: 'https://github.com/sponsors/crueber' },
+]
+
+/** Hamplitude's own accounts (Organization.sameAs). */
+export const SITE_PROFILES: Profile[] = [
+  { label: 'X', handle: '@hamplitudenet', url: 'https://x.com/hamplitudenet' },
+  { label: 'Mastodon', handle: '@hamplitude@mastodon.social', url: 'https://mastodon.social/@hamplitude' },
+  { label: 'Bluesky', handle: '@hamplitude.bsky.social', url: 'https://bsky.app/profile/hamplitude.bsky.social' },
+]
+
+export const KEYDOWN_LABS_URL = 'https://github.com/keydownlabs'

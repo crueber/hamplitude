@@ -53,7 +53,7 @@ Other helpers (all under `scripts/`): `show-group.ts`, `find-groups.ts`, `list-v
 ## Repository map
 
 ```
-src/pages/            Home.tsx (+ home-data.ts), License, Lesson, Practice, Browse, Settings, Acknowledgements
+src/pages/            Home.tsx (+ home-data.ts), License, Lesson, Practice, Browse, Settings, About, Acknowledgements
 src/components/       Layout (topbar, footer), WaveBand (hero), Quiz, ExamRunner, Ring, Seo, ...
 src/styles/           tokens.css (colours, type, radii), app.css, home.css (.hm-*), compendium.css (.cmp-*)
 src/routes.tsx        every route; shared by the browser (main.tsx) and the prerenderer (entry-server.tsx)

@@ -10,6 +10,7 @@ import { CARD_SIZE, cardFile, cardHash } from '@/lib/og-card'
 import ogCards from '@/data/og-cards.json'
 import ogSite from '@/data/og-site.json'
 import seoConfig from '../../seo.config.json'
+import { AUTHOR_CALLSIGN, AUTHOR_NAME, AUTHOR_PROFILES, SITE_PROFILES } from '@/lib/author'
 
 export const SITE_NAME = 'Hamplitude'
 export const SITE_URL: string = __SITE_URL__
@@ -55,9 +56,13 @@ function breadcrumb(items: [string, string][]): object {
   }
 }
 
-const publisher = { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` }
-/** The articles' named author (the site has no About page, so his GitHub profile identifies him). */
-const author = { '@type': 'Person', name: 'Christopher Rueber', url: 'https://github.com/crueber', sameAs: ['https://github.com/crueber'] }
+const publisher = { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/`, sameAs: SITE_PROFILES.map((p) => p.url) }
+/** The articles' named author: his About page, plus the same profiles that page lists. */
+const author = {
+  '@type': 'Person', name: AUTHOR_NAME, alternateName: AUTHOR_CALLSIGN, url: canonicalUrl('/about'),
+  identifier: { '@type': 'PropertyValue', propertyID: 'Amateur radio call sign', value: AUTHOR_CALLSIGN },
+  sameAs: AUTHOR_PROFILES.map((p) => p.url),
+}
 const titleCase = (s: string) => s.toLowerCase().replace(/(^|\s|-|\/)([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/\bAnd\b/g, 'and')
 
 export const articleTotal = FLAT.length
@@ -78,6 +83,21 @@ export function seoFor(rawPath: string): Seo {
         description: SITE_DESCRIPTION,
         publisher,
       }],
+    }
+  }
+
+  if (parts[0] === 'about' && parts.length === 1) {
+    return {
+      title: `About: ${AUTHOR_NAME}, ${AUTHOR_CALLSIGN} | ${SITE_NAME}`,
+      description: 'Who makes Hamplitude and why: Christopher Rueber, N0ZSY, built this free ham radio study site from the official FCC exam question pools.',
+      path, type: 'website',
+      jsonLd: [{
+        '@context': 'https://schema.org', '@type': 'AboutPage', name: `About ${SITE_NAME}`, url: canonicalUrl(path), inLanguage: 'en',
+        description: SITE_DESCRIPTION,
+        isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/`, description: SITE_DESCRIPTION, publisher },
+        mainEntity: author,
+      },
+      breadcrumb([['Home', '/'], ['About', '/about']])],
     }
   }
 
@@ -217,7 +237,7 @@ export function seoFor(rawPath: string): Seo {
 
 /** Every URL that should be indexed (prerendered and listed in the sitemap), in a sensible order. */
 export function allPages(): string[] {
-  const out = ['/', '/acknowledgements']
+  const out = ['/', '/about', '/acknowledgements']
   for (const l of LICENSES) { out.push(`/${l}`); for (const g of allGroups(l)) out.push(`/${l}/${g.id}`); out.push(`/${l}/exam`, `/browse/${l}`) }
   out.push('/compendium')
   for (const s of SECTIONS) { out.push(`/compendium/${s.slug}`); for (const b of s.subs) out.push(`/compendium/${s.slug}/${b.slug}`) }
