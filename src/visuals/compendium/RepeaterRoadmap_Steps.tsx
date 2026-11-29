@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { articleHref, resolveArticle } from '@/compendium/taxonomy'
 import { C, Choice, Controls, Diagram, T } from '../kit'
 
 type Auth = 'you' | 'coord' | 'fcc' | 'perm'
@@ -54,7 +55,7 @@ export function RepeaterRoadmap_Steps() {
           const y = y0 + i * pitch
           const on = f === 'all' || s.tags.includes(f)
           return (
-            <Link key={s.t} to={`/compendium/${s.to}`} aria-label={`Step ${i + 1}: ${s.t}`}>
+            <Link key={s.t} to={articleHref(resolveArticle(s.to)?.path ?? s.to)} aria-label={`Step ${i + 1}: ${s.t}`}>
               <g opacity={on ? 1 : 0.28} style={{ cursor: 'pointer' }}>
                 <rect x={8} y={y} width={624} height={50} rx={12} fill={C.fill} stroke={on && f !== 'all' ? AUTH[f as Auth].color : C.fill2} strokeWidth={on && f !== 'all' ? 2.5 : 2} />
                 <circle cx={34} cy={y + 25} r={15} fill={C.fill2} />
