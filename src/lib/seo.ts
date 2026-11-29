@@ -10,7 +10,7 @@ import { CARD_SIZE, cardFile, cardHash } from '@/lib/og-card'
 import ogCards from '@/data/og-cards.json'
 import ogSite from '@/data/og-site.json'
 import seoConfig from '../../seo.config.json'
-import { AUTHOR_CALLSIGN, AUTHOR_NAME, AUTHOR_PROFILES, SITE_PROFILES } from '@/lib/author'
+import { AUTHOR_CALLSIGN, AUTHOR_NAME, AUTHOR_PHOTO, AUTHOR_PROFILES, SITE_PROFILES } from '@/lib/author'
 
 export const SITE_NAME = 'Hamplitude'
 export const SITE_URL: string = __SITE_URL__
@@ -59,7 +59,7 @@ function breadcrumb(items: [string, string][]): object {
 const publisher = { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/`, sameAs: SITE_PROFILES.map((p) => p.url) }
 /** The articles' named author: his About page, plus the same profiles that page lists. */
 const author = {
-  '@type': 'Person', name: AUTHOR_NAME, alternateName: AUTHOR_CALLSIGN, url: canonicalUrl('/about'),
+  '@type': 'Person', name: AUTHOR_NAME, alternateName: AUTHOR_CALLSIGN, url: canonicalUrl('/about'), image: `${SITE_URL}/${AUTHOR_PHOTO}`,
   identifier: { '@type': 'PropertyValue', propertyID: 'Amateur radio call sign', value: AUTHOR_CALLSIGN },
   sameAs: AUTHOR_PROFILES.map((p) => p.url),
 }
@@ -106,7 +106,7 @@ export function seoFor(rawPath: string): Seo {
       title: `Acknowledgements | ${SITE_NAME}`,
       description: clip('The people behind Hamplitude: the family who inspired it, the creators who help bring newcomers into amateur radio, and its open-source contributors.'),
       path, type: 'website',
-      jsonLd: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Acknowledgements', url: canonicalUrl(path), inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/` } },
+      jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Acknowledgements', url: canonicalUrl(path), inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/` } },
         breadcrumb([['Home', '/'], ['Acknowledgements', '/acknowledgements']])],
     }
   }

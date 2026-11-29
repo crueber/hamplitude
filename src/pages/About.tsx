@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
 import { SITE_DESCRIPTION } from '@/lib/seo'
-import { AUTHOR_CALLSIGN, AUTHOR_NAME, AUTHOR_PROFILES, KEYDOWN_LABS_URL, SITE_PROFILES, type Profile } from '@/lib/author'
+import { AUTHOR_CALLSIGN, AUTHOR_NAME, AUTHOR_PHOTO, AUTHOR_PROFILES, KEYDOWN_LABS_URL, SITE_PROFILES, type Profile } from '@/lib/author'
 import { ContactEmail } from '@/components/ContactEmail'
 
 const REPO = 'https://github.com/crueber/hamplitude'
-const PHOTO = `${import.meta.env.BASE_URL}people/n0zsy.jpg`
+const PHOTO = `${import.meta.env.BASE_URL}${AUTHOR_PHOTO}`
 
 function Profiles({ items, label }: { items: Profile[]; label: string }) {
   return (
@@ -75,8 +75,7 @@ export function About() {
         <p>
           Each lesson covers one syllabus group, such as T5D, and every question in that group belongs to one of the lesson's
           concept cards, with a short note on why the right answer is right. Compendium articles go past the exam, and most link back
-          to the syllabus groups they touch. The explanations and diagrams are original. I build Hamplitude with AI assistance,
-          and I review what goes on the site.
+          to the syllabus groups they touch. The explanations and diagrams are original. I build Hamplitude with AI assistance.
         </p>
       </section>
 

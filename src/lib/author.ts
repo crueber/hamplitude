@@ -1,7 +1,7 @@
 /**
  * Who makes Hamplitude, in one place: the About page renders these and src/lib/seo.ts builds the author Person and the
  * publisher Organization from them, so the page and its JSON-LD always list the same name, call sign and profiles.
- * Every URL here was opened and checked to belong to Christopher or to Hamplitude.
+ * Every URL here was checked to belong to Christopher or to Hamplitude (LinkedIn confirmed by Christopher).
  */
 export interface Profile {
   /** shown as the link text */
@@ -13,11 +13,14 @@ export interface Profile {
 
 export const AUTHOR_NAME = 'Christopher Rueber'
 export const AUTHOR_CALLSIGN = 'N0ZSY'
+/** his photo (Gravatar), served from public/ */
+export const AUTHOR_PHOTO = 'people/n0zsy.jpg'
 
 /** Christopher's own profiles (Person.sameAs). */
 export const AUTHOR_PROFILES: Profile[] = [
   { label: 'GitHub', handle: 'crueber', url: 'https://github.com/crueber' },
   { label: 'X', handle: '@crueber', url: 'https://x.com/crueber' },
+  { label: 'LinkedIn', handle: 'cwrueber', url: 'https://www.linkedin.com/in/cwrueber' },
   { label: 'Ko-fi', handle: 'crueber', url: 'https://ko-fi.com/crueber' },
   { label: 'GitHub Sponsors', handle: 'crueber', url: 'https://github.com/sponsors/crueber' },
 ]

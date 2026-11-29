@@ -8,13 +8,13 @@ The site is a single-page app, but every indexable page is **prerendered to stat
 | | |
 |---|---|
 | Real URLs | `/technician/T5D/`, `/compendium/antennas/wire/half-wave-dipole/` (not `#/…`: search engines ignore everything after `#`) |
-| Pages | 521: home, about, acknowledgements, 3 license pages, 120 lessons, the compendium home, 13 sections, 54 subsections, 327 articles |
+| Pages | 527 indexable: home, about, acknowledgements, 3 license pages, 3 practice exams, 3 question banks, 120 lessons, the compendium home, 13 sections, 54 subsections, 327 articles |
 | Per-page head | unique `<title>`, meta description, canonical URL, `robots`, Open Graph + Twitter cards |
-| Descriptions | hand-written where they exist: home (the canonical site description), the 3 license pages, and each lesson's `description` in its JSON (100-160 characters, ends with a full stop, `bun run validate` checks it). An article can add one as an optional fourth field of its taxonomy entry (same 100-160 character rule, checked by `bun run validate`); articles without one still fall back to their opening paragraph, clipped. |
+| Descriptions | hand-written where they exist: home (the canonical site description), About ("Who makes Hamplitude and why: Christopher Rueber, N0ZSY, built this free ham radio study site from the official FCC exam question pools."), the 3 license pages, and each lesson's `description` in its JSON (100-160 characters, ends with a full stop, `bun run validate` checks it). An article can add one as an optional fourth field of its taxonomy entry (same 100-160 character rule, checked by `bun run validate`); articles without one still fall back to their opening paragraph, clipped. |
 | Dates | from git (`scripts/git-dates.ts`): sitemap `<lastmod>` is each page's source file's last commit; articles carry `datePublished` (first commit, or `published:` in frontmatter) and `dateModified` (last commit) in JSON-LD and a visible "Last updated" line. Needs full history: CI checks out with `fetch-depth: 0`, and a shallow clone leaves the dates out. |
 | Social cards | one 2400x1260 (2x) card per article in `public/og/` (`bun run cards`), with a specific `og:image:alt` and matching `og:image:width` / `height`; every other page uses `og.png` at the same size, cache-busted with a content hash (`?v=`) |
-| Author | articles name Christopher Rueber as a `Person` (with his GitHub profile) |
-| Structured data | JSON-LD: `WebSite`, `Course`, `LearningResource` (lessons), `Article` (compendium) and `BreadcrumbList` |
+| Author | articles name Christopher Rueber as a `Person` whose `url` is the About page (`/about/`); his name, call sign, photo and profiles (`sameAs`) live in `src/lib/author.ts`, which the About page also renders, so the two match |
+| Structured data | JSON-LD: `WebSite`, `AboutPage` (About, with the author `Person`), `Course`, `LearningResource` (lessons), `Article` (compendium) and `BreadcrumbList` |
 | Discovery | `sitemap.xml`, `robots.txt`, internal links from the compendium index pages, `site.webmanifest` |
 | Not indexed | practice, review, exam, settings, question bank (`noindex`; they're served by `404.html` as an SPA fallback) |
 | Fast notification | **IndexNow** ping after each deploy (Bing, and through it DuckDuckGo; also Yandex, Naver, Seznam) |
