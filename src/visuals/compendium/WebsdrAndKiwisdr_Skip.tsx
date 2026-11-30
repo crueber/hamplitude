@@ -9,7 +9,7 @@ import { C, Choice, Controls, Diagram, Ln, Readout, Slider, T, fmt } from '../ki
 const R = 6371, H = 300, MI = 1.609344, GW = 30
 const X0 = 72, PX = 524, SPAN = 2500
 const xAt = (mi: number) => X0 + (Math.max(0, Math.min(mi, SPAN)) / SPAN) * PX
-const yG = (x: number) => 172 + 16 * ((x - 334) / 334) ** 2
+const yG = (x: number) => 126 + 16 * ((x - 334) / 334) ** 2
 const yI = (x: number) => yG(x) - 72
 const sec = (e: number) => 1 / Math.cos(Math.asin((R * Math.cos(e)) / (R + H)))
 const hopMi = (e: number) => (2 * R * (Math.PI / 2 - e - Math.asin((R * Math.cos(e)) / (R + H)))) / MI
@@ -32,18 +32,10 @@ function ribbon(top: (x: number) => number, bot: (x: number) => number, a = 20, 
   for (let i = n; i >= 0; i--) { const x = a + ((b - a) * i) / n; p.push(`${x.toFixed(1)},${bot(x).toFixed(1)}`) }
   return `M${p.join('L')}Z`
 }
-const CARDS = [
-  { x: 16, mi: 100, name: '100 mi' },
-  { x: 170, mi: 400, name: '400 mi' },
-  { x: 324, mi: 1200, name: '1,200 mi' },
-  { x: 478, mi: 2200, name: '2,200 mi' },
-]
-const WORDS = {
-  gw: ['ground wave', ''],
-  skip: ['skip zone:', 'silent'],
-  hear: ['hears you', '(skywave)'],
-  closed: ['passes through:', 'band closed'],
-} as const
+const CARDS = [{ id: 'A', mi: 100 }, { id: 'B', mi: 400 }, { id: 'C', mi: 1200 }, { id: 'D', mi: 2200 }]
+// The site lets diagrams scroll sideways on phones; here the receiver status lives in HTML cards, so the drawing may shrink.
+const fit = (el: SVGSVGElement | null) => { if (el) el.style.minWidth = '0' }
+const WORDS = { gw: 'ground wave', skip: 'skip zone: silent', hear: 'hears you (skywave)', closed: 'passes through: band closed' } as const
 type Hear = keyof typeof WORDS
 const COL: Record<Hear, string> = { gw: C.ink, skip: C.bad, hear: C.good, closed: C.bad }
 
@@ -75,9 +67,9 @@ export function WebsdrAndKiwisdr_Skip() {
   const mid = sky.kind === 'skip' ? (xAt(GW) + xAt(sky.mi)) / 2 : 0
   return (
     <>
-      <Diagram w={640} h={308} title={title} caption="Illustrative example, not live data. Ground wave about 30 miles.">
+      <Diagram w={640} h={204} svgRef={fit} title={`${title} ${CARDS.map((c) => `Receiver ${c.id}, ${c.mi} miles: ${WORDS[hear(c.mi)]}.`).join(' ')}`} caption="Illustrative example, not live data. Ground wave about 30 miles.">
         <path d={ribbon((x) => yI(x) - 11, (x) => yI(x) + 11)} fill={C.power} fillOpacity={0.16} stroke={C.power} strokeDasharray="6 5" strokeWidth={2} />
-        <T x={612} y={yI(590) - 22} anchor="end" size={13} bold color={C.power}>ionosphere</T>
+        <T x={620} y={yI(600) - 24} anchor="end" size={16} bold color={C.power}>ionosphere</T>
         <path d={ribbon(yG, (x) => yG(x) + 26, 8, 632)} fill={C.fill} stroke={C.muted} strokeWidth={1.5} />
         {sky.kind === 'skip' && sky.mi > GW && <path d={ribbon((x) => yG(x) - 12, yG, xAt(GW), xAt(sky.mi))} fill={C.bad} fillOpacity={0.2} />}
         {sky.kind === 'none' && <path d={ribbon((x) => yG(x) - 10, yG, xAt(GW), xAt(SPAN))} fill={C.good} fillOpacity={0.16} />}
@@ -86,26 +78,32 @@ export function WebsdrAndKiwisdr_Skip() {
           const x1 = xAt(mi)
           return <Ln key={mi} x1={X0} y1={yG(X0) - 14} x2={x1} y2={yI(x1) + 6} color={C.signal} width={2.5} dash="2 7" />
         })}
-        {sky.kind === 'closed' && <Ln x1={X0} y1={yG(X0) - 16} x2={X0 + 36} y2={48} color={C.bad} width={3} dash="2 7" />}
-        {wide && <T x={mid} y={yG(mid) - 30} anchor="middle" size={12} bold color={C.bad}>skip zone</T>}
-        <T x={20} y={22} size={13} bold color={C.muted}>{`${fmt(f, 3)} MHz; layer returns up to ${fc} MHz straight up`}</T>
-        {sky.kind !== 'skip' && <T x={620} y={22} anchor="end" size={13} bold color={sky.kind === 'closed' ? C.bad : C.good}>{sky.kind === 'closed' ? 'passes through: band closed' : 'no skip zone'}</T>}
+        {sky.kind === 'closed' && <Ln x1={X0} y1={yG(X0) - 16} x2={X0 + 30} y2={14} color={C.bad} width={3} dash="2 7" />}
+        {wide && <T x={mid} y={yG(mid) - 30} anchor="middle" size={16} bold color={C.bad}>skip zone</T>}
+        {sky.kind !== 'skip' && <T x={330} y={20} anchor="middle" size={16} bold color={sky.kind === 'closed' ? C.bad : C.good}>{sky.kind === 'closed' ? 'passes through: band closed' : 'no skip zone'}</T>}
         <Ln x1={X0} y1={yG(X0)} x2={X0} y2={yG(X0) - 18} color={C.ink} width={4} />
-        <T x={X0 - 10} y={yG(X0) - 28} anchor="end" size={13} bold>You</T>
+        <T x={X0 - 10} y={yG(X0) - 26} anchor="end" size={16} bold>You</T>
         {CARDS.map((c) => {
-          const k = hear(c.mi), col = COL[k], [a, b] = WORDS[k], cx = c.x + 73, gx = xAt(c.mi)
+          const col = COL[hear(c.mi)], gx = xAt(c.mi)
           return (
             <g key={c.mi}>
-              <circle cx={gx} cy={yG(gx) - 4} r={5.5} fill={col} stroke={C.bg} strokeWidth={2} />
-              <Ln x1={gx} y1={yG(gx) + 28} x2={cx} y2={232} color={C.muted} width={1.5} dash="3 4" />
-              <rect x={c.x} y={232} width={146} height={64} rx={10} fill={C.fill} stroke={col} strokeWidth={2} />
-              <T x={cx} y={248} anchor="middle" size={13} bold>{c.name}</T>
-              <T x={cx} y={266} anchor="middle" size={12} bold color={col}>{a}</T>
-              <T x={cx} y={282} anchor="middle" size={12} bold color={col}>{b}</T>
+              <circle cx={gx} cy={yG(gx) - 4} r={6.5} fill={col} stroke={C.bg} strokeWidth={2} />
+              <T x={gx} y={yG(gx) + 44} anchor="middle" size={18} bold color={col}>{c.id}</T>
             </g>
           )
         })}
       </Diagram>
+      <div aria-live="polite" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(132px, 1fr))', gap: 10, margin: '-6px 0 20px' }}>
+        {CARDS.map((c) => {
+          const col = COL[hear(c.mi)]
+          return (
+            <div key={c.mi} style={{ border: `2px solid ${col}`, borderRadius: 'var(--r-sm)', background: 'var(--surface-2)', padding: '8px 10px', textAlign: 'center', lineHeight: 1.35 }}>
+              <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--ink)' }}>{`${c.id} · ${c.mi.toLocaleString('en-US')} mi`}</div>
+              <div style={{ fontWeight: 700, fontSize: 13, color: col }}>{WORDS[hear(c.mi)]}</div>
+            </div>
+          )
+        })}
+      </div>
       <Controls>
         <Slider label="Frequency" value={f} min={3} max={30} step={0.5} onChange={(v) => setF(Math.round(v * 2) / 2)} format={(v) => `${fmt(v, 3)} MHz`} color="var(--d-signal)" />
         <div>
