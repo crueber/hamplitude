@@ -424,6 +424,7 @@ export const SECTIONS: SectionDef[] = [
       sub('experimenting', 'Experimenting and technology', 'Where radio meets computing.', [
         ['aredn-mesh', 'AREDN and mesh networks', 'High-speed data on amateur spectrum.'],
         ['sdr-listening', 'SDR listening', 'RTL-SDR and software radios as receivers.'],
+        ['websdr-and-kiwisdr', 'WebSDR and KiwiSDR: hearing your own signal', 'How to hear your own signal on a browser receiver, and why a nearby one may be silent.', 'Hear your own HF signal on a WebSDR or KiwiSDR in a browser. KiwiSDR receivers tune up to 30 MHz, and a receiver inside the skip zone often hears nothing.'],
         ['raspberry-pi-and-arduino', 'Raspberry Pi and Arduino projects', 'Computing for radio.'],
         ['remote-operation', 'Remote stations', 'Operating a station over the internet.'],
       ]),
