@@ -172,6 +172,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lesson { max-width: var(--lesson-w); margin: 0 auto; padding: 8px 20px 40px; }
 .lesson-head { padding: 12px 0 6px; }
 .lesson-head .gid { font-family: var(--font-mono); font-weight: 700; color: var(--lic); font-size: 14px; letter-spacing: 0.04em; }
+.lesson-head h1 .gid { display: block; line-height: 1.6; margin-bottom: 6px; }
 .lesson-head h1 { font-size: clamp(30px, 5vw, 42px); margin: 6px 0 10px; }
 .lesson-head .blurb { font-size: 19px; color: var(--ink-2); margin: 0; }
 .lesson-head .topics { font-size: 13px; color: var(--muted); margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line-strong); }

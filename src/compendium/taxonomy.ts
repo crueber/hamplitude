@@ -256,7 +256,7 @@ export const SECTIONS: SectionDef[] = [
         ['feed-line-loss', 'Feed line loss and velocity factor', 'Attenuation by frequency and electrical length.'],
         ['swr-and-reflections', 'SWR and reflections', 'Standing waves, reflection coefficient and return loss.'],
         ['antenna-tuners', 'Antenna tuners', "What they match and what they don't fix."],
-        ['baluns-and-ununs', 'Baluns and ununs', 'Balanced-unbalanced and impedance transformers.'],
+        ['baluns-and-ununs', 'Baluns and ununs', 'Balanced-unbalanced and impedance transformers.', 'A balun joins a balanced antenna to coax; an unun joins two unbalanced sides. Impedance ratio is the turns ratio squared, so 7:1 turns gives 49:1.'],
         ['common-mode-chokes', 'Common-mode chokes', 'Keeping RF off the outside of the coax.'],
         ['stubs-and-matching-sections', 'Stubs, quarter-wave sections and the gamma match', 'Matching with pieces of transmission line.'],
         ['smith-chart', 'The Smith chart', 'A map of impedance and reflection.'],
@@ -529,7 +529,7 @@ export const SECTIONS: SectionDef[] = [
     blurb: 'Off-grid text and position sharing over an open-source LoRa mesh, plus the mesh-networking ideas behind it.',
     note: 'Meshtastic is not an amateur radio service. Its radios use license-free spectrum by default, so no license is needed, but the rules for that spectrum still apply and give no protection from interference. Amateur rules apply only if someone operates on amateur frequencies.',
     subs: [
-      sub('start', 'Getting started', 'What Meshtastic is, and the rules it operates under.', [
+      sub('start', 'Getting started with Meshtastic', 'What Meshtastic is, and the rules it operates under.', [
         ['what-is-meshtastic', 'What is Meshtastic?', 'An open-source mesh of small LoRa radios that relay text and position messages with no internet or cell service.'],
         ['meshtastic-and-the-rules', 'Meshtastic and the rules', 'License-free spectrum, what that does and does not mean, and what changes on amateur frequencies.'],
       ]),
@@ -549,7 +549,7 @@ export const SECTIONS: SectionDef[] = [
     blurb: 'A LoRa mesh built around fixed node roles and learned routes instead of flooding every message.',
     note: 'MeshCore is not an amateur radio service. Its radios use license-free spectrum by default, so no license is needed, but the rules for that spectrum still apply and give no protection from interference. Amateur rules apply only if someone operates on amateur frequencies.',
     subs: [
-      sub('start', 'Getting started', 'What MeshCore is, and how it differs from Meshtastic.', [
+      sub('start', 'Getting started with MeshCore', 'What MeshCore is, and how it differs from Meshtastic.', [
         ['what-is-meshcore', 'What is MeshCore?', 'A LoRa mesh with fixed roles for companions, repeaters and room servers.'],
         ['meshcore-vs-meshtastic', 'MeshCore and Meshtastic compared', 'Two LoRa meshes that route differently: what each does, and the trade-offs.'],
       ]),

@@ -70,8 +70,7 @@ export function LessonPage() {
       </div>
       <article className="lesson">
         <header className="lesson-head">
-          <span className="gid">{group}</span>
-          <h1>{title}</h1>
+          <h1><span className="gid">{group}</span> {title}</h1>
           {content?.blurb && <p className="blurb">{content.blurb}</p>}
           <div className="lesson-meta">
             <span className="badge">{info.group.questions.length} pool questions</span>
