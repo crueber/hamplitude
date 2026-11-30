@@ -2,7 +2,7 @@ import { WebsdrAndKiwisdr_Skip } from '@/visuals/compendium/WebsdrAndKiwisdr_Ski
 
 ## What it is
 
-An online receiver is a receiver someone has connected to the internet, so you tune it from a web browser. You hear the band from somewhere else, including your own signal. A **WebSDR** and a **KiwiSDR** are the two common kinds of receiver networks. A WebSDR is a software-defined receiver that many people tune at once, each to a different signal. See <Ref to="direct-conversion-and-sdr" /> for the signal chain.
+An **online receiver** is a receiver someone has connected to the internet, so you tune it from a web browser. It lets you hear the band from somewhere else, including your own signal. Two kinds you will meet are WebSDR and KiwiSDR. A **WebSDR** lets many listeners tune one receiver at once, each to a different signal. A **KiwiSDR** is a self-contained HF radio that its owner opens to the public. Both are software-defined radios; the signal chain is in <Ref to="direct-conversion-and-sdr" />.
 
 <Facts items={[
   ['What you need', 'a web browser'],
@@ -13,50 +13,50 @@ An online receiver is a receiver someone has connected to the internet, so you t
 
 ## How do you hear your own signal on one?
 
-Pick a receiver a few hundred to a couple of thousand miles away, tune to your frequency and mode, send a short test with your call sign, and listen. You transmit from your own radio. The page you opened only receives, which is a different job from a <Ref to="sdr-listening">dongle on your own desk</Ref>.
+Pick a receiver a few hundred to a couple of thousand miles away, tune it to your frequency and mode, send a short test with your call sign, and listen. You still transmit from your own radio: the online receiver only listens, unlike the <Ref to="sdr-listening">SDR on your own desk</Ref>.
 
-In the US, transmit only where your license already allows. A Technician transmits on HF only where that license has privileges, for example on 10 m (<Ref to="ten-meters-for-technicians" />). Keep it short. Section 97.111(b) allows a brief transmission to adjust the station, or to establish a contact (as of November 2026). A long test is not that.
-
-Give your call sign. Under 97.119(a) you send your assigned call sign at the end of each communication. During a contact, send it at least every 10 minutes. No station may transmit unidentified communications or signals.
-
-Listen before you send. Operators must cooperate in choosing a channel (97.101(b)). Don't test on a frequency in use, which would interfere (97.101(d)).
-
-<Callout kind="warn" title="In the US, in plain words, not legal advice: check the current text of Part 97">Other countries differ.</Callout>
-
-Work in this order:
-
-1. Choose a receiver on a band you may use, a few hundred miles out or farther.
-2. Listen on your own radio. If the frequency is in use, choose another.
+1. Choose a receiver and a band you may use.
+2. Listen on your own radio first. If the frequency is in use, move.
 3. Tune the online receiver to your frequency and mode.
-4. Send a short test that includes your call sign, such as "N0CALL testing".
-5. Listen on the online receiver for your own signal.
+4. Send a short test with your call sign, such as "N0CALL testing".
+5. Listen for yourself, then stop.
+
+Transmit only where your license already allows. A Technician has HF privileges in only a few places; 10 m is the one with voice, and its segment is in <Ref to="ten-meters-for-technicians" />. In the US, three rules shape the test (as of November 2026):
+
+| Rule | What it means for a test |
+|---|---|
+| 97.111(b) | A one-way test is allowed when it is brief: to adjust the station, or to set up a contact |
+| 97.119(a) | Send your call sign at the end, and at least every 10 minutes; nothing unidentified |
+| 97.101(b), (d) | Cooperate on channels; testing over a contact would interfere |
+
+<Callout kind="warn" title="Plain words, not legal advice">This is a summary of US rules. Check the current text of Part 97 before you transmit. Other countries differ.</Callout>
 
 ## Why can't a nearby receiver hear you?
 
-On HF the nearest skywave lands beyond a silent **skip zone**, so a receiver too close often hears nothing, or only ground wave.
+On HF the nearest skywave comes down beyond a silent **skip zone**, so a receiver too close often hears nothing, or only your ground wave. If that happens, pick a receiver farther out, or try a lower band.
 
 <WebsdrAndKiwisdr_Skip />
 
-Raise the frequency and that first landing moves farther out. Lower it and the landing moves closer. At or below the layer's critical frequency, even a wave sent straight up returns, so there is no skip zone. That steep coverage is <Ref to="nvis">near-vertical incidence skywave</Ref>. Above the highest frequency the layer returns at any angle, the wave passes through and, for skywave, the band is closed.
+Raise the frequency and the first landing moves farther out. Lower it and the landing moves closer. At or below the layer's **critical frequency**, even a wave sent straight up returns, so there is no skip zone; that close coverage is <Ref to="nvis">near-vertical incidence skywave</Ref>. Go higher than the layer returns at even the lowest angle, and the wave passes through: for skywave, the band is closed.
 
-The picture reflects the wave from a mirror about 186 miles (300 km) up. How takeoff angle and layer height set the hop is in <Ref to="skywave-and-skip" />. Ground wave in the picture is about 30 miles (48 km), and that range is illustrative.
+The picture treats the layer as a mirror about 186 miles (300 km) up over a round Earth, and the 30-mile (48 km) ground wave is illustrative. How takeoff angle and layer height set the hop is in <Ref to="skywave-and-skip" />.
 
 ## In practice
 
-- **Check the path first.** Listen on a receiver towards the region you hope to work. Stations from there mean the path is open. The KiwiSDR makers say operators use the radios to hear whether a signal is reaching another country, and to check their audio.
-- **Compare two antennas.** Send the same short test on each, then listen for which one you can hear.
-- **Check audio on headphones.** The stream arrives a little late, and a loudspeaker can feed it back into the microphone.
-- **Compare a quiet site.** A receiver away from your house lets you hear the band without your local noise. See <Ref to="rfi-and-emi" />.
-- **Use automatic reports too.** A network that logs who heard you is a different tool. See <Ref to="spotting-networks" />.
+- **Check the path first.** Listen on a receiver towards the region you hope to work. If you hear stations from there, the path is open.
+- **Compare two antennas.** Send the same short test on each, a minute apart, and listen for which one comes through better.
+- **Check your audio on headphones.** The stream arrives a little late, and a loudspeaker near the microphone can feed it back into your transmission.
+- **Hear a quiet site.** A receiver away from houses shows what the band sounds like without your local noise, which is a useful yardstick when you hunt it down at home.
+- **Use automatic reports too.** Networks that log who decoded you are a different tool; see <Ref to="spotting-networks" />.
 
 <ExamLink groups="G3C T1F" />
 
 <Sources items={[
-  ['WebSDR.org - background information', 'https://www.websdr.org/background.html', 'a WebSDR is a software-defined receiver on the internet that many listeners tune independently'],
-  ['About KiwiSDR radios', 'https://kiwisdr.nz/blogs/news/about-kiwisdr-radios', 'browser access to public receivers, tuning up to 30 MHz, and checking a signal and audio'],
-  ['47 CFR 97.119: Station identification', 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.119', 'call sign at the end and at least every 10 minutes; no unidentified transmissions (as of November 2026)'],
-  ['47 CFR 97.101: General standards', 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.101', 'cooperate in choosing a channel; willful or malicious interference is forbidden (as of November 2026)'],
-  ['47 CFR 97.111: Authorized transmissions', 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.111', 'brief transmissions to adjust the station or to establish a contact (as of November 2026)'],
+  ['WebSDR.org: background information', 'https://www.websdr.org/background.html', 'a WebSDR is an internet-connected software-defined receiver that many listeners tune independently'],
+  ['KiwiSDR NZ: About KiwiSDR radios', 'https://kiwisdr.nz/blogs/news/about-kiwisdr-radios', 'public receivers in a browser, tuning up to 30 MHz, used to check a signal and audio'],
+  ['47 CFR 97.111: Authorized transmissions', 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.111', 'paragraph (b): brief one-way transmissions to adjust a station or establish contact (as of November 2026)'],
+  ['47 CFR 97.119: Station identification', 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.119', 'paragraph (a): call sign at the end and at least every 10 minutes; no unidentified signals (as of November 2026)'],
+  ['47 CFR 97.101: General standards', 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.101', 'paragraphs (b) and (d): cooperate in choosing channels; no willful or malicious interference (as of November 2026)'],
 ]} />
 
 <Related to="sdr-listening skywave-and-skip nvis muf-and-luf rfi-and-emi remote-operation" />

@@ -33,7 +33,7 @@ function ribbon(top: (x: number) => number, bot: (x: number) => number, a = 20, 
   return `M${p.join('L')}Z`
 }
 const CARDS = [
-  { x: 16, mi: 60, name: '60 mi' },
+  { x: 16, mi: 100, name: '100 mi' },
   { x: 170, mi: 400, name: '400 mi' },
   { x: 324, mi: 1200, name: '1,200 mi' },
   { x: 478, mi: 2200, name: '2,200 mi' },
@@ -53,7 +53,7 @@ export function WebsdrAndKiwisdr_Skip() {
   const [layer, setLayer] = useState<'weak' | 'strong'>('weak')
   const fc = layer === 'weak' ? 6 : 10
   const sky = skyOf(f, fc)
-  const miles = sky.kind === 'skip' ? Math.round(sky.mi) : 0
+  const milesTxt = (sky.kind === 'skip' ? Math.round(sky.mi / 10) * 10 : 0).toLocaleString('en-US')
   const hear = (d: number): Hear => {
     if (d <= GW) return 'gw'
     if (sky.kind === 'closed') return 'closed'
@@ -64,7 +64,7 @@ export function WebsdrAndKiwisdr_Skip() {
     ? `At ${fmt(f, 3)} megahertz the layer does not return a skywave, so the band is closed.`
     : sky.kind === 'none'
       ? `At ${fmt(f, 3)} megahertz, at or below the ${fmt(fc, 1)} megahertz critical frequency, every angle returns and there is no skip zone.`
-      : `At ${fmt(f, 3)} megahertz the skip zone ends about ${fmt(miles, 4)} miles out. A nearer receiver hears no skywave.`
+      : `At ${fmt(f, 3)} megahertz the skip zone ends about ${milesTxt} miles out. A nearer receiver hears no skywave.`
   const hop = (mi: number) => {
     const x1 = xAt(mi), xm = (X0 + x1) / 2
     return `${X0},${yG(X0).toFixed(1)} ${xm.toFixed(1)},${(yI(xm) + 10).toFixed(1)} ${x1.toFixed(1)},${yG(x1).toFixed(1)}`
@@ -88,7 +88,8 @@ export function WebsdrAndKiwisdr_Skip() {
         })}
         {sky.kind === 'closed' && <Ln x1={X0} y1={yG(X0) - 16} x2={X0 + 36} y2={48} color={C.bad} width={3} dash="2 7" />}
         {wide && <T x={mid} y={yG(mid) - 30} anchor="middle" size={12} bold color={C.bad}>skip zone</T>}
-        {sky.kind !== 'skip' && <T x={300} y={28} anchor="middle" size={13} bold color={sky.kind === 'closed' ? C.bad : C.good}>{sky.kind === 'closed' ? 'passes through: band closed' : 'no skip zone'}</T>}
+        <T x={20} y={22} size={13} bold color={C.muted}>{`${fmt(f, 3)} MHz; layer returns up to ${fc} MHz straight up`}</T>
+        {sky.kind !== 'skip' && <T x={620} y={22} anchor="end" size={13} bold color={sky.kind === 'closed' ? C.bad : C.good}>{sky.kind === 'closed' ? 'passes through: band closed' : 'no skip zone'}</T>}
         <Ln x1={X0} y1={yG(X0)} x2={X0} y2={yG(X0) - 18} color={C.ink} width={4} />
         <T x={X0 - 10} y={yG(X0) - 28} anchor="end" size={13} bold>You</T>
         {CARDS.map((c) => {
@@ -109,9 +110,9 @@ export function WebsdrAndKiwisdr_Skip() {
         <Slider label="Frequency" value={f} min={3} max={30} step={0.5} onChange={(v) => setF(Math.round(v * 2) / 2)} format={(v) => `${fmt(v, 3)} MHz`} color="var(--d-signal)" />
         <div>
           <span className="ctl-label" style={{ display: 'block', marginBottom: 6 }}>Layer strength</span>
-          <Choice label="Layer strength" value={layer} onChange={setLayer} options={[{ value: 'weak', label: 'Weaker layer' }, { value: 'strong', label: 'Stronger layer' }]} />
+          <Choice label="Layer strength" value={layer} onChange={setLayer} options={[{ value: 'weak', label: 'Weaker (6 MHz)' }, { value: 'strong', label: 'Stronger (10 MHz)' }]} />
         </div>
-        <Readout label="Skip zone ends" value={sky.kind === 'skip' ? fmt(miles, 4) : sky.kind === 'none' ? 'none' : 'band closed'} unit={sky.kind === 'skip' ? ' miles' : undefined} color={sky.kind === 'closed' ? C.bad : sky.kind === 'none' ? C.good : C.signal} />
+        <Readout label={sky.kind === 'skip' ? 'Skip zone, about' : 'Skip zone'} value={sky.kind === 'skip' ? `to ${milesTxt}` : sky.kind === 'none' ? 'none' : 'band closed'} unit={sky.kind === 'skip' ? ' miles' : undefined} color={sky.kind === 'closed' ? C.bad : sky.kind === 'none' ? C.good : C.signal} />
       </Controls>
     </>
   )
