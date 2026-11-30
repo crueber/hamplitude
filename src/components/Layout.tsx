@@ -32,7 +32,7 @@ export function Layout() {
                 <i className="dot" />{l === 'technician' ? <><span className="full">Technician</span><span className="short">Tech</span></> : POOLS[l].name}
               </NavLink>
             ))}
-            <NavLink to="/compendium" className={({ isActive }) => `cmp-link${isActive || pathname.startsWith('/compendium') ? ' active' : ''}`}>
+            <NavLink to="/compendium/" className={({ isActive }) => `cmp-link${isActive || pathname.startsWith('/compendium') ? ' active' : ''}`}>
               <i className="dot" />Compendium
             </NavLink>
             <NavLink to="/about/" className={({ isActive }) => `nav-about${isActive || pathname.startsWith('/about') ? ' active' : ''}`}>About</NavLink>

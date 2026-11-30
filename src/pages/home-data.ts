@@ -44,7 +44,7 @@ export function useLandingData() {
   })
   return {
     feature, featureHref: articleHref(FEATURE_PATH),
-    collSub, collHref: `/compendium/${COLLECTION.section}/${COLLECTION.sub}`, collPicks: collPicks.map(({ path, a }) => ({ href: articleHref(path), title: a.title, summary: a.summary })),
+    collSub, collHref: articleHref(`${COLLECTION.section}/${COLLECTION.sub}`), collPicks: collPicks.map(({ path, a }) => ({ href: articleHref(path), title: a.title, summary: a.summary })),
     sections, licenses,
   }
 }

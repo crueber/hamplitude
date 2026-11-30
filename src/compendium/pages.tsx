@@ -20,9 +20,9 @@ export function CompendiumRoute() {
 
   let body
   if (parts.length === 0) body = <Home />
-  else if (parts.length === 1) body = getSection(parts[0]) ? <SectionPage slug={parts[0]} /> : <Navigate to="/compendium" replace />
-  else if (parts.length === 2) body = getSub(parts[0], parts[1]) ? <SubPage section={parts[0]} sub={parts[1]} /> : <Navigate to="/compendium" replace />
-  else body = getArticle(path) ? <ArticlePage key={path} path={path} /> : <Navigate to="/compendium" replace />
+  else if (parts.length === 1) body = getSection(parts[0]) ? <SectionPage slug={parts[0]} /> : <Navigate to="/compendium/" replace />
+  else if (parts.length === 2) body = getSub(parts[0], parts[1]) ? <SubPage section={parts[0]} sub={parts[1]} /> : <Navigate to="/compendium/" replace />
+  else body = getArticle(path) ? <ArticlePage key={path} path={path} /> : <Navigate to="/compendium/" replace />
 
   return <CompendiumLayout path={path}>{body}</CompendiumLayout>
 }
@@ -38,7 +38,7 @@ function Card({ path, a }: { path: string; a: ArticleDef }) {
 
 function SectionCard({ s }: { s: SectionDef }) {
   return (
-    <Link to={`/compendium/${s.slug}`} className="cmp-sec-card">
+    <Link to={articleHref(s.slug)} className="cmp-sec-card">
       <span className="ico"><SectionIcon name={s.icon} size={22} /></span>
       <strong>{s.title}</strong>
       <p>{s.blurb}</p>
@@ -89,7 +89,7 @@ function SectionPage({ slug }: { slug: string }) {
   const s = getSection(slug)!
   return (
     <div className="cmp-page">
-      <nav className="crumbs"><Link to="/compendium">Compendium</Link> › <span>{s.title}</span></nav>
+      <nav className="crumbs"><Link to="/compendium/">Compendium</Link> › <span>{s.title}</span></nav>
       <header className="cmp-head">
         <span className="ico"><SectionIcon name={s.icon} size={26} /></span>
         <div><h1>{s.title}</h1><p className="lead">{s.blurb}</p></div>
@@ -97,7 +97,7 @@ function SectionPage({ slug }: { slug: string }) {
       {s.adjacent && (s.note || !s.subs.some((b) => b.note)) && <Apart note={s.note} />}
       {s.subs.map((b) => (
         <section key={b.slug}>
-          <h2 className="cmp-h2"><Link to={`/compendium/${s.slug}/${b.slug}`}>{b.title}</Link></h2>
+          <h2 className="cmp-h2"><Link to={articleHref(`${s.slug}/${b.slug}`)}>{b.title}</Link></h2>
           <p className="cmp-sub-blurb">{b.blurb}</p>
           {b.note && <Apart note={b.note} />}
           <div className="cmp-grid">{b.articles.map((a) => <Card key={a.slug} path={`${s.slug}/${b.slug}/${a.slug}`} a={a} />)}</div>
@@ -112,7 +112,7 @@ function SubPage({ section, sub }: { section: string; sub: string }) {
   const b = getSub(section, sub)!
   return (
     <div className="cmp-page">
-      <nav className="crumbs"><Link to="/compendium">Compendium</Link> › <Link to={`/compendium/${s.slug}`}>{s.title}</Link> › <span>{b.title}</span></nav>
+      <nav className="crumbs"><Link to="/compendium/">Compendium</Link> › <Link to={articleHref(s.slug)}>{s.title}</Link> › <span>{b.title}</span></nav>
       <header className="cmp-head">
         <span className="ico"><SectionIcon name={s.icon} size={26} /></span>
         <div><h1>{b.title}</h1><p className="lead">{b.blurb}</p></div>
@@ -139,7 +139,7 @@ function ArticlePage({ path }: { path: string }) {
     <div className="cmp-page with-toc">
       <article className="article">
         <nav className="crumbs">
-          <Link to="/compendium">Compendium</Link> › <Link to={`/compendium/${a.section.slug}`}>{a.section.title}</Link> › <Link to={`/compendium/${a.section.slug}/${a.sub.slug}`}>{a.sub.title}</Link>
+          <Link to="/compendium/">Compendium</Link> › <Link to={articleHref(a.section.slug)}>{a.section.title}</Link> › <Link to={articleHref(`${a.section.slug}/${a.sub.slug}`)}>{a.sub.title}</Link>
         </nav>
         <header className="article-head">
           {a.section.adjacent && <p className="cmp-apart-tag">Not amateur radio</p>}

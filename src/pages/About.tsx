@@ -48,7 +48,7 @@ export function About() {
         </p>
         <p>
           Eventually I got tired of learning the question pools and dug into the ideas behind them instead. That became the{' '}
-          <Link to="/compendium">Compendium</Link>: short, visual articles about how radio works. It is for learning about ham
+          <Link to="/compendium/">Compendium</Link>: short, visual articles about how radio works. It is for learning about ham
           radio, not for learning how to answer multiple-choice tests.
         </p>
       </section>

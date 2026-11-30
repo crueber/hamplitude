@@ -604,4 +604,8 @@ export const neighbours = (path: string) => {
   return { prev: a && a.index > 0 ? FLAT[a.index - 1] : undefined, next: a ? FLAT[a.index + 1] : undefined }
 }
 export const sectionArticleCount = (s: SectionDef) => s.subs.reduce((n, x) => n + x.articles.length, 0)
-export const articleHref = (path: string) => `/compendium/${path}`
+/** Canonical compendium URL with a trailing slash (any ?query or #hash stays after it), so links never hit a redirect. '' is the compendium home. */
+export const articleHref = (path = '') => {
+  const [, base, rest] = /^([^?#]*)(.*)$/.exec(path)!
+  return `/compendium/${base.replace(/^\/+|\/+$/g, '')}/`.replace(/\/\/$/, '/') + rest
+}

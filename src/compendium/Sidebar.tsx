@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { SectionIcon } from './Icons'
 import { Search } from './Search'
 import { hasArticle } from './loader'
@@ -40,7 +40,7 @@ export function Sidebar({ current, onNavigate }: { current: string; onNavigate?:
   return (
     <li key={s.slug} className={s.slug === section ? 'on' : ''}>
       <div className="cmp-row l1">
-        <Link to={`/compendium/${s.slug}`} onClick={onNavigate} className="lbl"><SectionIcon name={s.icon} size={18} /><span>{s.title}</span></Link>
+        <Link to={articleHref(s.slug)} onClick={onNavigate} className="lbl"><SectionIcon name={s.icon} size={18} /><span>{s.title}</span></Link>
         <button className="tog" aria-expanded={sOpen} aria-label={`${sOpen ? 'Collapse' : 'Expand'} ${s.title}`} onClick={() => toggle(s.slug)}><i /></button>
       </div>
       {sOpen && (
@@ -51,7 +51,7 @@ export function Sidebar({ current, onNavigate }: { current: string; onNavigate?:
             return (
               <li key={k}>
                 <div className="cmp-row l2">
-                  <Link to={`/compendium/${k}`} onClick={onNavigate} className="lbl">{b.title}</Link>
+                  <Link to={articleHref(k)} onClick={onNavigate} className="lbl">{b.title}</Link>
                   <button className="tog" aria-expanded={bOpen} aria-label={`${bOpen ? 'Collapse' : 'Expand'} ${b.title}`} onClick={() => toggle(k)}><i /></button>
                 </div>
                 {bOpen && (
@@ -60,9 +60,10 @@ export function Sidebar({ current, onNavigate }: { current: string; onNavigate?:
                       const p = `${k}/${a.slug}`
                       return (
                         <li key={p}>
-                          <NavLink to={articleHref(p)} onClick={onNavigate} className={({ isActive }) => `art${isActive ? ' active' : ''}${hasArticle(p) ? '' : ' soon'}`}>
+                          {/* active from the route's normalised path, so the prerendered /x and the browser's /x/ agree */}
+                          <Link to={articleHref(p)} onClick={onNavigate} aria-current={p === current ? 'page' : undefined} className={`art${p === current ? ' active' : ''}${hasArticle(p) ? '' : ' soon'}`}>
                             {a.title}
-                          </NavLink>
+                          </Link>
                         </li>
                       )
                     })}

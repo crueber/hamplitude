@@ -28,7 +28,7 @@ export function Facts({ items, title = 'Key facts' }: { items: [string, ReactNod
 export function Ref({ to, children }: { to: string; children?: ReactNode }) {
   const a = resolveArticle(to)
   if (!a) return <span className="ref-broken" title={`Unknown article: ${to}`}>{children ?? to}</span>
-  return <Link className="ref" to={`${articleHref(a.path)}/`}>{children ?? a.title}</Link>
+  return <Link className="ref" to={articleHref(a.path)}>{children ?? a.title}</Link>
 }
 
 /** End-of-article links. <Related to="inverted-v baluns-and-ununs" /> */

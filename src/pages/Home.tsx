@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { WaveBand } from '@/components/WaveBand'
 import { Ring } from '@/components/Ring'
 import { SectionIcon } from '@/compendium/Icons'
+import { articleHref } from '@/compendium/taxonomy'
 import { EXAMS_DEK, FEATURE_BLURB, LEAD, LEAD_BOLD, TAGLINE, useLandingData } from './home-data'
 import '@/styles/home.css'
 
@@ -69,7 +70,7 @@ export function Home() {
           <strong>{LEAD_BOLD}</strong> {LEAD}
         </p>
         <div className="hm-actions">
-          <Link className="hm-btn hm-btn-solid" to="/compendium">Open the compendium <span aria-hidden>→</span></Link>
+          <Link className="hm-btn hm-btn-solid" to="/compendium/">Open the compendium <span aria-hidden>→</span></Link>
           <button type="button" className="hm-btn" onClick={studyForExam}>Study for an exam</button>
         </div>
       </header>
@@ -112,7 +113,7 @@ export function Home() {
               <ol className="hm-tiles" aria-label="Compendium sections">
                 {sections.map((s) => (
                   <li key={s.slug}>
-                    <Link to={`/compendium/${s.slug}`} className="hm-tile">
+                    <Link to={articleHref(s.slug)} className="hm-tile">
                       <span className="hm-tile-ico"><SectionIcon name={s.icon} size={22} /></span>
                       <span className="hm-tile-name">{s.title}</span>
                       <span className="hm-tile-n">{s.count} articles</span>
