@@ -1,3 +1,4 @@
+import { siteHref } from '../lib/href'
 /**
  * The compendium's table of contents: the single source of truth for the sidebar, landing pages,
  * breadcrumbs and prev/next. Three levels:  Section  >  Subsection  >  Article.
@@ -605,8 +606,6 @@ export const neighbours = (path: string) => {
   return { prev: a && a.index > 0 ? FLAT[a.index - 1] : undefined, next: a ? FLAT[a.index + 1] : undefined }
 }
 export const sectionArticleCount = (s: SectionDef) => s.subs.reduce((n, x) => n + x.articles.length, 0)
-/** Canonical compendium URL with a trailing slash (any ?query or #hash stays after it), so links never hit a redirect. '' is the compendium home. */
-export const articleHref = (path = '') => {
-  const [, base, rest] = /^([^?#]*)(.*)$/.exec(path)!
-  return `/compendium/${base.replace(/^\/+|\/+$/g, '')}/`.replace(/\/\/$/, '/') + rest
-}
+/** Canonical compendium URL with a trailing slash (any ?query or #hash stays after it), so links never hit a redirect. '' is the compendium home.
+ *  A path that already starts with compendium/ is not prefixed twice (siteHref collapses /compendium/compendium/). */
+export const articleHref = (path = '') => siteHref(`/compendium/${path.replace(/^\/+/, '')}`)

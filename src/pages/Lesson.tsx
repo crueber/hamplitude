@@ -8,6 +8,7 @@ import { mdxComponents } from '@/mdx/components'
 import { update } from '@/lib/store'
 import { examLinks } from '@/compendium/loader'
 import { articleHref, getArticle } from '@/compendium/taxonomy'
+import { classHref, lessonHref, practiceHref } from '@/lib/href'
 
 const lazyCache = new Map<string, ReturnType<typeof lazy>>()
 function lessonComponent(id: string) {
@@ -50,7 +51,7 @@ export function LessonPage() {
     return () => io.disconnect()
   }, [ok, group, Lesson])
 
-  if (!ok) return <Navigate to={isLicense(license) ? `/${license}` : '/'} replace />
+  if (!ok) return <Navigate to={isLicense(license) ? classHref(license) : '/'} replace />
 
   const pool = POOLS[license]
   const content = getGroupContent(group!)
@@ -65,7 +66,7 @@ export function LessonPage() {
     <div data-license={license}>
       <div className="wrap">
         <nav className="crumbs" aria-label="Breadcrumb">
-          <Link to={`/${license}`}>{pool.name}</Link> › <span>{info.sub.id} · {titleCase(info.sub.title)}</span>
+          <Link to={classHref(license)}>{pool.name}</Link> › <span>{info.sub.id} · {titleCase(info.sub.title)}</span>
         </nav>
       </div>
       <article className="lesson">
@@ -103,11 +104,11 @@ export function LessonPage() {
         <div className="lesson-foot" ref={footRef}>
           <h2>Check what stuck</h2>
           <p>Practice the {info.group.questions.length} pool questions for this group. Answers are shuffled, and every one comes with a one-line "why".</p>
-          <div><Link className="btn btn-primary btn-lg" to={`/${license}/${group}/practice`}>Practice {group} →</Link></div>
+          <div><Link className="btn btn-primary btn-lg" to={practiceHref(license, group!)}>Practice {group} →</Link></div>
         </div>
         <div className="pager">
-          {prev ? <Link className="btn btn-ghost" to={`/${license}/${prev.id}`}>← {prev.id}{getGroupContent(prev.id) ? ` · ${getGroupContent(prev.id)!.title}` : ''}</Link> : <span />}
-          {next ? <Link className="btn btn-ghost" to={`/${license}/${next.id}`}>{next.id}{getGroupContent(next.id) ? ` · ${getGroupContent(next.id)!.title}` : ''} →</Link> : <span />}
+          {prev ? <Link className="btn btn-ghost" to={lessonHref(license, prev.id)}>← {prev.id}{getGroupContent(prev.id) ? ` · ${getGroupContent(prev.id)!.title}` : ''}</Link> : <span />}
+          {next ? <Link className="btn btn-ghost" to={lessonHref(license, next.id)}>{next.id}{getGroupContent(next.id) ? ` · ${getGroupContent(next.id)!.title}` : ''} →</Link> : <span />}
         </div>
       </article>
     </div>

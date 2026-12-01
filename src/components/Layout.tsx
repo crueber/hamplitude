@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
+import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { LICENSES, POOLS } from '@/data'
 import { cycleTheme, useApplyTheme } from '@/lib/theme'
 import { streakDays } from '@/lib/srs'
@@ -7,6 +7,7 @@ import { LogoMark } from './Logo'
 import { ContactEmail } from './ContactEmail'
 import { Seo } from './Seo'
 import { TELEGRAM_URL } from '@/lib/author'
+import { classHref, samePath } from '@/lib/href'
 
 const KOFI_URL = 'https://ko-fi.com/crueber'
 
@@ -16,6 +17,9 @@ export function Layout() {
   const activity = useStore((s) => s.activity)
   const streak = streakDays(activity)
   const { pathname } = useLocation()
+  // Active top-nav section, compared without the trailing slash: the prerender renders /technician, the browser sits at /technician/.
+  const under = (root: string) => samePath(pathname, root) || pathname.startsWith(`${root}/`)
+  const navState = (active: boolean, cls = '') => ({ className: [cls, active ? 'active' : ''].filter(Boolean).join(' '), 'aria-current': active ? ('page' as const) : undefined })
   // distraction-free pages: only the real exam routes, never a compendium page that merely ends in /practice
   const focus = /^\/(technician|general|extra)\/(review|exam|[A-Za-z0-9]+\/practice)\/?$/.test(pathname)
 
@@ -28,14 +32,14 @@ export function Layout() {
           </Link>
           <nav className="nav" aria-label="Main">
             {LICENSES.map((l) => (
-              <NavLink key={l} to={`/${l}`} data-license={l} className={({ isActive }) => (isActive || pathname.startsWith(`/${l}/`) ? 'active' : '')}>
+              <Link key={l} to={classHref(l)} data-license={l} {...navState(under(`/${l}`))}>
                 <i className="dot" />{l === 'technician' ? <><span className="full">Technician</span><span className="short">Tech</span></> : POOLS[l].name}
-              </NavLink>
+              </Link>
             ))}
-            <NavLink to="/compendium/" className={({ isActive }) => `cmp-link${isActive || pathname.startsWith('/compendium') ? ' active' : ''}`}>
+            <Link to="/compendium/" {...navState(under('/compendium'), 'cmp-link')}>
               <i className="dot" />Compendium
-            </NavLink>
-            <NavLink to="/about/" className={({ isActive }) => `nav-about${isActive || pathname.startsWith('/about') ? ' active' : ''}`}>About</NavLink>
+            </Link>
+            <Link to="/about/" {...navState(under('/about'), 'nav-about')}>About</Link>
             {streak > 1 && <span className="streak" title="Days in a row you've practiced">🔥 {streak}</span>}
             <button className="icon-btn" onClick={cycleTheme} aria-label={`Theme: ${theme}. Click to change.`} title={`Theme: ${theme}`}>
               <ThemeIcon theme={theme} />
@@ -71,7 +75,7 @@ function Footer() {
           Always check <a href="https://www.ncvec.org" target="_blank" rel="noreferrer">ncvec.org</a> for the pool in effect on your exam date.
         </p>
         <p>
-          <Link to="/settings">Settings &amp; progress</Link> · <Link to="/acknowledgements">Acknowledgements</Link> · Progress is saved only in this browser.
+          <Link to="/settings/">Settings &amp; progress</Link> · <Link to="/acknowledgements/">Acknowledgements</Link> · Progress is saved only in this browser.
           Visits are counted anonymously (no cookies, no personal data).
         </p>
         <div className="credit">

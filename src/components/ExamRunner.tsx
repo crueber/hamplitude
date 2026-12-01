@@ -7,6 +7,7 @@ import { update, type ExamResult } from '@/lib/store'
 import { examSession } from '@/lib/sessions'
 import { QuestionCard } from './QuestionCard'
 import { Rich } from './Rich'
+import { classHref, lessonHref } from '@/lib/href'
 
 const LETTERS = ['A', 'B', 'C', 'D']
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
@@ -57,7 +58,7 @@ export function ExamRunner({ license }: { license: LicenseId }) {
   return (
     <div className="quiz" data-license={license}>
       <div className="quiz-top">
-        <Link className="x" to={`/${license}`} onClick={(e) => { if (answered && !confirm('Leave the exam? Your answers will be lost.')) e.preventDefault() }}>✕ Exit</Link>
+        <Link className="x" to={classHref(license)} onClick={(e) => { if (answered && !confirm('Leave the exam? Your answers will be lost.')) e.preventDefault() }}>✕ Exit</Link>
         <div className="quiz-bar"><i style={{ width: `${(answered / qs.length) * 100}%` }} /></div>
         <span className="quiz-count">{answered}/{qs.length} answered</span>
         <span className="timer">{mmss(elapsed)}</span>
@@ -124,7 +125,7 @@ function ExamResultView({ license, result, qs, answers, onRetry }: { license: Li
         </div>
         <div className="actions">
           <button className="btn btn-primary" onClick={onRetry}>New exam</button>
-          <Link className="btn" to={`/${license}`}>Back to lessons</Link>
+          <Link className="btn" to={classHref(license)}>Back to lessons</Link>
         </div>
       </div>
       {missed.length > 0 && (
@@ -142,7 +143,7 @@ function ExamResultView({ license, result, qs, answers, onRetry }: { license: Li
                   <p className="a">{mine == null ? 'Unanswered.' : <>You: {LETTERS[mine]}. {q.choices[mine]}</>}</p>
                   <p className="a"><b>Answer: {q.choices[q.answer]}</b></p>
                   {why && <p className="a"><Rich text={why.why} /></p>}
-                  <Link to={`/${license}/${q.group}${why?.concept ? `#${why.concept}` : ''}`} style={{ fontSize: 14, fontWeight: 650 }}>
+                  <Link to={lessonHref(license, q.group, why?.concept)} style={{ fontSize: 14, fontWeight: 650 }}>
                     Lesson: {getGroupContent(q.group)?.title ?? info?.group.id} →
                   </Link>
                 </div>

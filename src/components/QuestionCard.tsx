@@ -5,6 +5,7 @@ import { getWhy } from '@/content'
 import { choiceOrder } from '@/lib/shuffle'
 import { useStore } from '@/lib/store'
 import { Rich } from './Rich'
+import { lessonHref } from '@/lib/href'
 
 const LETTERS = ['A', 'B', 'C', 'D']
 
@@ -89,7 +90,7 @@ function Feedback({ question: q, correct, order }: { question: Question; correct
       ) : (
         correct && <p className="why">Right on.</p>
       )}
-      <Link className="learn" to={`/${license}/${q.group}${why?.concept ? `#${why.concept}` : ''}`}>
+      <Link className="learn" to={lessonHref(license, q.group, why?.concept)}>
         Review the concept →
       </Link>
     </div>

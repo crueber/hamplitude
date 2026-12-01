@@ -6,6 +6,7 @@ import { useStore } from '@/lib/store'
 import { allGroupStats, licenseStats, pct } from '@/lib/stats'
 import { dueCount } from '@/lib/sessions'
 import { Ring } from '@/components/Ring'
+import { browseHref, examHref, lessonHref, reviewHref } from '@/lib/href'
 
 const titleCase = (s: string) => s.toLowerCase().replace(/(^|\s|-|\/)([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/\bAnd\b/g, 'and')
 
@@ -35,11 +36,11 @@ export function LicensePage() {
           </div>
         </div>
         <div className="actions">
-          <Link className="btn btn-primary" to={`/${license}/review`}>
+          <Link className="btn btn-primary" to={reviewHref(license)}>
             {due > 0 ? `Review ${due} due` : 'Smart practice'}
           </Link>
-          <Link className="btn" to={`/${license}/exam`}>Practice exam</Link>
-          <Link className="btn btn-ghost" to={`/browse/${license}`}>Browse all questions</Link>
+          <Link className="btn" to={examHref(license)}>Practice exam</Link>
+          <Link className="btn btn-ghost" to={browseHref(license)}>Browse all questions</Link>
         </div>
         {mine.length > 0 && (
           <div className="history" aria-label="Recent exams">
@@ -64,7 +65,7 @@ export function LicensePage() {
               const c = getGroupContent(g.id)
               const stat = gs.get(g.id)!
               return (
-                <Link key={g.id} to={`/${license}/${g.id}`} className="group-card">
+                <Link key={g.id} to={lessonHref(license, g.id)} className="group-card">
                   <div className="gid">
                     <span>{g.id}</span>
                     {read[g.id] ? <span title="Lesson read">✓ read</span> : !hasLesson(g.id) ? <span className="soon">soon</span> : null}

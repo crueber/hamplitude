@@ -4,6 +4,7 @@ import { POOLS, isLicense, type LicenseId } from '@/data'
 import { getWhy } from '@/content'
 import { Rich } from '@/components/Rich'
 import { longDate } from '@/lib/longDate'
+import { classHref, examHref, lessonHref } from '@/lib/href'
 
 /** A real question id from each pool, for the search hint (checked with scripts/show-group.ts). */
 const EXAMPLE_ID: Record<LicenseId, string> = { technician: 'T5D02', general: 'G5B03', extra: 'E5A01' }
@@ -28,7 +29,7 @@ export function Browse() {
           Every question in the {pool.name} pool, word for word as the NCVEC Question Pool Committee published it, valid
           {' '}{longDate(pool.valid.from)} to {longDate(pool.valid.to)}. Open a question to see the correct answer, why it is right and a link
           to the lesson that teaches it. The real exam asks {pool.exam.questions} of these, one from each group, and you need {pool.exam.toPass} correct
-          to pass: try a <Link to={`/${license}/exam`}>{pool.name} practice exam</Link>, or work through the <Link to={`/${license}`}>{pool.name} lessons</Link>.
+          to pass: try a <Link to={examHref(license)}>{pool.name} practice exam</Link>, or work through the <Link to={classHref(license)}>{pool.name} lessons</Link>.
         </p>
       </div>
       <input className="search" placeholder="Search questions…" value={term} onChange={(e) => setTerm(e.target.value)} autoFocus />
@@ -47,7 +48,7 @@ export function Browse() {
                   </div>
                 ))}
                 {why && <p style={{ marginTop: 8, color: 'var(--ink-2)' }}><Rich text={why.why} /></p>}
-                <Link to={`/${license}/${q.group}`} style={{ fontSize: 14 }}>Lesson {q.group} →</Link>
+                <Link to={lessonHref(license, q.group)} style={{ fontSize: 14 }}>Lesson {q.group} →</Link>
               </div>
             </details>
           )

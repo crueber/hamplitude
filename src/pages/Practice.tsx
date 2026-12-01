@@ -8,6 +8,7 @@ import { Quiz } from '@/components/Quiz'
 import { ExamRunner } from '@/components/ExamRunner'
 import { useMounted } from '@/lib/useMounted'
 import { ExamAbout, PracticeAbout, ReviewAbout, ToolPage } from '@/pages/ToolAbout'
+import { classHref, lessonHref } from '@/lib/href'
 
 export function GroupPractice() {
   const { license, group } = useRouteParams()
@@ -26,7 +27,7 @@ export function GroupPractice() {
 
 function GroupQuiz({ license, group, title, onRestart }: { license: 'technician' | 'general' | 'extra'; group: string; title: string; onRestart: () => void }) {
   const [qs] = useState(() => groupSession(group))
-  return <Quiz license={license} questions={qs} backTo={`/${license}/${group}`} backLabel="Back to lesson" title={`${group} · ${title}`} onRestart={onRestart} extraAction={{ to: `/${license}`, label: 'All lessons' }} />
+  return <Quiz license={license} questions={qs} backTo={lessonHref(license, group)} backLabel="Back to lesson" title={`${group} · ${title}`} onRestart={onRestart} extraAction={{ to: classHref(license), label: 'All lessons' }} />
 }
 
 export function Review() {
@@ -44,7 +45,7 @@ export function Review() {
 
 function ReviewQuiz({ license, onRestart }: { license: 'technician' | 'general' | 'extra'; onRestart: () => void }) {
   const [qs] = useState(() => reviewSession(license))
-  return <Quiz license={license} questions={qs} backTo={`/${license}`} backLabel="All lessons" title="Daily review" onRestart={onRestart} />
+  return <Quiz license={license} questions={qs} backTo={classHref(license)} backLabel="All lessons" title="Daily review" onRestart={onRestart} />
 }
 
 export function ExamPage() {

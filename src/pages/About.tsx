@@ -127,7 +127,7 @@ export function About() {
       </section>
 
       <p className="abt-sign-off">73, <span>Chris, {AUTHOR_CALLSIGN}</span></p>
-      <p className="abt-back"><Link to="/acknowledgements">Acknowledgements</Link> · <Link to="/">← Back to Hamplitude</Link></p>
+      <p className="abt-back"><Link to="/acknowledgements/">Acknowledgements</Link> · <Link to="/">← Back to Hamplitude</Link></p>
     </div>
   )
 }

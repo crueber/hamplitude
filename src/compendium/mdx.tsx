@@ -4,6 +4,7 @@ import { getGroup } from '@/data'
 import { getGroupContent } from '@/content'
 import { mdxComponents } from '@/mdx/components'
 import { articleHref, resolveArticle } from './taxonomy'
+import { lessonHref } from '@/lib/href'
 
 /**
  * Components available in every compendium article without importing (on top of the lesson components
@@ -78,7 +79,7 @@ export function ExamLink({ groups }: { groups: string }) {
       <strong>On the exam</strong>
       <span>This idea is tested in</span>
       {items.map(({ g, info }) => (
-        <Link key={g} to={`/${info!.license}/${g}`} data-license={info!.license} className="exam-chip">
+        <Link key={g} to={lessonHref(info!.license, g)} data-license={info!.license} className="exam-chip">
           <i className="dot" />{g}{getGroupContent(g)?.title ? ` · ${getGroupContent(g)!.title}` : ''}
         </Link>
       ))}

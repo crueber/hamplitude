@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom'
 import { POOLS, allGroups, getGroup, type LicenseId } from '@/data'
 import { getGroupContent } from '@/content'
 import { longDate } from '@/lib/longDate'
+import { browseHref, classHref, examHref, lessonHref, reviewHref } from '@/lib/href'
 
 const titleCase = (s: string) => s.toLowerCase().replace(/(^|\s|-|\/)([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/\bAnd\b/g, 'and').replace(/\bRf\b/g, 'RF')
 
@@ -50,7 +51,7 @@ export function ExamAbout({ license }: { license: LicenseId }) {
       <p>
         A timer runs while you work. Flag a question to come back to it, jump to any question from the number strip, and submit when
         you are ready. Your score comes with a breakdown by subelement, and every question you missed is listed with the correct
-        answer, its explanation and a link to its lesson. Missed questions also come back in <Link to={`/${license}/review`}>smart practice</Link>.
+        answer, its explanation and a link to its lesson. Missed questions also come back in <Link to={reviewHref(license)}>smart practice</Link>.
       </p>
       <h2 style={{ fontSize: 20, margin: '24px 0 8px' }}>What the {pool.name} exam covers</h2>
       <p>One question per group means each subelement is worth exactly as many questions as it has groups:</p>
@@ -69,8 +70,8 @@ export function ExamAbout({ license }: { license: LicenseId }) {
         </li>
       </ul>
       <p>
-        New to the material? Start with the <Link to={`/${license}`}>{pool.name} lessons</Link>, or{' '}
-        <Link to={`/browse/${license}`}>browse all {pool.questions.length} questions</Link> with their answers. Progress is saved only in this browser; there is no sign-up.
+        New to the material? Start with the <Link to={classHref(license)}>{pool.name} lessons</Link>, or{' '}
+        <Link to={browseHref(license)}>browse all {pool.questions.length} questions</Link> with their answers. Progress is saved only in this browser; there is no sign-up.
       </p>
     </>
   )
@@ -90,8 +91,8 @@ export function ReviewAbout({ license }: { license: LicenseId }) {
         schedule, so a session a day keeps the whole {pool.questions.length}-question pool fresh. Progress is saved only in this browser.
       </p>
       <p>
-        Prefer a full run? Take the <Link to={`/${license}/exam`}>{pool.name} practice exam</Link>, or go back to the{' '}
-        <Link to={`/${license}`}>{pool.name} lessons</Link>.
+        Prefer a full run? Take the <Link to={examHref(license)}>{pool.name} practice exam</Link>, or go back to the{' '}
+        <Link to={classHref(license)}>{pool.name} lessons</Link>.
       </p>
     </>
   )
@@ -110,10 +111,10 @@ export function PracticeAbout({ license, group }: { license: LicenseId; group: s
       </p>
       <p>
         Every answer shows the explanation straight away. A question you miss comes back a few questions later, and your first
-        answer to each one feeds spaced repetition, so it returns in <Link to={`/${license}/review`}>smart practice</Link> when it is due.
+        answer to each one feeds spaced repetition, so it returns in <Link to={reviewHref(license)}>smart practice</Link> when it is due.
       </p>
       <p>
-        Haven't read it yet? <Link to={`/${license}/${group}`}>Read the {group} lesson</Link> first; it explains the ideas behind every one of these questions.
+        Haven't read it yet? <Link to={lessonHref(license, group)}>Read the {group} lesson</Link> first; it explains the ideas behind every one of these questions.
       </p>
     </>
   )

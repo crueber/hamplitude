@@ -6,6 +6,7 @@ import { SectionIcon } from '@/compendium/Icons'
 import { articleHref } from '@/compendium/taxonomy'
 import { EXAMS_DEK, FEATURE_BLURB, LEAD, LEAD_BOLD, TAGLINE, useLandingData } from './home-data'
 import '@/styles/home.css'
+import { classHref } from '@/lib/href'
 
 /* The featured article's diagram is the one shared, interactive visual the site already has for it.
    Lazy so the home bundle stays light; the prerender waits for it, so the static HTML includes the diagram. */
@@ -169,7 +170,7 @@ export function Home() {
             </div>
             <div className="hm-lics">
               {licenses.map((l) => (
-                <Link key={l.id} to={`/${l.id}`} className="hm-lic" style={{ ['--lic' as string]: `var(--${l.id})` }}>
+                <Link key={l.id} to={classHref(l.id)} className="hm-lic" style={{ ['--lic' as string]: `var(--${l.id})` }}>
                   <div className="hm-lic-top">
                     <h3 className="hm-h3">{l.name}</h3>
                     <Ring value={l.mastered} size={48} />
