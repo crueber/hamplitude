@@ -23,7 +23,7 @@ export function DayNight() {
   return (
     <>
       <Diagram w={640} h={310} svgRef={ref}
-        title={night ? 'At night the D region disappears, so 40, 60, 80 and 160 metre signals reach the F region and are returned to Earth' : 'By day the D region absorbs 40, 60, 80 and 160 metre signals before they reach the F region, while 20 metres and higher pass through it'}
+        title={night ? 'At night the D region disappears, so 40, 60, 80 and 160 metre signals reach the F region and are returned to Earth' : 'By day the D region absorbs 40, 60, 80 and 160 metre signals before they reach the F region, while 20 metres and higher are much less absorbed'}
         caption="Schematic. The D region fades after sunset.">
         <rect x={20} y={70} width={600} height={30} rx={8} fill={C.power} fillOpacity={0.2} stroke={C.power} strokeDasharray="5 5" />
         <T x={608} y={85} anchor="end" size={14} bold color={C.power}>{night ? 'F region' : 'F1 and F2'}</T>

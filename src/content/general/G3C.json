@@ -1,11 +1,11 @@
 {
   "title": "Ionospheric layers, scatter and NVIS",
-  "blurb": "Explain which layer does what, why the D region blocks low bands by day, and how scatter and NVIS fill the skip zone.",
-  "description": "Ionospheric layers D, E, F1 and F2, why the D region absorbs 160 to 40 m by day, and how scatter and NVIS reach into the skip zone.",
+  "blurb": "Explain which ionospheric layer is which, why the D region blocks the low bands by day, and what scatter and NVIS do.",
+  "description": "Ionospheric layers D, E, F1 and F2: D absorbs 160 to 40 m by day, scatter puts a weak signal into the skip zone, and NVIS covers the area around you.",
   "why": {
     "G3C01": { "why": "The layers stack D, E, F1, F2 going up. **D is the lowest**, closest to the surface.", "concept": "layers" },
     "G3C02": { "why": "The critical frequency at a given angle is the **highest frequency still refracted back** to Earth. Higher goes through.", "trap": "That is not a signal-to-noise figure, and it is not the lowest frequency.", "concept": "critical" },
-    "G3C03": { "why": "F2 is the **highest** layer, so a hop from it covers the most ground.", "trap": "Height sets the hop length, not density.", "concept": "layers" },
+    "G3C03": { "why": "F2 is the **highest** layer, so a hop from it covers the most ground.", "trap": "Height sets the hop length, not density.", "concept": "f2-hop" },
     "G3C04": { "why": "The critical angle is the **highest takeoff angle** that still returns the wave. Steeper than that and the wave escapes.", "trap": "It is not a bearing or azimuth.", "concept": "critical" },
     "G3C05": { "why": "By day the **D region absorbs** signals on 160, 80, 60 and 40 m, so distant contacts are harder.", "trap": "The F region returns these bands. It is not what blocks them.", "concept": "d-region" },
     "G3C06": { "why": "Scatter signals arrive weak and mixed, with a **fluttering sound**.", "trap": "Scatter doesn't give clear, high-intelligibility audio and isn't only a night effect.", "concept": "scatter" },
