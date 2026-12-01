@@ -17,7 +17,8 @@ src/visuals/<license>/<GROUP>_<Name>.tsx   visuals unique to this group (optiona
 ## Principles
 
 1. **Answer first, then the mechanism.** Under each concept heading, the first sentences are the direct
-   answer to that question, before any widget. Then teach the mechanism so the *why* is clear. A learner who
+   answer to that question (the fact or rule, such as "1:1 means a perfect match", never the pool
+   letter), before any widget. Then teach the mechanism so the *why* is clear. A learner who
    only memorises `C` has learned nothing; one who understands *why* can answer any variant of the question.
    The heading itself is a question, and it covers only what sits under it. The opening answer of the first
    card must be fully visible on a 1440×900 desktop and must finish on a 375×812 phone screen.

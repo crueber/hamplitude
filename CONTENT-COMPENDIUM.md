@@ -25,9 +25,9 @@ If you think a title/summary is wrong or an article is missing, say so in your f
 ## Shape of an article
 
 * **Opening section** (`## What it is`, or a heading that fits): say plainly what the thing is and why it matters, in 1-3 sentences. No history, no throat-clearing.
-* **Question `##` headings** for sections that answer a reader's question. "What it is" and "In practice" can stay as framing headings. A heading covers only what sits under it: rename, split or move anything it doesn't ask. Prefer 4 sections, or 5 at most.
+* **Question `##` headings** for sections that answer a reader's question. "What it is" and "In practice" can stay as framing headings. A heading covers only what sits under it: rename, split or move anything it doesn't ask. Once Search Console data exists, word question headings the way people actually search, one question per section; never add headings or pages just to cover rephrasings.
 * Open each question section with the direct answer in the first sentence or two, then the reason, then the widget or table. Don't put a tall widget between "What it is" and the first question answer if that hides the answer below the fold. The first answering prose must finish above 900 px on a 1440×900 desktop and at or above 812 px on a 375×812 phone.
-* **2-5 `##` sections** in a sensible order: what it is, the questions a reader brings, the mechanism (*why*), the numbers that matter, in practice, pitfalls. Use `###` sparingly.
+* **2-5 `##` sections (prefer 4)** in a sensible order: what it is, the questions a reader brings, the mechanism (*why*), the numbers that matter, in practice, pitfalls. Use `###` sparingly.
 * **At least one visual or table.** Prefer a diagram that shows the mechanism. A comparison table is a fine second choice. Text-only articles are the exception.
 * `<Facts items={[['Label', 'value'], …]} />` near the top when there are quantitative anchors (impedance, length, bandwidth, typical values).
 * Cross-link generously with `<Ref to="slug">text</Ref>` (slug alone is enough; text defaults to the article title).
