@@ -16,13 +16,17 @@ src/visuals/<license>/<GROUP>_<Name>.tsx   visuals unique to this group (optiona
 
 ## Principles
 
-1. **Concept first, never answer first.** Teach the mechanism so the answer becomes obvious. A learner who
+1. **Answer first, then the mechanism.** Under each concept heading, the first sentences are the direct
+   answer to that question, before any widget. Then teach the mechanism so the *why* is clear. A learner who
    only memorises `C` has learned nothing; one who understands *why* can answer any variant of the question.
+   The heading itself is a question, and it covers only what sits under it. The opening answer of the first
+   card must be fully visible on a 1440×900 desktop and must finish on a 375×812 phone screen.
 2. **Extremely concise.** Most ham-radio prose is wordy. Cut. If a sentence doesn't change what the learner
    can do or understand, delete it. No preamble, no "it is important to note", no history lessons.
 3. **Show it.** Every concept card should have a visual (diagram, interactive, or at least a comparison
-   table). Text-only cards are the exception. Visual learners and text learners must both be served by
-   the *same* card, so the picture and the 1–3 sentences must say the same thing.
+   table). Text-only cards are the exception. Place the visual after the answering sentences, not before.
+   Visual learners and text learners must both be served by the *same* card, so the picture and the
+   1–3 sentences must say the same thing.
 4. **Teach the group, not the questions.** Read all questions in the group, find the 2–5 underlying ideas,
    and teach those. The pool questions are the *test* of understanding, not the syllabus.
 5. **Accuracy beats everything.** People take real exams on this. The pool's answer key is authoritative:
@@ -59,9 +63,9 @@ Inline markup in `why`/`trap`: `**bold**` and `` `code` `` only.
 import { OhmsLaw } from '@/visuals/shared/OhmsLaw'
 import { T5E_Something } from '@/visuals/technician/T5E_Something'
 
-<Concept id="short-kebab-id" title="A claim or question, not a topic label" qs="T5E01 T5E02 T5E03">
+<Concept id="short-kebab-id" title="Why does series current stay the same?" qs="T5E01 T5E02 T5E03">
 
-One to three sentences.
+One to three sentences that answer the heading, before any visual.
 
 <T5E_Something />
 
@@ -71,7 +75,7 @@ One to three sentences.
 ```
 
 * **Every question id in the group must appear in exactly one or more `<Concept qs="…">`** (validator checks).
-* Card titles state the idea ("Higher frequency, shorter wavelength"), not the topic ("Wavelength").
+* Card titles are questions that cover only what's in the card ("Why does series current stay the same?"), not a topic label ("Current") and not a second question the card also answers.
 * Available without importing: `<Concept>`, `<Key>` (one-line takeaway), `<Callout kind="tip|warn|note" title="…">`,
   `<Mnemonic>` (memory hook), `<Formula label="…">`, `<Row cols="1fr 1fr">` (side-by-side on wide screens), `<Term>`.
 * Markdown works: **bold**, lists, GFM tables (great for comparisons and "rule → answer").

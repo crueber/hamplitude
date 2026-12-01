@@ -3,7 +3,7 @@
 The **compendium** (`#/compendium`) is the companion to the exam lessons. It does not teach to a test. It explains
 **every concept an amateur radio operator should understand**: antennas, radios, modes, electronics, propagation,
 operating, safety. A curious newcomer should come away understanding *how and why*; an experienced operator should
-find it accurate. Same voice as the lessons: **concise, concept-first, visual**.
+find it accurate. Same voice as the lessons: **concise, visual, and answer-first**.
 
 Read `CONTENT.md` first (voice, visual kit and rules all carry over). This file covers what is different.
 **The three finished pilots are your quality bar**:
@@ -25,7 +25,9 @@ If you think a title/summary is wrong or an article is missing, say so in your f
 ## Shape of an article
 
 * **Opening section** (`## What it is`, or a heading that fits): say plainly what the thing is and why it matters, in 1-3 sentences. No history, no throat-clearing.
-* **2-5 `##` sections** in a sensible order: what it is, how it works (the mechanism: *why*), the numbers that matter, in practice, pitfalls. Use `###` sparingly.
+* **Question `##` headings** for sections that answer a reader's question. "What it is" and "In practice" can stay as framing headings. A heading covers only what sits under it: rename, split or move anything it doesn't ask. Prefer 4 sections, or 5 at most.
+* Open each question section with the direct answer in the first sentence or two, then the reason, then the widget or table. Don't put a tall widget between "What it is" and the first question answer if that hides the answer below the fold. The first answering prose must finish above 900 px on a 1440×900 desktop and at or above 812 px on a 375×812 phone.
+* **2-5 `##` sections** in a sensible order: what it is, the questions a reader brings, the mechanism (*why*), the numbers that matter, in practice, pitfalls. Use `###` sparingly.
 * **At least one visual or table.** Prefer a diagram that shows the mechanism. A comparison table is a fine second choice. Text-only articles are the exception.
 * `<Facts items={[['Label', 'value'], …]} />` near the top when there are quantitative anchors (impedance, length, bandwidth, typical values).
 * Cross-link generously with `<Ref to="slug">text</Ref>` (slug alone is enough; text defaults to the article title).
@@ -51,7 +53,7 @@ each one has a distinct scope (see its taxonomy summary and its neighbours); lin
 
 Real people will learn from this and build antennas, climb towers and wire power supplies from it.
 
-* **Explain mechanism, then consequence.** Why it works, then what that means at the bench or on the air.
+* **Answer first, then mechanism, then consequence.** Under a question heading, the first sentences are the direct answer. Then why it works, then what that means at the bench or on the air.
 * **Be correct or be silent.** If you are not certain of a number, regulation, band edge, date or product fact, leave it out or say "typically". Recompute every calculation with a script. Do not invent standards, part numbers, or specifications.
 * **US-centric but not parochial.** Part 97/FCC is the baseline; say "in the US" when a rule is national, and mention that other countries differ where relevant. Avoid exact band-edge tables unless you are certain (the exam lessons already contain verified ones).
 * **No time-sensitive claims** (current prices, which product is "best", whether a network or app is currently active, counts of operators). Describe categories and trade-offs, not shopping lists. Mention a product or software name only as a well-known example, never as an endorsement.
