@@ -92,6 +92,7 @@ export const SECTIONS: SectionDef[] = [
         ['ionosphere-layers', 'The ionosphere', 'The D, E and F layers: what they are and what they do to radio waves.'],
         ['skywave-and-skip', 'Skywave, hops and the skip zone', 'How HF signals return to Earth hundreds or thousands of miles away.'],
         ['muf-and-luf', 'MUF, LUF and the best frequency', 'The highest and lowest usable frequencies for a path.'],
+        ['propagation-beacons', 'Propagation beacons: NCDXF/IARU and WWV', 'Known signals on known frequencies that tell you which HF bands are open, and to where.', 'Eighteen NCDXF/IARU beacons take 10-second turns on 14.100, 18.110, 21.150, 24.930 and 28.200 MHz, every 3 minutes. Hear one and that path is open.'],
         ['solar-cycle-and-indices', 'The solar cycle and propagation indices', 'Sunspots, solar flux, and the A and K indices.'],
         ['grey-line-and-long-path', 'Grey line and long path', 'Dawn-and-dusk enhancement, and signals that go the long way around.'],
         ['sporadic-e', 'Sporadic E', 'Short-lived patches of ionization that open VHF over long distances.'],

@@ -26,6 +26,7 @@
  "radio/propagation/ionosphere-layers": "1fk4am2",
  "radio/propagation/skywave-and-skip": "174g0sd",
  "radio/propagation/muf-and-luf": "3s16hi",
+ "radio/propagation/propagation-beacons": "16cc7fe",
  "radio/propagation/solar-cycle-and-indices": "6ddbkr",
  "radio/propagation/grey-line-and-long-path": "zhz9ql",
  "radio/propagation/sporadic-e": "tqi39",
