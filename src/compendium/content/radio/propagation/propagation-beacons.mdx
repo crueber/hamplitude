@@ -2,7 +2,7 @@ import { PropagationBeacons_Schedule } from '@/visuals/compendium/PropagationBea
 
 ## What it is
 
-A **propagation beacon** sends a known signal on a known frequency, around the clock. Hearing it means that path is open. In the US its purpose is observation of propagation and reception (47 CFR 97.3(a)(9)). Two to learn: the NCDXF/IARU International Beacon Project on 20 to 10 m, and NIST's WWV near Fort Collins, Colorado.
+A **propagation beacon** sends a known signal on a known frequency, around the clock, so hearing it tells you that path is open. US rules define its purpose as observing propagation and reception (97.3(a)(9)). Two are worth knowing: the NCDXF/IARU International Beacon Project on 20 to 10 m, and NIST's WWV near Fort Collins, Colorado.
 
 <Facts items={[
   ['Beacons', '18, worldwide'],
@@ -14,38 +14,35 @@ A **propagation beacon** sends a known signal on a known frequency, around the c
 
 ## Which beacon am I hearing?
 
-Check UTC. Each beacon takes one 10-second slot per band, every three minutes from the top of the hour. On 14.100 MHz, 4U1UN (United Nations) starts at :00, VE8AT (Canada) at :10 and W6WX (United States) at :20.
+Check the UTC clock. Each beacon owns one 10-second slot per band, and the cycle repeats every three minutes from the top of the hour: on 14.100 MHz, 4U1UN (United Nations) starts at :00, VE8AT (Canada) at :10 and W6WX (United States) at :20.
 
-It then steps up a band (28.200 MHz wraps to 14.100 MHz) and the next beacon starts, so five bands carry five consecutive beacons.
+After its turn, each beacon moves up a band (28.200 MHz wraps to 14.100) and the next in the list starts. So the five frequencies always carry five consecutive beacons.
 
 <PropagationBeacons_Schedule />
 
-Step the time, or pick another band.
-
-A silent slot can mean a closed path, or a beacon that is off. The project page lists which are off.
+Step through the slots: each call sign moves down a row, one band higher. A silent slot means a closed path, or a beacon that is off the air.
 
 ## What do the four dashes tell you?
 
-How much margin the path has. The call and first dash are 100 W, then 10 W, 1 W and 100 mW, each a tenth of the one before: 0, 10, 20 and 30 dB down.
+They show how much margin the path has. The call and first dash go out at 100 W, then the dashes drop to 10 W, 1 W and 100 mW, each a tenth of the one before: 10, 20 and 30 dB down.
 
-If you still hear the 100 mW dash, the 100 W signal has about **30 dB** to spare. Only the first dash means a marginal path. A band whose beacons are all silent is likely above the MUF for those paths (see <Ref to="muf-and-luf" />).
+If you still hear the 100 mW dash, the full 100 W signal reaches you with about **30 dB** to spare. If only the first dash makes it, the path is barely open. If a whole band is silent, it is probably above the MUF for those paths; see <Ref to="muf-and-luf" />.
 
 ## What does WWV add?
 
-Steady signals that reach below the beacon bands. NIST's WWV near Fort Collins, Colorado, broadcasts time and frequency information 24 hours a day on 2.5, 5, 10, 15 and 20 MHz (10 kW on 5, 10 and 15 MHz; 2.5 kW on 2.5 and 20 MHz). Experimental 25 MHz, at 2.5 kW, may be interrupted without notice.
+Signals below the beacon bands, from one known place. NIST's WWV broadcasts time and frequency information 24 hours a day on 2.5, 5, 10, 15 and 20 MHz, plus an experimental 25 MHz signal that may stop without notice.
 
-Which you hear, and how strongly, is a rough guide to how high usable frequencies reach towards Colorado. NIST uses several frequencies so at least one is likely usable at all times. Compare like with like: 5, 10 and 15 MHz run four times the power of 2.5 and 20 MHz.
+Using several makes it likely that one is usable. Which ones you hear, and how strongly, roughly shows how high usable frequencies reach towards Colorado. Compare like with like: 5, 10 and 15 MHz run 10 kW, four times the 2.5 kW on 2.5 and 20 MHz.
 
 ## In practice
 
-- **Stay off the beacon frequencies.** That means 14.100, 18.110, 21.150, 24.930 and 28.200 MHz.
-- **Add automatic reports.** <Ref to="spotting-networks" /> and <Ref to="wspr" /> show other paths.
-- **Hear the far end yourself.** Use <Ref to="websdr-and-kiwisdr">a distant browser receiver</Ref>.
-- **Treat a forecast as a hint.** <Ref to="propagation-tools" /> estimate; a beacon you copy is the path.
-- **Technicians can listen anywhere.** The 10 m beacon segment is in <Ref to="ten-meters-for-technicians" />.
+- **Keep off the beacon frequencies.** Don't transmit on the five chain frequencies; they are there for everyone listening.
+- **Add automatic reports.** <Ref to="spotting-networks" /> and <Ref to="wspr" /> show paths the beacons don't cover.
+- **Hear yourself at the far end.** Listen on <Ref to="websdr-and-kiwisdr">a distant browser receiver</Ref> while you transmit.
+- **Treat a forecast as a hint.** <Ref to="propagation-tools">Prediction tools</Ref> estimate what should be open; a beacon you can copy shows what is.
 
 <Callout kind="warn" title="Beacon rules, in plain words">
-In the US, a Technician, General, Advanced or Amateur Extra licensee's station may be a beacon (97.203(a)). No more than one beacon may transmit in the same band from the same station location (97.203(b)). Transmitter power must not exceed 100 W (97.203(c)). On HF, automatic control is allowed only from 28.20 to 28.30 MHz (97.203(d)). A beacon may send one-way transmissions (97.203(g)). Most of the chain is outside the US. In plain words, not legal advice (Part 97 as of December 2026).
+In the US, any Technician or higher licensee's station may be a beacon (97.203(a)). Only one beacon may transmit per band from one station location (97.203(b)), at no more than 100 W (97.203(c)). On HF, automatic control is allowed only from 28.20 to 28.30 MHz (97.203(d)); see <Ref to="ten-meters-for-technicians" />. Most of the chain is outside the US. In plain words, not legal advice (Part 97 as of December 2026).
 </Callout>
 
 <ExamLink groups="G1B G1E T1A" />
