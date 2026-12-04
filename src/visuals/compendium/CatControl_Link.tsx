@@ -37,7 +37,7 @@ export function CatControl_Link() {
       {/* audio lane */}
       <Ln x1={80} y1={298} x2={546} y2={298} color={C.current} width={3} arrow="both" dash="7 5" />
       <T x={313} y={280} anchor="middle" size={13} bold color={C.current}>Audio: a separate cable or USB sound device</T>
-      <T x={313} y={318} anchor="middle" size={12} color={C.muted}>If CAT stops working, audio still flows, and the other way round.</T>
+      <T x={313} y={318} anchor="middle" size={12} color={C.muted}>If CAT stops working, audio still flows, and the other way around.</T>
     </Diagram>
   )
 }

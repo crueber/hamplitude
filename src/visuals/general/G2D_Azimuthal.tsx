@@ -24,12 +24,12 @@ export function G2D_Azimuthal() {
       <T x={cx + 14} y={cy + 20} size={13} bold>you</T>
       <rect x={380} y={80} width={246} height={64} rx={12} fill={C.good} fillOpacity={0.14} stroke={C.good} strokeWidth={2} />
       <T x={394} y={100} size={14} bold color={C.good}>Short path: 50°</T>
-      <T x={394} y={124} size={13.5}>the direct, shorter way round</T>
+      <T x={394} y={124} size={13.5}>the direct, shorter way around</T>
       <rect x={380} y={166} width={246} height={64} rx={12} fill={C.bad} fillOpacity={0.14} stroke={C.bad} strokeWidth={2} />
       <T x={394} y={186} size={14} bold color={C.bad}>Long path: 230°</T>
       <T x={394} y={210} size={13.5}>180° from short: 50 + 180</T>
       <T x={380} y={256} size={13.5} color={C.muted}>Same station, reached the other</T>
-      <T x={380} y={276} size={13.5} color={C.muted}>way round the Earth.</T>
+      <T x={380} y={276} size={13.5} color={C.muted}>way around the Earth.</T>
     </Diagram>
   )
 }

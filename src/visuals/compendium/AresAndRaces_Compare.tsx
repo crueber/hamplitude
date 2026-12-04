@@ -13,7 +13,7 @@ export function AresAndRaces_Compare() {
   return (
     <Diagram w={640} h={342}
       title="ARES compared with RACES: ARES is a volunteer group of registered amateurs organized by amateur radio organizations; RACES is a government-run FCC amateur service for civil defense and requires certification by the agency. Part 97 always applies to both"
-      caption="Different organisers, same radio service. Many amateurs belong to both. Details differ by place, so ask your local group.">
+      caption="Different organizers, same radio service. Many amateurs belong to both. Details differ by place, so ask your local group.">
       <T x={190} y={20} anchor="middle" size={15} bold color={C.signal}>ARES</T>
       <T x={470} y={20} anchor="middle" size={15} bold color={C.power}>RACES</T>
       <T x={190} y={38} anchor="middle" size={12} color={C.muted}>Amateur Radio Emergency Service</T>

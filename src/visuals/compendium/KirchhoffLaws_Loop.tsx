@@ -41,7 +41,7 @@ export function KirchhoffLaws_Loop() {
         <T x={160} y={270} anchor="middle" size={13} bold color={C.resist}>R3  <tspan fontWeight={500} fill={C.muted}>{r3} Ω</tspan></T>
         <Ln x1={110} y1={128} x2={210} y2={128} color={C.current} width={2.5} arrow />
         <T x={160} y={150} anchor="middle" size={13} bold color={C.current}>I = {fmt(i)} A</T>
-        <T x={160} y={168} anchor="middle" size={12} color={C.muted}>same all the way round</T>
+        <T x={160} y={168} anchor="middle" size={12} color={C.muted}>same all the way around</T>
 
         <T x={492} y={16} anchor="middle" size={13} bold color={C.muted}>Voltage as you walk the loop</T>
         <Ln x1={340} y1={base} x2={640} y2={base} color={C.muted} width={2} />

@@ -13,7 +13,7 @@
     "T5C08": { "why": "Power is voltage times current: **P = I × E**.", "trap": "A squared current goes with resistance (I² × R), not volts.", "concept": "power" },
     "T5C09": { "why": "P = E × I = 13.8 × 10 = **138 W**.", "trap": "23.8 adds the numbers and 0.7 divides them. Power multiplies.", "concept": "power" },
     "T5C10": { "why": "P = E × I = 12 × 2.5 = **30 W**.", "trap": "14.5 adds the numbers. Power multiplies volts by amperes.", "concept": "power" },
-    "T5C11": { "why": "I = P ÷ E = 120 ÷ 12 = **10 A**.", "trap": "0.1 divides the wrong way round, and 132 adds the numbers.", "concept": "power" },
+    "T5C11": { "why": "I = P ÷ E = 120 ÷ 12 = **10 A**.", "trap": "0.1 divides the wrong way around, and 132 adds the numbers.", "concept": "power" },
     "T5C12": { "why": "Impedance is the **opposition to AC current flow**: resistance and reactance combined, in ohms.", "trap": "It's the opposition itself, not an inverse of anything.", "concept": "impedance" }
   }
 }
