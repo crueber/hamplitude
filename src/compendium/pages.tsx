@@ -5,6 +5,7 @@ import { SectionIcon } from './Icons'
 import { CompendiumLayout } from './Layout'
 import { Search } from './Search'
 import { compendiumComponents } from './mdx'
+import { HUB_INTROS } from './hub-intros'
 import { hasArticle, loadArticle } from './loader'
 import { articleDates, formatDate } from './dates'
 import {
@@ -117,6 +118,7 @@ function SubPage({ section, sub }: { section: string; sub: string }) {
         <span className="ico"><SectionIcon name={s.icon} size={26} /></span>
         <div><h1>{b.title}</h1><p className="lead">{b.blurb}</p></div>
       </header>
+      {HUB_INTROS[`${section}/${sub}`] && <p className="cmp-intro">{HUB_INTROS[`${section}/${sub}`]}</p>}
       {s.adjacent && <Apart note={b.note ?? s.note} />}
       <div className="cmp-grid">{b.articles.map((a) => <Card key={a.slug} path={`${s.slug}/${b.slug}/${a.slug}`} a={a} />)}</div>
     </div>

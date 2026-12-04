@@ -140,7 +140,7 @@ export const SECTIONS: SectionDef[] = [
         ['transformers', 'Transformers', 'Turns ratio, voltage, current and impedance transformation.'],
         ['skin-effect', 'Skin effect and RF resistance', 'Why current crowds to the surface at high frequency.'],
       ]),
-      sub('components', 'Components', 'The parts, what they do, and how to choose them.', [
+      sub('components', 'Resistors, capacitors and other parts', 'The parts, what they do, and how to choose them.', [
         ['resistors', 'Resistors', 'Types, ratings, tolerance and the color code.'],
         ['capacitors', 'Capacitors', 'Ceramic, electrolytic, film and variable: choosing the right one.'],
         ['inductors-and-ferrites', 'Inductors, toroids and ferrites', 'Cores, permeability, and why ferrite beads matter.'],
@@ -149,7 +149,7 @@ export const SECTIONS: SectionDef[] = [
         ['batteries', 'Batteries', 'Chemistries, capacity, internal resistance and charging.'],
         ['wire-and-cable', 'Wire, cable and gauge', 'AWG, current ratings, and where each wire type belongs.'],
       ]),
-      sub('semiconductors', 'Semiconductors', 'Diodes, transistors and the devices built from them.', [
+      sub('semiconductors', 'Semiconductors and vacuum tubes', 'Diodes, transistors and the devices built from them.', [
         ['semiconductor-basics', 'Semiconductor basics', 'Doping, P-N junctions and how they conduct.'],
         ['diodes', 'Diodes', 'Rectifier, zener, Schottky, varactor, PIN and LED.'],
         ['bipolar-transistors', 'Bipolar transistors', 'A small base current controlling a big collector current.'],
@@ -361,7 +361,7 @@ export const SECTIONS: SectionDef[] = [
         ['m17', 'M17', 'An open-source digital voice protocol.'],
         ['internet-linking', 'EchoLink, IRLP and AllStar', 'Linking repeaters over the internet.'],
       ]),
-      sub('image', 'Image and video', 'Pictures and moving pictures by radio.', [
+      sub('image', 'SSTV and amateur television', 'Pictures and moving pictures by radio.', [
         ['slow-scan-tv', 'Slow-scan TV', 'Still pictures over voice bandwidth.'],
         ['fast-scan-tv', 'Fast-scan TV', 'Real-time amateur television.'],
         ['digital-atv', 'Digital amateur television', 'DATV with DVB.'],
@@ -390,7 +390,7 @@ export const SECTIONS: SectionDef[] = [
         ['special-events', 'Special events, IOTA and lighthouses', 'Temporary stations and award programs.'],
         ['mobile-operation', 'Mobile and maritime mobile', 'Operating on the move.'],
       ]),
-      sub('space', 'Space and the sky', 'Operating through and off things in orbit.', [
+      sub('space', 'Satellites, moonbounce and the sky', 'Operating through and off things in orbit.', [
         ['amateur-satellites', 'Amateur satellites', 'Orbiting repeaters and transponders.'],
         ['satellite-operating', 'Working satellites', 'Tracking, Doppler and a pass.'],
         ['iss-and-ariss', 'ISS and ARISS', 'Talking to astronauts.'],
@@ -436,7 +436,7 @@ export const SECTIONS: SectionDef[] = [
     slug: 'emergency', title: 'Emergency and public service', icon: 'emergency',
     blurb: 'How amateurs support their communities when normal communications fail.',
     subs: [
-      sub('organizations', 'Organizations and programs', 'The groups amateurs serve through.', [
+      sub('organizations', 'ARES, RACES and public service', 'The groups amateurs serve through.', [
         ['ares-and-races', 'ARES and RACES', 'Organized emergency communications.'],
         ['skywarn', 'SKYWARN and weather spotting', 'Reporting severe weather.'],
         ['cert-and-community-events', 'CERT and community events', 'Supporting neighbors and events.'],
@@ -457,7 +457,7 @@ export const SECTIONS: SectionDef[] = [
     slug: 'safety', title: 'Safety, interference and compliance', icon: 'safety',
     blurb: 'Staying safe, and keeping your signal from causing (or suffering) trouble.',
     subs: [
-      sub('safety', 'Safety', 'The hazards of the hobby, and how to manage them.', [
+      sub('safety', 'RF, electrical and tower safety', 'The hazards of the hobby, and how to manage them.', [
         ['rf-exposure', 'RF exposure', 'Heating effects and safe distances.'],
         ['electrical-safety', 'Electrical safety', 'Shock, fusing and wiring.'],
         ['tower-safety', 'Tower and climbing safety', 'Falling is the real hazard.'],
@@ -487,7 +487,7 @@ export const SECTIONS: SectionDef[] = [
         ['callbooks-and-lookup', 'Callbooks and lookups', 'Who is that station?'],
         ['repeater-directories', 'Repeater directories', 'Finding repeaters.'],
       ]),
-      sub('tables', 'Quick reference', 'Tables and formulas to keep handy.', [
+      sub('tables', 'Tables, charts and formulas', 'Tables and formulas to keep handy.', [
         ['amateur-band-chart', 'Amateur band chart', 'The bands and their ranges.'],
         ['band-plans', 'Band plans', 'How the bands are divided by mode.'],
         ['coax-comparison', 'Coax comparison', 'Loss and power by cable type.'],
@@ -522,7 +522,7 @@ export const SECTIONS: SectionDef[] = [
         ['what-is-murs', 'What is MURS?', 'Five license-free VHF channels for short-distance voice and data, with a detachable antenna allowed.'],
         ['murs-rules-and-limits', 'MURS rules and limits', 'Two watts, a height limit, and no repeaters: the short list of rules that replaces a license.'],
       ], 'MURS is not amateur radio. It needs no individual license, but its radios must be FCC-certified, and repeaters and signal boosters are not allowed.'),
-      sub('compared', 'Choosing a service', 'How the personal radio services line up, side by side.', [
+      sub('compared', 'FRS, GMRS, CB and MURS compared', 'How the personal radio services line up, side by side.', [
         ['personal-radio-services-compared', 'Personal radio services compared', 'FRS, GMRS, CB and MURS side by side: licenses, power, antennas and what each is for.'],
       ], 'These are the Personal Radio Services in Part 95 of the FCC rules. None of them is amateur radio, and amateur radio has its own rules.'),
     ],

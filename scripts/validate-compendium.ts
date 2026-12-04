@@ -9,6 +9,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { FLAT, SECTIONS, resolveArticle } from '../src/compendium/taxonomy'
+import { HUB_INTROS } from '../src/compendium/hub-intros'
 import { getGroup } from '../src/data'
 import { cardFile, cardHash } from '../src/lib/og-card'
 import { OG_SITE_JSON, readPublicOgHash } from './og-site-hash'
@@ -111,6 +112,14 @@ for (const f of walk(vdir).filter((f) => f.endsWith('.tsx'))) {
   const prefix = name.split('_')[0]
   if (!slugOfFile.has(prefix)) warn(name, `name should start with an article slug in PascalCase, e.g. HalfWaveDipole_Pattern.tsx`)
   if (!/title=/.test(src)) warn(name, 'no accessible title on its <Diagram>')
+}
+
+// ---- hub intros: every key is a real hub, and each intro is 40-90 words ----
+const hubs = new Set(SECTIONS.flatMap((s) => s.subs.map((b) => `${s.slug}/${b.slug}`)))
+for (const [key, text] of Object.entries(HUB_INTROS)) {
+  if (!hubs.has(key)) err(`hub-intros ${key}`, 'not a subsection in taxonomy.ts')
+  const n = words(text)
+  if (n < 40 || n > 90) err(`hub-intros ${key}`, `${n} words (want 40-90)`)
 }
 
 // ---- social cards: a missing or stale card only falls back to og.png, so this warns rather than fails ----

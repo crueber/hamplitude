@@ -79,6 +79,7 @@
 .cmp-h2 a { color: inherit; text-decoration: none; }
 .cmp-h2 a:hover { color: var(--compendium); }
 .cmp-sub-blurb { color: var(--muted); margin: 0 0 14px; font-size: 14.5px; }
+.cmp-intro { max-width: 46em; margin: 6px 0 18px; color: var(--ink-2); line-height: 1.6; }
 .cmp-head { display: flex; gap: 16px; align-items: flex-start; padding: 8px 0 4px; }
 .cmp-head h1 { font-size: clamp(28px, 4vw, 40px); }
 .cmp-head .lead { margin: 8px 0 8px; }
