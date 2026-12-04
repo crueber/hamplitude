@@ -30,28 +30,29 @@ If you still hear the 100 mW dash, the full 100 W signal reaches you with about 
 
 ## What does WWV add?
 
-Signals below the beacon bands, from one known place. NIST's WWV broadcasts time and frequency information 24 hours a day on 2.5, 5, 10, 15 and 20 MHz, plus an experimental 25 MHz signal that may stop without notice.
+Frequencies the beacons skip, from one known place. NIST's WWV broadcasts time and frequency information 24 hours a day on 2.5, 5, 10, 15, 20 and 25 MHz.
 
-Using several makes it likely that one is usable. Which ones you hear, and how strongly, roughly shows how high usable frequencies reach towards Colorado. Compare like with like: 5, 10 and 15 MHz run 10 kW, four times the 2.5 kW on 2.5 and 20 MHz.
+Which ones you hear, and how strongly, roughly shows how high usable frequencies reach towards Colorado. Compare like with like: 5, 10 and 15 MHz run 10 kW, four times the 2.5 kW on 2.5, 20 and 25 MHz.
 
 ## In practice
 
-- **Keep off the beacon frequencies.** Don't transmit on the five chain frequencies; they are there for everyone listening.
+- **Keep off the beacon frequencies.** The IARU Region 2 band plan reserves 1 kHz either side of each of the five for beacons. It is a band plan, not a US rule.
 - **Add automatic reports.** <Ref to="spotting-networks" /> and <Ref to="wspr" /> show paths the beacons don't cover.
 - **Hear yourself at the far end.** Listen on <Ref to="websdr-and-kiwisdr">a distant browser receiver</Ref> while you transmit.
 - **Treat a forecast as a hint.** <Ref to="propagation-tools">Prediction tools</Ref> estimate what should be open; a beacon you can copy shows what is.
 
 <Callout kind="warn" title="Beacon rules, in plain words">
-In the US, any Technician or higher licensee's station may be a beacon (97.203(a)). Only one beacon may transmit per band from one station location (97.203(b)), at no more than 100 W (97.203(c)). On HF, automatic control is allowed only from 28.20 to 28.30 MHz (97.203(d)); see <Ref to="ten-meters-for-technicians" />. Most of the chain is outside the US. In plain words, not legal advice (Part 97 as of December 2026).
+In the US, any Technician or higher licensee's station may be a beacon (97.203(a)). At one station location, a beacon must not transmit on more than one channel in a band at once, so one beacon per band (97.203(b)). Its power must not exceed 100 W (97.203(c)). On HF, automatic control is allowed only from 28.20 to 28.30 MHz (97.203(d)); see <Ref to="ten-meters-for-technicians" />. In plain words, not legal advice (Part 97 as of December 2026).
 </Callout>
 
 <ExamLink groups="G1B G1E T1A" />
 
 <Sources items={[
-  ['NCDXF/IARU International Beacon Project: transmission schedule', 'https://www.ncdxf.org/beacon/beaconschedule.html', 'the 18 beacons, their order and start times on each band; call at 22 wpm and four dashes from 100 W to 100 mW'],
-  ['NCDXF/IARU International Beacon Project', 'https://www.ncdxf.org/beacon/', 'each beacon once on each band every three minutes; it steps to the next higher band after 10 seconds; some are off the air'],
-  ['NIST: Radio Station WWV', 'https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv', 'Fort Collins time and frequency service, 24 hours a day, on 2.5, 5, 10, 15 and 20 MHz, with powers, plus experimental 25 MHz'],
-  ['47 CFR 97.203: Beacon station (as of December 2026)', 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-C/section-97.203', 'who may run a beacon, one per band at one location, 100 W, HF automatic control, one-way transmissions'],
+  ['NCDXF/IARU International Beacon Project: transmission schedule (checked December 2026)', 'https://www.ncdxf.org/beacon/beaconschedule.html', 'the 18 beacons, their order and start times on each band; call at 22 wpm and four dashes from 100 W to 100 mW'],
+  ['NCDXF/IARU International Beacon Project (checked December 2026)', 'https://www.ncdxf.org/beacon/', 'each beacon once on each band every three minutes; it steps to the next higher band after 10 seconds; some are off the air'],
+  ['NIST: Radio Station WWV (checked December 2026)', 'https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv', 'Fort Collins time and frequency service, 24 hours a day, on 2.5, 5, 10, 15, 20 and 25 MHz, with powers'],
+  ['IARU Region 2 band plan (effective October 2016)', 'https://www.iaru.org/wp-content/uploads/2020/01/R2-Band-Plan-2016.pdf', 'segments on 14.100, 18.110, 21.150, 24.930 and 28.200 MHz reserved exclusively for the International Beacon Project'],
+  ['47 CFR 97.203: Beacon station (as of December 2026)', 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-C/section-97.203', 'who may run a beacon, no more than one channel per band at one location, 100 W, HF automatic control, one-way transmissions'],
   ['47 CFR 97.3: Definitions (as of December 2026)', 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-A/section-97.3', 'a beacon is for observation of propagation and reception, or related experiments'],
 ]} />
 

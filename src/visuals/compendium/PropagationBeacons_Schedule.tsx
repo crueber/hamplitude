@@ -43,20 +43,20 @@ export function PropagationBeacons_Schedule() {
     <>
       <Diagram w={640} h={272} svgRef={fit} title={title} caption="Published schedule, as an example. Not live: some beacons are off the air at any time.">
         {BEACONS.map((_, i) => <path key={i} d={wedge(i)} fill={i === slot ? C.signal : C.fill2} stroke={i === slot ? C.signal : C.muted} strokeWidth={i === slot ? 2 : 1.5} />)}
-        <T x={CX} y={22} anchor="middle" size={13} bold color={C.muted}>18 slots, 3 minutes</T>
+        <T x={CX} y={22} anchor="middle" size={15} bold color={C.muted}>18 slots, 3 minutes</T>
         <T x={CX} y={CY - 18} anchor="middle" size={24} bold mono>{clock(t)}</T>
-        <T x={CX} y={CY + 8} anchor="middle" size={13} color={C.muted}>past the hour</T>
-        <T x={CX} y={CY + 28} anchor="middle" size={13} bold color={C.signal}>{`slot ${slot + 1} of 18`}</T>
-        <T x={250} y={22} size={13} bold color={C.muted}>Sending in this slot (MHz)</T>
+        <T x={CX} y={CY + 8} anchor="middle" size={14} color={C.muted}>past the hour</T>
+        <T x={CX} y={CY + 28} anchor="middle" size={15} bold color={C.signal}>{`slot ${slot + 1} of 18`}</T>
+        <T x={250} y={22} size={15} bold color={C.muted}>Sending in this slot (MHz)</T>
         <Ln x1={236} y1={36} x2={236} y2={252} color={C.fill2} width={2} dash="4 6" />
         {BANDS.map((row, i) => {
           const b = at(slot, i), y = 40 + i * 44, on = i === band
           return (
             <g key={row.mhz}>
               <rect x={250} y={y} width={370} height={38} rx={8} fill={on ? C.signal : C.fill} fillOpacity={on ? 0.16 : 1} stroke={on ? C.signal : C.muted} strokeWidth={on ? 2.5 : 1.5} />
-              <T x={264} y={y + 19} size={17} mono>{row.mhz}</T>
-              <T x={360} y={y + 19} size={18} bold color={on ? C.signal : C.ink}>{b.call}</T>
-              <T x={606} y={y + 19} anchor="end" size={15} color={C.muted}>{b.loc}</T>
+              <T x={264} y={y + 19} size={18} mono>{row.mhz}</T>
+              <T x={360} y={y + 19} size={20} bold color={on ? C.signal : C.ink}>{b.call}</T>
+              <T x={606} y={y + 19} anchor="end" size={16} color={C.muted}>{b.loc}</T>
             </g>
           )
         })}
