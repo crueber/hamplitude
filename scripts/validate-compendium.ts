@@ -62,7 +62,7 @@ for (const a of FLAT) {
   // optional hand-written meta description (see SEO.md): about 120-155 characters, ending cleanly
   if (a.description !== undefined) {
     if (a.description.length < 100 || a.description.length > 160) err(p, `description must be 100-160 characters (is ${a.description.length})`)
-    else if (/(…|\.\.\.)$/.test(a.description) || !/[.!?]$/.test(a.description)) err(p, 'description must end with a full stop, not an ellipsis')
+    else if (/(…|\.\.\.)$/.test(a.description) || !/[.!?]$/.test(a.description)) err(p, 'description must end with a period, not an ellipsis')
   }
 
   if (/^# /m.test(mdx)) err(p, 'do not use an h1: the page title comes from the taxonomy')

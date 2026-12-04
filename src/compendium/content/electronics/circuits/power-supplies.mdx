@@ -9,7 +9,7 @@ A power supply turns the AC from the wall into the steady, low-voltage DC that r
 <Facts items={[
   ['Chain', 'transformer, rectifier, filter capacitor, regulator'],
   ['Peak voltage', 'RMS × 1.414'],
-  ['Ripple frequency', '120 Hz from a full-wave rectifier on 60 Hz mains'],
+  ['Ripple frequency', '120 Hz from a full-wave rectifier on 60 Hz line power'],
   ['Linear regulator heat', '(V in − V out) × current'],
 ]} />
 
@@ -17,10 +17,10 @@ A power supply turns the AC from the wall into the steady, low-voltage DC that r
 
 <PowerSupply />
 
-1. **Transformer.** Steps the mains down and isolates the output from it. A 12 V RMS secondary peaks at 12 × 1.414 = 17.0 V.
+1. **Transformer.** Steps the AC line voltage down and isolates the output from it. A 12 V RMS secondary peaks at 12 × 1.414 = 17.0 V.
 2. **Rectifier.** Diodes pass current one way only, so AC becomes pulsating DC. A half-wave rectifier uses one diode and wastes half of each cycle; a full-wave (center-tap or bridge) uses both halves, giving 120 pulses a second. A bridge's two conducting diodes each drop about 0.7 V, so the 17.0 V peak becomes about 15.6 V.
 3. **Filter.** A large capacitor charges at each peak and supplies the load between peaks, flattening the pulses.
-4. **Regulator.** Holds the output steady at its set voltage despite changes in mains voltage or load.
+4. **Regulator.** Holds the output steady at its set voltage despite changes in line voltage or load.
 
 Many supplies add a **bleeder** resistor across the output so the big capacitors drain after switch-off, because their stored charge can hurt; see <Ref to="electrical-safety" />.
 
@@ -53,7 +53,7 @@ The price of switching is **noise**. The fast edges and their harmonics extend u
 
 - **Size for the peak current.** A 100 W transceiver can draw about 20 A when transmitting, so choose a supply rated comfortably above that. See <Ref to="shack-power-supplies" />.
 - **Protect the radio.** A good supply has overvoltage protection (a crowbar), because a failed regulator can pass the unregulated voltage straight to the radio.
-- **Never open a supply that is plugged in.** Mains voltage is lethal, and the capacitors can stay charged after it is unplugged.
+- **Never open a supply that is plugged in.** Line voltage is lethal, and the capacitors can stay charged after it is unplugged.
 
 <ExamLink groups="T6D G7A E7D" />
 

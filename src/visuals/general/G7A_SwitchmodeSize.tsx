@@ -12,7 +12,7 @@ export function SwitchmodeSize() {
   return (
     <Diagram w={640} h={296} title="Two power supplies compared. A linear supply needs a large 60 hertz transformer and large filter parts. A switchmode supply works at high frequency, so its transformer and filter parts are much smaller."
       caption="Higher operating frequency means smaller transformer and filter parts.">
-      <T x={14} y={20} bold size={14}>Linear supply (mains frequency)</T>
+      <T x={14} y={20} bold size={14}>Linear supply (line frequency)</T>
       {stage(14, 38, 150, 100, 'transformer: large', C.power)}
       {arrow(168, 198, 88)}
       {stage(202, 63, 70, 50, 'rectifier', C.ink)}

@@ -8,7 +8,7 @@ import { SinglePoint } from '@/visuals/extra/E4E_SinglePoint'
 
 <Facts items={[
   ['Safety ground', 'the green wire back to the panel; makes the breaker trip'],
-  ['Lightning ground', 'outside the building, to earth'],
+  ['Lightning ground', 'outside the building, to ground'],
   ['RF ground', 'short and direct, never assumed'],
   ['Common practice', 'bond everything; single-point entry panel'],
 ]} />
@@ -17,9 +17,9 @@ import { SinglePoint } from '@/visuals/extra/E4E_SinglePoint'
 
 <GroundingAndBonding_Purposes />
 
-**Safety.** If a hot wire touches a metal case, the **equipment-ground conductor** gives the fault current an easy path back to the service panel, so the breaker trips fast and the case does not stay live. It is the wire back to the panel that does this, not a ground rod in the earth. Never remove a ground pin.
+**Safety.** If a hot wire touches a metal case, the **equipment-ground conductor** gives the fault current an easy path back to the service panel, so the breaker trips fast and the case does not stay live. It is the wire back to the panel that does this, not a ground rod in the soil. Never remove a ground pin.
 
-**Lightning.** The surge needs a path to earth that avoids you and your equipment. The ground system goes **outside** the building, with an arrester where each feed line enters. A ground rod's main job is letting a strike's charge dissipate into the earth. It cannot make a station lightning-proof; see <Ref to="lightning-safety" />.
+**Lightning.** The surge needs a path to ground that avoids you and your equipment. The ground system goes **outside** the building, with an arrester where each feed line enters. A ground rod's main job is letting a strike's charge dissipate into the ground. It cannot make a station lightning-proof; see <Ref to="lightning-safety" />.
 
 **RF.** At radio frequencies a wire has **impedance**, not just resistance. A long ground wire can leave RF voltage on your equipment, and at a quarter wavelength it behaves like an open circuit.
 
@@ -41,7 +41,7 @@ A **single-point** arrangement is common practice: every feed line and control c
 - Make lightning-ground connections with clamps rated for the job, not by relying on solder: a strike's heat can destroy the joint. Match metals to avoid corrosion, which raises resistance over time.
 - Do not use gas piping, and do not rely on a water pipe, as your station ground.
 - A ground rod is not an antenna counterpoise. A vertical needs radials; see <Ref to="radials-and-ground-planes" />.
-- Ground and bonding rules vary by location and installation. Follow your **local electrical code**, and use a licensed electrician for work on the mains side.
+- Ground and bonding rules vary by location and installation. Follow your **local electrical code**, and use a licensed electrician for work on the AC line side.
 
 <ExamLink groups="T0A T0B G0B G4C E0A E4E" />
 

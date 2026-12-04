@@ -1,6 +1,6 @@
 import { C, Box, Diagram, Ln, T, TAU } from '../kit'
 
-/** AC mains -> transformer -> rectifier -> filter -> regulator, with the waveform after each stage. */
+/** AC line -> transformer -> rectifier -> filter -> regulator, with the waveform after each stage. */
 export function PowerSupply() {
   const W = 116, GAP = 14, ZERO = 190, PW = 96, STEPS = 120
   // waveform generators: return y offset (up positive) over x in [0, 1)
@@ -19,7 +19,7 @@ export function PowerSupply() {
   }
   const flat = (a: number) => () => a
   const stages = [
-    { name: 'AC mains', sub: '120 V AC', f: sine(44), note: 'big AC swing' },
+    { name: 'AC line', sub: '120 V AC', f: sine(44), note: 'big AC swing' },
     { name: 'Transformer', sub: 'steps AC down', f: sine(24), note: 'smaller AC' },
     { name: 'Rectifier', sub: 'AC to DC', f: half(24), note: 'pulsating DC' },
     { name: 'Filter', sub: 'smooths', f: filtered(24), note: 'smoothed DC' },

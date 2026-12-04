@@ -16,7 +16,7 @@ export interface ArticleDef {
   title: string
   /** One line (<= ~100 chars): shown in listings and search results. */
   summary: string
-  /** Optional hand-written meta description (100-160 chars, ends with a full stop); used instead of the clipped opening paragraph. */
+  /** Optional hand-written meta description (100-160 chars, ends with a period); used instead of the clipped opening paragraph. */
   description?: string
 }
 export interface SubDef {
@@ -134,7 +134,7 @@ export const SECTIONS: SectionDef[] = [
         ['capacitance', 'Capacitance', 'Storing energy in an electric field.'],
         ['inductance', 'Inductance', 'Storing energy in a magnetic field.'],
         ['reactance-and-impedance', 'Reactance and impedance', 'How capacitors and inductors resist AC, and combine with resistance.'],
-        ['phasors-and-complex-numbers', 'Phasors and complex numbers', 'The maths that makes AC circuits tractable.'],
+        ['phasors-and-complex-numbers', 'Phasors and complex numbers', 'The math that makes AC circuits tractable.'],
         ['time-constants', 'Time constants', 'How quickly RC and RL circuits charge and decay.'],
         ['resonance-and-q', 'Resonance and Q', 'Tuned circuits, bandwidth and selectivity.'],
         ['transformers', 'Transformers', 'Turns ratio, voltage, current and impedance transformation.'],
@@ -174,7 +174,7 @@ export const SECTIONS: SectionDef[] = [
         ['logic-gates', 'Logic gates', 'AND, OR, NOT, NAND, NOR and XOR.'],
         ['flip-flops-and-counters', 'Flip-flops, counters and shift registers', 'Memory and sequencing in digital circuits.'],
         ['adc-and-dac', 'ADCs and DACs', 'Converting between analog voltages and numbers.'],
-        ['dsp-basics', 'Digital signal processing', 'Filtering and demodulating with maths instead of components.'],
+        ['dsp-basics', 'Digital signal processing', 'Filtering and demodulating with math instead of components.'],
         ['microcontrollers', 'Microcontrollers', 'Arduino, Pico and friends in the ham shack.'],
       ]),
       sub('test-equipment', 'Measurement and test', 'Seeing what a circuit or antenna is really doing.', [
@@ -205,7 +205,7 @@ export const SECTIONS: SectionDef[] = [
         ['radiation-patterns', 'Radiation patterns', 'Reading azimuth and elevation plots, beamwidth and front-to-back.'],
         ['impedance-and-radiation-resistance', 'Antenna impedance and radiation resistance', 'What the feed line sees at the feed point.'],
         ['bandwidth-and-efficiency', 'Bandwidth and efficiency', 'How wide an antenna works and how much power is actually radiated.'],
-        ['ground-and-height', 'Ground effects and height', 'How earth and height shape the pattern.'],
+        ['ground-and-height', 'Ground effects and height', 'How ground and height shape the pattern.'],
         ['near-and-far-field', 'Near field and far field', 'Why distance from the antenna changes the physics.'],
         ['antenna-modeling', 'Antenna modeling', 'Using NEC-based software to predict performance.'],
       ]),

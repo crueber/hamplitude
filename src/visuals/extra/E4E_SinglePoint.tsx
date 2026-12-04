@@ -5,7 +5,7 @@ export function SinglePoint() {
   const items = [
     { y: 40, label: 'Coax protector', sub: 'from antenna', col: C.signal },
     { y: 96, label: 'Rotator / control protector', sub: 'from tower', col: C.resist },
-    { y: 152, label: 'AC surge protector', sub: 'from the mains', col: C.voltage },
+    { y: 152, label: 'AC surge protector', sub: 'from the AC line', col: C.voltage },
   ]
   return (
     <Diagram w={640} h={262} title="A single point ground panel: the coax protector, control-line protector and AC surge protector are all mounted on one panel with one connection to the ground rods, and the station equipment connects through it."

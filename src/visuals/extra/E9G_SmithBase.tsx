@@ -1,6 +1,6 @@
 import { C, T } from '../kit'
 
-/** Shared Smith chart maths and grid drawing for the E9G lesson visuals. */
+/** Shared Smith chart math and grid drawing for the E9G lesson visuals. */
 /** Not a Diagram itself: each Diagram that uses this grid sets its own title= and caption=. */
 
 export interface Cx { re: number; im: number }

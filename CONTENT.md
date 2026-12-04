@@ -12,7 +12,7 @@ src/visuals/<license>/<GROUP>_<Name>.tsx   visuals unique to this group (optiona
 ```
 
 `<license>` is `technician`, `general`, or `extra`. **Study the three finished pilots before writing**:
-`T3B` (physics + interactive), `T5D` (maths), `T1F` (regulations). Match their density and tone.
+`T3B` (physics + interactive), `T5D` (math), `T1F` (regulations). Match their density and tone.
 
 ## Principles
 
@@ -51,7 +51,7 @@ src/visuals/<license>/<GROUP>_<Name>.tsx   visuals unique to this group (optiona
 | `trap` | ≤ 20 words, only when a distractor is a classic mistake | 35 (warn) |
 
 **`why`**: the concept behind *this* answer, in a way that would help with a *different* question on the same
-idea. Maths: show the working (`R = E ÷ I = 90 ÷ 3 = **30 Ω**`). Never refer to answer letters (choices are
+idea. Math: show the working (`R = E ÷ I = 90 ÷ 3 = **30 Ω**`). Never refer to answer letters (choices are
 shuffled). Don't just restate the correct answer.
 **`trap`**: shown only after a wrong answer. Say what the tempting wrong choice confuses. Skip it if there's nothing useful.
 **`concept`**: the `id` of the card in your `.mdx` that teaches this. Include it on every `why`.

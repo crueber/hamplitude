@@ -40,7 +40,7 @@ export function PowerSupplies_Ripple() {
         <Ln x1={x0} y1={y0} x2={x1} y2={y0} color={C.muted} width={1.5} />
         <Ln x1={x0} y1={y0} x2={x0} y2={y1 - 14} color={C.muted} width={1.5} />
         {[0, 5, 10, 15].map((v) => <T key={v} x={x0 - 6} y={gy(v)} anchor="end" size={12} color={C.muted}>{`${v}`}</T>)}
-        <T x={x1} y={y0 + 18} anchor="end" size={12} color={C.muted}>time: 3 mains cycles (50 ms)</T>
+        <T x={x1} y={y0 + 18} anchor="end" size={12} color={C.muted}>time: 3 line cycles (50 ms)</T>
         <polyline points={line(raw)} fill="none" stroke={C.muted} strokeWidth={1.8} strokeDasharray="5 4" strokeLinejoin="round" />
         <polyline points={line(out)} fill="none" stroke={C.voltage} strokeWidth={3.2} strokeLinejoin="round" />
         <T x={x0 + 14} y={y0 + 18} size={12} color={C.muted}>dashed: rectifier output with no capacitor</T>

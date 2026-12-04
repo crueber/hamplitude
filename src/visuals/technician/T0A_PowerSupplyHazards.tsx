@@ -17,7 +17,7 @@ export function PowerSupplyHazards() {
       <Chip x={290} w={128} text="disrupt cells" />
       <Chip x={428} w={150} text="clench muscles" />
 
-      {/* mains cord into power supply */}
+      {/* AC power cord into power supply */}
       <rect x={20} y={96} width={46} height={34} rx={6} fill={C.fill2} stroke={C.ink} strokeWidth={2.5} />
       <Ln x1={66} y1={113} x2={168} y2={113} color={C.ink} width={5} />
       <T x={43} y={148} anchor="middle" size={12} color={C.muted}>plug</T>

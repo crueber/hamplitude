@@ -9,13 +9,13 @@ const SCENARIOS: Record<string, Scenario> = {
   tx: {
     name: 'Your signal in a neighbor’s TV',
     source: { head: 'Your transmitter', lines: ['clean it up, lower power'], who: 'you' },
-    path: { head: 'Air, mains wiring, cables', lines: ['move antenna, add chokes'], who: 'shared' },
+    path: { head: 'Air, AC wiring, cables', lines: ['move antenna, add chokes'], who: 'shared' },
     victim: { head: 'Their TV or stereo', lines: ['filter at its input', 'needs their cooperation'], who: 'them' },
   },
   noise: {
     name: 'A neighbor’s LED lamp in your receiver',
     source: { head: 'Their LED lamp or charger', lines: ['replace or filter it', 'needs their cooperation'], who: 'them' },
-    path: { head: 'Air and mains wiring', lines: ['filter your power lead', 'move your antenna'], who: 'shared' },
+    path: { head: 'Air and AC wiring', lines: ['filter your power lead', 'move your antenna'], who: 'shared' },
     victim: { head: 'Your receiver', lines: ['noise-canceling, DSP', 'a quieter antenna spot'], who: 'you' },
   },
   mic: {

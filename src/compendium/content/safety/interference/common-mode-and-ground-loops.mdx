@@ -4,7 +4,7 @@ import { GroundZ } from '@/visuals/general/G4C_GroundZ'
 
 ## What it is
 
-Many interference problems travel by a path nobody drew on the schematic: current that flows along the **outside** of cables and through the **ground connections** between equipment. Two forms matter. **Common-mode current** is RF flowing the same way on every conductor of a cable, so the cable behaves as an antenna. A **ground loop** is a closed ring made by two ground connections, which carries unwanted current, usually mains hum.
+Many interference problems travel by a path nobody drew on the schematic: current that flows along the **outside** of cables and through the **ground connections** between equipment. Two forms matter. **Common-mode current** is RF flowing the same way on every conductor of a cable, so the cable behaves as an antenna. A **ground loop** is a closed ring made by two ground connections, which carries unwanted current, usually AC line hum.
 
 <Facts items={[
   ['Differential current', 'the wanted signal: equal and opposite, fields cancel'],
@@ -25,7 +25,7 @@ The usual causes are an unbalanced antenna or feed point, a feed line the antenn
 
 <CommonModeAndGroundLoops_Loop />
 
-Equipment that is connected to the mains safety ground and also connected by a signal cable has **two** paths to ground: through the house wiring and through the cable shield. Those two ground points are not at exactly the same potential, because currents in the building wiring make small voltage drops. That small voltage drives current round the loop, and because the shield is part of the signal path the audio picks it up as **hum**. A big loop also picks up magnetic fields from nearby mains wiring. The loop does not have to carry RF: this is mostly 60 Hz and its harmonics, and it stays when you transmit on no band at all.
+Equipment that is connected to the AC safety ground and also connected by a signal cable has **two** paths to ground: through the house wiring and through the cable shield. Those two ground points are not at exactly the same potential, because currents in the building wiring make small voltage drops. That small voltage drives current round the loop, and because the shield is part of the signal path the audio picks it up as **hum**. A big loop also picks up magnetic fields from nearby AC wiring. The loop does not have to carry RF: this is mostly 60 Hz and its harmonics, and it stays when you transmit on no band at all.
 
 Ways out, from the easiest:
 

@@ -2,7 +2,7 @@ import { Box, C, Diagram, Ln, T } from '../kit'
 
 const COLS = [
   { x: 10, head: 'Safety (fault)', col: C.good, lines: ['A fault gets an easy path', 'back to the panel, so the', 'breaker trips and the case', 'never stays live.'] },
-  { x: 224, head: 'Lightning', col: C.resist, lines: ['A path to earth for a surge.', 'Every ground is bonded, so', 'no point rises far above', 'the others.'] },
+  { x: 224, head: 'Lightning', col: C.resist, lines: ['A path to ground for a surge.', 'Every ground is bonded, so', 'no point rises far above', 'the others.'] },
   { x: 438, head: 'RF', col: C.signal, lines: ['A short, low-impedance', 'return keeps RF off cases', 'and cables. Wire length', 'matters.'] },
 ]
 
@@ -10,7 +10,7 @@ const COLS = [
 export function GroundingAndBonding_Purposes() {
   return (
     <Diagram w={640} h={340}
-      title="Three different jobs for grounding. Safety ground: a fault current path from the radio case back to the panel so the breaker trips. Lightning ground: a path from the antenna mast to bonded ground rods in the earth. RF ground: a short wide strap from the radio chassis to a ground bar."
+      title="Three different jobs for grounding. Safety ground: a fault current path from the radio case back to the panel so the breaker trips. Lightning ground: a path from the antenna mast to bonded ground rods in the ground. RF ground: a short wide strap from the radio chassis to a ground bar."
       caption="Three jobs, three demands: a fault path, a surge path and a low-impedance RF return.">
       {COLS.map((c) => (
         <g key={c.head}>

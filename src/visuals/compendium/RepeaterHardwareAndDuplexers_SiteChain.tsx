@@ -4,7 +4,7 @@ import { Box, C, Diagram, Ln, T } from '../kit'
 export function RepeaterHardwareAndDuplexers_SiteChain() {
   return (
     <Diagram w={640} h={330}
-      title="A repeater site has two paths. The RF path runs from the antenna through the feed line and its surge arrestor to the duplexer, then to the receiver and transmitter, which the controller manages. The power path runs from the AC mains through a surge protector to a supply and charger that float a backup battery feeding the radios. The arrestor and the surge protector bond to one common ground."
+      title="A repeater site has two paths. The RF path runs from the antenna through the feed line and its surge arrestor to the duplexer, then to the receiver and transmitter, which the controller manages. The power path runs from the AC line through a surge protector to a supply and charger that float a backup battery feeding the radios. The arrestor and the surge protector bond to one common ground."
       caption="Two paths, one ground. Failure usually starts at the edges: antenna and feed line, or the AC supply.">
       <T x={14} y={14} size={13} bold color={C.signal}>RF path</T>
       <Box x={14} y={72} w={88} h={56} label="Antenna" sub="on the tower" color={C.signal} size={14} />
@@ -23,7 +23,7 @@ export function RepeaterHardwareAndDuplexers_SiteChain() {
       <T x={338} y={180} size={13} bold color={C.muted}>one common ground</T>
 
       <T x={14} y={206} size={13} bold color={C.voltage}>Power path</T>
-      <Box x={14} y={232} w={88} h={56} label="AC mains" sub="may fail" color={C.voltage} size={14} />
+      <Box x={14} y={232} w={88} h={56} label="AC line" sub="may fail" color={C.voltage} size={14} />
       <Box x={140} y={232} w={124} h={56} label="Surge protector" sub="at the entry" color={C.resist} size={14} />
       <Box x={302} y={232} w={96} h={56} label="Supply" sub="and charger" color={C.voltage} size={14} />
       <Box x={436} y={232} w={100} h={56} label="Battery" sub="floated, backup" color={C.good} size={14} />

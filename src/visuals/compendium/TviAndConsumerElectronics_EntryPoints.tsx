@@ -19,7 +19,7 @@ const INFO: Record<Door, { name: string; symptom: string; why: string; fix: stri
   power: {
     name: 'AC power cord',
     symptom: 'Changes when you move the cord or plug it elsewhere',
-    why: 'RF rides in on the mains wiring as common-mode current',
+    why: 'RF rides in on the AC wiring as common-mode current',
     fix: 'Ferrite on the cord, or a plug-in line filter',
   },
   case: {
