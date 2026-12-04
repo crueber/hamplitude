@@ -136,7 +136,7 @@ export function seoFor(rawPath: string): Seo {
     if (!b) return none('Not found')
     if (!art) {
       return {
-        title: `${b.title} (${s.title}) | ${SITE_NAME} compendium`,
+        title: `${b.title} | ${SITE_NAME} compendium`,
         description: clip(`${b.blurb} ${b.articles.length} articles: ${b.articles.slice(0, 4).map((a) => a.title).join(', ')}${b.articles.length > 4 ? ' and more' : ''}.`),
         path, type: 'website',
         jsonLd: [breadcrumb([['Home', '/'], ['Compendium', '/compendium'], [s.title, `/compendium/${s.slug}`], [b.title, `/compendium/${s.slug}/${b.slug}`]])],

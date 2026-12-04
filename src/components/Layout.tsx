@@ -7,7 +7,7 @@ import { LogoMark } from './Logo'
 import { ContactEmail } from './ContactEmail'
 import { Seo } from './Seo'
 import { TELEGRAM_URL } from '@/lib/author'
-import { classHref, samePath } from '@/lib/href'
+import { classHref, samePath, siteHref } from '@/lib/href'
 
 const KOFI_URL = 'https://ko-fi.com/crueber'
 
@@ -36,10 +36,10 @@ export function Layout() {
                 <i className="dot" />{l === 'technician' ? <><span className="full">Technician</span><span className="short">Tech</span></> : POOLS[l].name}
               </Link>
             ))}
-            <Link to="/compendium/" {...navState(under('/compendium'), 'cmp-link')}>
+            <Link to={siteHref('/compendium')} {...navState(under('/compendium'), 'cmp-link')}>
               <i className="dot" />Compendium
             </Link>
-            <Link to="/about/" {...navState(under('/about'), 'nav-about')}>About</Link>
+            <Link to={siteHref('/about')} {...navState(under('/about'), 'nav-about')}>About</Link>
             {streak > 1 && <span className="streak" title="Days in a row you've practiced">🔥 {streak}</span>}
             <button className="icon-btn" onClick={cycleTheme} aria-label={`Theme: ${theme}. Click to change.`} title={`Theme: ${theme}`}>
               <ThemeIcon theme={theme} />
