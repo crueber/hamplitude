@@ -135,9 +135,10 @@ export function seoFor(rawPath: string): Seo {
     const b = getSub(sec, sub)
     if (!b) return none('Not found')
     if (!art) {
+      const n = b.articles.length
       return {
         title: `${b.title} | ${SITE_NAME} compendium`,
-        description: clip(`${b.blurb} ${b.articles.length} articles: ${b.articles.slice(0, 4).map((a) => a.title).join(', ')}${b.articles.length > 4 ? ' and more' : ''}.`),
+        description: clip(`${b.blurb} ${n} article${n === 1 ? '' : 's'}: ${b.articles.slice(0, 4).map((a) => a.title).join(', ')}${n > 4 ? ' and more' : ''}.`),
         path, type: 'website',
         jsonLd: [breadcrumb([['Home', '/'], ['Compendium', '/compendium'], [s.title, `/compendium/${s.slug}`], [b.title, `/compendium/${s.slug}/${b.slug}`]])],
       }

@@ -149,7 +149,7 @@ export const SECTIONS: SectionDef[] = [
         ['batteries', 'Batteries', 'Chemistries, capacity, internal resistance and charging.'],
         ['wire-and-cable', 'Wire, cable and gauge', 'AWG, current ratings, and where each wire type belongs.'],
       ]),
-      sub('semiconductors', 'Semiconductors and vacuum tubes', 'Diodes, transistors and the devices built from them.', [
+      sub('semiconductors', 'Semiconductors and vacuum tubes', 'Diodes, transistors, ICs and vacuum tubes.', [
         ['semiconductor-basics', 'Semiconductor basics', 'Doping, P-N junctions and how they conduct.'],
         ['diodes', 'Diodes', 'Rectifier, zener, Schottky, varactor, PIN and LED.'],
         ['bipolar-transistors', 'Bipolar transistors', 'A small base current controlling a big collector current.'],
@@ -390,7 +390,7 @@ export const SECTIONS: SectionDef[] = [
         ['special-events', 'Special events, IOTA and lighthouses', 'Temporary stations and award programs.'],
         ['mobile-operation', 'Mobile and maritime mobile', 'Operating on the move.'],
       ]),
-      sub('space', 'Satellites, moonbounce and the sky', 'Operating through and off things in orbit.', [
+      sub('space', 'Satellites, moonbounce and the sky', 'Satellites, moonbounce, balloons and radio astronomy.', [
         ['amateur-satellites', 'Amateur satellites', 'Orbiting repeaters and transponders.'],
         ['satellite-operating', 'Working satellites', 'Tracking, Doppler and a pass.'],
         ['iss-and-ariss', 'ISS and ARISS', 'Talking to astronauts.'],
@@ -524,7 +524,7 @@ export const SECTIONS: SectionDef[] = [
       ], 'MURS is not amateur radio. It needs no individual license, but its radios must be FCC-certified, and repeaters and signal boosters are not allowed.'),
       sub('compared', 'FRS, GMRS, CB and MURS compared', 'How the personal radio services line up, side by side.', [
         ['personal-radio-services-compared', 'Personal radio services compared', 'FRS, GMRS, CB and MURS side by side: licenses, power, antennas and what each is for.'],
-      ], 'These are the Personal Radio Services in Part 95 of the FCC rules. None of them is amateur radio, and amateur radio has its own rules.'),
+      ], 'These are among the Personal Radio Services in Part 95 of the FCC rules. None of them is amateur radio, and amateur radio has its own rules.'),
     ],
   },
   {
