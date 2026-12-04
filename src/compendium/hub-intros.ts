@@ -19,5 +19,5 @@ export const HUB_INTROS: Record<string, string> = {
   'activities/space':
     'This hub covers radio that goes beyond the ground: amateur satellites and how to work a pass, contacts with the International Space Station through ARISS, moonbounce (EME), high-altitude balloons, and listening to the Sun and sky as a radio astronomer. It is for operators curious about space, from a first satellite pass on a handheld to the far harder case of moonbounce. Start with “Amateur satellites”, then “Working satellites”.',
   'safety/safety':
-    'This hub covers the hazards of an amateur station: RF exposure, mains power and shack wiring, towers and climbing, lightning, batteries and fire, soldering fumes and lead, and grounding and bonding. It is for anyone setting up a station or working at height. Start with “RF exposure” and “Electrical safety”, and read “Tower and climbing safety” before any work at height.',
+    'This hub covers the hazards of an amateur station: RF exposure, AC line power and shack wiring, towers and climbing, lightning, batteries and fire, soldering fumes and lead, and grounding and bonding. It is for anyone setting up a station or working at height. Start with “RF exposure” and “Electrical safety”, and read “Tower and climbing safety” before any work at height.',
 }
