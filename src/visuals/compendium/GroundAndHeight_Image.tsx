@@ -8,7 +8,7 @@ export function GroundAndHeight_Image() {
   const gy = 202 // ground line
   const panel = (ox: number, h: number, kind: 'horiz' | 'vert') => {
     const sx = ox + 52 // antenna x
-    const sy = gy - h // antenna (centre) y
+    const sy = gy - h // antenna (center) y
     const iy = gy + h // image y
     const bx = sx + h / tan // ground bounce x
     const ex = ox + 240

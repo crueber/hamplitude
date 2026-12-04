@@ -27,7 +27,7 @@ export function P25AndNxdn_Access() {
   return (
     <Diagram w={640} h={300}
       title="Three ways digital voice shares spectrum: one call per 12.5 kilohertz channel, two calls each in a 6.25 kilohertz channel, or two calls taking turns in time slots on a 12.5 kilohertz channel"
-      caption="Frequency runs up, time runs right. Colours show different calls. NXDN also has a 12.5 kHz option.">
+      caption="Frequency runs up, time runs right. Colors show different calls. NXDN also has a 12.5 kHz option.">
       {cols.map((c, i) => (
         <g key={c.head}>
           <rect x={c.x} y={14} width={w} height={278} rx={12} fill={C.fill} stroke={C.muted} strokeWidth={1.5} />

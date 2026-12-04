@@ -1,6 +1,6 @@
 import { C, Diagram, Ln, T } from '../kit'
 
-/** RACES: control operator needs an FCC amateur licence; routine drills are capped at 1 hour per week. */
+/** RACES: control operator needs an FCC amateur license; routine drills are capped at 1 hour per week. */
 export function G2B_Races() {
   const wk = (x: number, n: number) => (
     <g key={n}>

@@ -5,7 +5,7 @@ const LO = -10, HI = 30 // the meter's useful span, dB relative to its reference
 
 /** Free-space level versus distance, and why an attenuator keeps the meter on scale near the fox. Illustrative numbers. */
 export function FoxHuntingAndArdf_Attenuator() {
-  const [lg, setLg] = useState(2.3) // log10 of distance in metres
+  const [lg, setLg] = useState(2.3) // log10 of distance in meters
   const [att, setAtt] = useState(0)
   const d = 10 ** lg
   const lvl = -20 * Math.log10(d / 1000) // 0 dB at 1 km
@@ -17,7 +17,7 @@ export function FoxHuntingAndArdf_Attenuator() {
   return (
     <>
       <Diagram w={640} h={230}
-        title={`Receiver meter at ${fmt(d, 3)} metres from the fox with ${att} dB of attenuation: the signal is ${fmt(shown, 3)} dB relative to the reference, ${state}`}
+        title={`Receiver meter at ${fmt(d, 3)} meters from the fox with ${att} dB of attenuation: the signal is ${fmt(shown, 3)} dB relative to the reference, ${state}`}
         caption="Illustrative free-space numbers. Level rises 6 dB each time the distance halves; attenuation shifts it back on scale.">
         <rect x={x0} y={40} width={x1 - x0} height={34} rx={8} fill={C.fill} />
         <rect x={x0} y={40} width={Math.max(0, X(shown) - x0)} height={34} rx={8} fill={col} fillOpacity={0.45} stroke={col} strokeWidth={2} />

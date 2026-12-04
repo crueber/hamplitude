@@ -6,7 +6,7 @@ export function CharacteristicImpedance_Ladder() {
   const secs = [0, 1, 2, 3].map((k) => 90 + k * 118)
   return (
     <Diagram w={640} h={332}
-      title="A transmission line modelled as a ladder of small series inductors and shunt capacitors. The ratio of voltage to current of a wave travelling on it is the square root of L over C, called the characteristic impedance. A line of any length ending in that impedance behaves like a resistor of that value."
+      title="A transmission line modeled as a ladder of small series inductors and shunt capacitors. The ratio of voltage to current of a wave traveling on it is the square root of L over C, called the characteristic impedance. A line of any length ending in that impedance behaves like a resistor of that value."
       caption="Every stretch of line has a little inductance (series) and capacitance (shunt). Their ratio, not any resistance, sets Z0.">
       <T x={20} y={20} size={14} bold>Every stretch of line is a tiny series L and a tiny shunt C</T>
       <Ln x1={x0} y1={bot} x2={x1 + 30} y2={bot} color={C.ink} width={2.2} />

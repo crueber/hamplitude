@@ -3,7 +3,7 @@ import { Box, C, Choice, Controls, Diagram, Readout, Slider, T, Wire, fmt } from
 
 const SUPPLY = 13.8
 const awgMm = (n: number) => 0.127 * Math.pow(92, (36 - n) / 39) // AWG diameter in mm
-// copper at about 20 C: resistivity 1.724e-8 ohm-metre; result in ohms per foot
+// copper at about 20 C: resistivity 1.724e-8 ohm-meter; result in ohms per foot
 const ohmsPerFoot = (n: number) => (1.724e-8 / (Math.PI * (awgMm(n) / 2000) ** 2)) * 0.3048
 
 /** Voltage lost in the two power leads between a 13.8 V supply and a radio. */

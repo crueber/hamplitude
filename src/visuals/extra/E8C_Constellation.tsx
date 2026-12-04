@@ -63,10 +63,10 @@ export function Constellation() {
         <T x={402} y={94} size={13} color={C.muted}>received, read correctly</T>
         <circle cx={382} cy={122} r={4} fill={C.bad} />
         <T x={402} y={122} size={13} color={C.muted}>received, misread</T>
-        <T x={372} y={166} size={13} color={C.muted}>Distance from centre = amplitude</T>
-        <T x={372} y={186} size={13} color={C.muted}>Angle around centre = phase</T>
+        <T x={372} y={166} size={13} color={C.muted}>Distance from center = amplitude</T>
+        <T x={372} y={186} size={13} color={C.muted}>Angle around center = phase</T>
         <T x={372} y={226} size={13} color={C.muted}>I and Q: two carriers, 90° apart</T>
-        <T x={372} y={246} size={13} color={C.muted}>Neighbours differ by one bit (Gray)</T>
+        <T x={372} y={246} size={13} color={C.muted}>Neighbors differ by one bit (Gray)</T>
       </Diagram>
       <Controls>
         <Choice label="Modulation" value={mode} onChange={setMode} options={[{ value: 'bpsk', label: 'BPSK' }, { value: 'qpsk', label: 'QPSK' }, { value: 'qam16', label: '16-QAM' }]} />

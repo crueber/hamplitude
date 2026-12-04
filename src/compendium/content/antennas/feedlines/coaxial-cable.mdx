@@ -3,7 +3,7 @@ import { CoaxLayers } from '@/visuals/technician/T7C_CoaxLayers'
 
 ## What it is
 
-Coaxial cable ("coax") is a centre conductor wrapped in an insulator, then a tubular shield, then a jacket. It is the default feed line in amateur radio because it is self-contained: you can run it along a mast, bury it, or lay it next to metal without disturbing the antenna.
+Coaxial cable ("coax") is a center conductor wrapped in an insulator, then a tubular shield, then a jacket. It is the default feed line in amateur radio because it is self-contained: you can run it along a mast, bury it, or lay it next to metal without disturbing the antenna.
 
 <Facts items={[
   ['Typical impedance', '50 Ω for radios and antennas; 75 Ω for cable TV and video'],
@@ -16,7 +16,7 @@ Coaxial cable ("coax") is a centre conductor wrapped in an insulator, then a tub
 
 <CoaxialCable_Fields />
 
-The signal travels in the insulator between the centre conductor and the shield. The current on the centre conductor is matched by an equal and opposite current on the inside surface of the shield, so their fields cancel outside the cable. At radio frequencies, current crowds onto surfaces (skin effect), so the **inside** of the shield carries the signal while the **outside** is a separate conductor. That detail matters later: if current ever flows on the outside, the cable itself radiates and picks up noise. See <Ref to="common-mode-chokes" />.
+The signal travels in the insulator between the center conductor and the shield. The current on the center conductor is matched by an equal and opposite current on the inside surface of the shield, so their fields cancel outside the cable. At radio frequencies, current crowds onto surfaces (skin effect), so the **inside** of the shield carries the signal while the **outside** is a separate conductor. That detail matters later: if current ever flows on the outside, the cable itself radiates and picks up noise. See <Ref to="common-mode-chokes" />.
 
 The ratio of the conductor sizes and the insulator together set the <Ref to="characteristic-impedance">characteristic impedance</Ref>. The insulator also sets the <Ref to="feed-line-loss">velocity factor</Ref>.
 

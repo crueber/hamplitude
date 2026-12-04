@@ -20,7 +20,7 @@ export function Balloons_Horizon() {
   return (
     <>
       <Diagram w={640} h={390}
-        title={`A balloon at ${h} kilometres altitude has a line of sight to the horizon about ${geo.toFixed(0)} kilometres away, or about ${radio.toFixed(0)} kilometres allowing for slight bending of VHF and UHF by the atmosphere`}
+        title={`A balloon at ${h} kilometers altitude has a line of sight to the horizon about ${geo.toFixed(0)} kilometers away, or about ${radio.toFixed(0)} kilometers allowing for slight bending of VHF and UHF by the atmosphere`}
         caption="Straight-line radio horizon from a balloon. Curvature and height are heavily exaggerated; real distances are in the readouts.">
         <path d={`M${cx - 330},${cy - Math.sqrt(R * R - 330 * 330)} A${R},${R} 0 0 1 ${cx + 330},${cy - Math.sqrt(R * R - 330 * 330)} L${cx + 330},390 L${cx - 330},390 Z`} fill={C.fill2} stroke={C.muted} strokeWidth={2} />
         <Ln x1={bx} y1={by} x2={lx} y2={gy} color={C.signal} width={3} dash="7 5" />

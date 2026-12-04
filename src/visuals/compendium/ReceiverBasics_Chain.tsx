@@ -84,7 +84,7 @@ export function ReceiverBasics_Chain() {
   return (
     <Diagram w={640} h={236}
       title="Receiver chain from antenna to speaker: antenna, RF stage, mixer, IF filter, detector, audio amplifier, each with a sketch of what the signal looks like after that stage"
-      caption="Each stage does one job. The wanted signal (teal) starts tiny among stronger neighbours (grey) and ends as sound. Sketches are illustrative.">
+      caption="Each stage does one job. The wanted signal (teal) starts tiny among stronger neighbors (gray) and ends as sound. Sketches are illustrative.">
       {names.map((n, i) => (
         <g key={n}>
           <rect x={bx(i)} y={10} width={BW} height={44} rx={10} fill={C.fill} stroke={C.signal} strokeWidth={2} />

@@ -77,7 +77,7 @@ export function Home() {
       </header>
       </div>
 
-      {/* window-wide separator, outside the centred column */}
+      {/* window-wide separator, outside the centered column */}
       <div className="hm-band"><WaveBand /></div>
 
       <div className="wrap">

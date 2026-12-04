@@ -3,7 +3,7 @@ import { C, Controls, Diagram, Slider, T, TAU, fmt } from '../kit'
 
 const sup = (n: number) => String(n).split('').map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('')
 
-/** Quantisation: n bits give 2^n levels. Step = full range ÷ levels. */
+/** Quantization: n bits give 2^n levels. Step = full range ÷ levels. */
 export function Bits() {
   const [bits, setBits] = useState(10)
   const levels = 2 ** bits

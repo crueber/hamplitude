@@ -1,6 +1,6 @@
 import { C, Diagram, Ln, T } from '../kit'
 
-/** Licence life: 10-year term, renew from 90 days before expiry, 2-year grace with no transmitting. */
+/** License life: 10-year term, renew from 90 days before expiry, 2-year grace with no transmitting. */
 export function T1C_Lifecycle() {
   const xs = { start: 20, win: 300, exp: 420, end: 620 }
   return (

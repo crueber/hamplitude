@@ -33,7 +33,7 @@ export function Selectivity() {
           <span className="ctl-label" style={{ display: 'block', marginBottom: 6 }}>Receiver bandwidth</span>
           <Choice label="Bandwidth" value={w} onChange={setW} options={[{ value: 2400, label: '2.4 kHz (SSB)' }, { value: 500, label: '500 Hz' }, { value: 250, label: '250 Hz' }]} />
         </div>
-        <Slider label="IF shift" value={s} min={-300} max={300} step={10} onChange={setS} format={(v) => (v === 0 ? 'centred' : `${v > 0 ? '+' : ''}${v} Hz`)} color="var(--d-power)" />
+        <Slider label="IF shift" value={s} min={-300} max={300} step={10} onChange={setS} format={(v) => (v === 0 ? 'centered' : `${v > 0 ? '+' : ''}${v} Hz`)} color="var(--d-power)" />
         <Readout label="Result" value={status} color={col} />
       </Controls>
     </>

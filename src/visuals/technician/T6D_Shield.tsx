@@ -13,7 +13,7 @@ export function Shield() {
   }
   return (
     <Diagram w={640} h={280} title="Left: an unshielded wire picks up unwanted signals. Right: the same wire inside a shield. The shield blocks them from reaching the wire, and keeps the wire's own signal from leaking out."
-      caption="The shield blocks unwanted signals from coupling to the wire, or from the wire out to its neighbours.">
+      caption="The shield blocks unwanted signals from coupling to the wire, or from the wire out to its neighbors.">
       <line x1={320} y1={14} x2={320} y2={262} stroke={C.fill2} strokeWidth={2} strokeDasharray="4 5" />
       <T x={160} y={22} anchor="middle" bold size={16}>Plain wire</T>
       <T x={480} y={22} anchor="middle" bold size={16}>Shielded wire</T>

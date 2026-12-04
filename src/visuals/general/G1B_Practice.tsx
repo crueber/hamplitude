@@ -1,6 +1,6 @@
 import { C, Diagram, T } from '../kit'
 
-/** Three judgement calls and who or what settles each. */
+/** Three judgment calls and who or what settles each. */
 export function G1B_Practice() {
   const cards = [
     { h: 'Not covered by Part 97?', a: 'The FCC decides', b: '"good engineering and', c: 'good amateur practice"', col: C.signal },

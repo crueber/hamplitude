@@ -4,7 +4,7 @@ import { C, Diagram, Ln, T } from '../kit'
 const S = 22 // px per dB
 const X0 = 150
 
-/** Idealised budget: dropping to 5 W costs about 13 dB, a narrow CW filter wins about 12 dB back. */
+/** Idealized budget: dropping to 5 W costs about 13 dB, a narrow CW filter wins about 12 dB back. */
 export function QrpCw_Budget() {
   const a = 13.01, b = 12.04
   const row = (y: number, label: string, start: number, delta: number, color: string, txt: string) => {
@@ -18,8 +18,8 @@ export function QrpCw_Budget() {
     )
   }
   return (
-    <Diagram w={640} h={236} title="Idealised signal budget in decibels: cutting from 100 watts to 5 watts loses 13 decibels, a 150 hertz CW filter instead of a 2400 hertz SSB filter gains back about 12 decibels, leaving a net loss of about 1 decibel"
-      caption="Idealised, noise-limited comparison. Real gains depend on the filter, the noise and how SSB power is measured. Illustrative.">
+    <Diagram w={640} h={236} title="Idealized signal budget in decibels: cutting from 100 watts to 5 watts loses 13 decibels, a 150 hertz CW filter instead of a 2400 hertz SSB filter gains back about 12 decibels, leaving a net loss of about 1 decibel"
+      caption="Idealized, noise-limited comparison. Real gains depend on the filter, the noise and how SSB power is measured. Illustrative.">
       <Ln x1={X0} y1={20} x2={X0} y2={176} color={C.muted} width={2} />
       <T x={X0} y={10} size={12.5} color={C.muted} anchor="middle">0 dB</T>
       {row(24, '100 W to 5 W', 0, a, C.resist, '−13 dB')}

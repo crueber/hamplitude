@@ -5,7 +5,7 @@ export function G2E_Mesh() {
   const N: [number, number][] = [[90, 70], [250, 50], [420, 80], [560, 60], [170, 180], [340, 190], [500, 200]]
   const L: [number, number][] = [[0, 1], [1, 2], [2, 3], [0, 4], [1, 4], [1, 5], [2, 5], [2, 6], [3, 6], [4, 5], [5, 6]]
   return (
-    <Diagram w={640} h={290} title="An AREDN mesh network: many nodes link to several neighbours, so data can take more than one route. Its purpose is high-speed data services during an emergency or community event" caption="AREDN mesh: nodes link to many neighbours, so data has more than one route.">
+    <Diagram w={640} h={290} title="An AREDN mesh network: many nodes link to several neighbors, so data can take more than one route. Its purpose is high-speed data services during an emergency or community event" caption="AREDN mesh: nodes link to many neighbors, so data has more than one route.">
       {L.map(([i, j]) => <Ln key={`${i}-${j}`} x1={N[i][0]} y1={N[i][1]} x2={N[j][0]} y2={N[j][1]} color={C.signal} width={2.5} />)}
       {N.map(([x, y], i) => (
         <g key={i}>

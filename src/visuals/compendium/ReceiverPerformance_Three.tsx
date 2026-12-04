@@ -21,8 +21,8 @@ export function ReceiverPerformance_Three() {
   const x3 = px[2]
   return (
     <Diagram w={640} h={282}
-      title="Three receiver specifications drawn as pictures. Sensitivity: a signal must stand above the noise floor to be heard. Selectivity: a filter passes the wanted signal and rejects strong neighbours outside its passband. Dynamic range: the span from the noise floor up to where strong signals begin to cause distortion."
-      caption="Sensitivity looks down at the noise, selectivity looks sideways at neighbours, dynamic range is the whole span in between.">
+      title="Three receiver specifications drawn as pictures. Sensitivity: a signal must stand above the noise floor to be heard. Selectivity: a filter passes the wanted signal and rejects strong neighbors outside its passband. Dynamic range: the span from the noise floor up to where strong signals begin to cause distortion."
+      caption="Sensitivity looks down at the noise, selectivity looks sideways at neighbors, dynamic range is the whole span in between.">
       {/* titles */}
       {[['Sensitivity', 'How weak can it hear?', C.signal], ['Selectivity', 'How close can it separate?', C.power], ['Dynamic range', 'How strong can it cope with?', C.bad]].map(([t, s, col], i) => (
         <g key={t}>
@@ -64,7 +64,7 @@ export function ReceiverPerformance_Three() {
 
       {/* captions */}
       <Lines x={px[0]} y={218} size={12} color={C.muted} lh={16} lines={['Set by noise: the receiver’s', 'own noise and the bandwidth.', 'Matters most on quiet bands.']} />
-      <Lines x={px[1]} y={218} size={12} color={C.muted} lh={16} lines={['Set by the filter: how narrow', 'it is and how steep its sides.', 'Close neighbours need both.']} />
+      <Lines x={px[1]} y={218} size={12} color={C.muted} lh={16} lines={['Set by the filter: how narrow', 'it is and how steep its sides.', 'Close neighbors need both.']} />
       <Lines x={px[2]} y={218} size={12} color={C.muted} lh={16} lines={['The span in dB from the noise', 'floor up to where strong signals', 'distort. Key on crowded bands.']} />
     </Diagram>
   )

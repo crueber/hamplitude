@@ -4,7 +4,7 @@ type Kind = 'jp' | 'mn' | 'mp' | 'dn' | 'dp' | 'jn'
 
 const S = { stroke: C.ink, strokeWidth: 2, fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
-/** One FET symbol in exam style, centred on (0,0), circle radius 40. Arrow tip toward the channel bar = N-channel. */
+/** One FET symbol in exam style, centered on (0,0), circle radius 40. Arrow tip toward the channel bar = N-channel. */
 function FetSym({ kind }: { kind: Kind }) {
   const jfet = kind === 'jp' || kind === 'jn'
   const dual = kind === 'dn' || kind === 'dp'

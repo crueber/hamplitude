@@ -20,7 +20,7 @@ export function Indices() {
   const bx = 190, bw = 250
   return (
     <>
-      <Diagram w={640} h={300} title="Propagation dashboard: the solar flux index measures the Sun's 10.7 centimetre radio emission. The K index is the short-term and the A index the long-term stability of Earth's geomagnetic field."
+      <Diagram w={640} h={300} title="Propagation dashboard: the solar flux index measures the Sun's 10.7 centimeter radio emission. The K index is the short-term and the A index the long-term stability of Earth's geomagnetic field."
         caption="SFI is about the Sun. K and A are about Earth's magnetic field. Good/poor cut-offs are rough rules of thumb, not official limits.">
         {rows.map((r) => (
           <g key={r.name}>

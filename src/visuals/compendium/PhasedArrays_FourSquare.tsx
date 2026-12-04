@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { C, Choice, Controls, Diagram, T, TAU, fmt } from '../kit'
 
 // Four vertical elements at the corners of a square, side 1/4 wavelength, equal current magnitudes.
-// The element in the wanted direction lags 180 degrees, its two neighbours lag 90, the far corner 0.
+// The element in the wanted direction lags 180 degrees, its two neighbors lag 90, the far corner 0.
 const S = 0.25
 const CORNERS = [
   { x: S / 2, y: S / 2, name: 'NE' },

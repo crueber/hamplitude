@@ -1,12 +1,12 @@
 import { Capacitor, C, Diagram, Ln, T, Wire } from '../kit'
 
-/** A gamma match: coax shield bonded to the element centre, centre conductor through a series capacitor to a rod that taps the element. */
+/** A gamma match: coax shield bonded to the element center, center conductor through a series capacitor to a rod that taps the element. */
 export function StubsAndMatchingSections_Gamma() {
   const ey = 90, ry = 142, cx = 320, sx = 520
   return (
     <Diagram w={640} h={318}
-      title="A gamma match on a Yagi driven element. The coax shield is bonded to the centre of the element, which is mounted on the boom. The coax centre conductor runs through a series capacitor to a gamma rod parallel to the element. A sliding shorting strap connects the rod to the element away from the centre, where the impedance is higher."
-      caption="The element's centre is a voltage null, so it can sit on the metal boom. Tapping off-centre raises the impedance toward 50 Ω; the capacitor cancels the rod's inductance.">
+      title="A gamma match on a Yagi driven element. The coax shield is bonded to the center of the element, which is mounted on the boom. The coax center conductor runs through a series capacitor to a gamma rod parallel to the element. A sliding shorting strap connects the rod to the element away from the center, where the impedance is higher."
+      caption="The element's center is a voltage null, so it can sit on the metal boom. Tapping off-center raises the impedance toward 50 Ω; the capacitor cancels the rod's inductance.">
       <Ln x1={40} y1={ey} x2={600} y2={ey} color={C.ink} width={6} />
       <T x={40} y={ey - 38} size={13} bold>driven element (half wave)</T>
       {/* coax */}
@@ -17,8 +17,8 @@ export function StubsAndMatchingSections_Gamma() {
       {/* shield bonding */}
       <Wire pts={[[cx - 16, ry], [cx - 16, ey]]} color={C.ink} width={3} />
       <circle cx={cx - 16} cy={ey} r={5.5} fill={C.ink} />
-      <T x={cx - 28} y={(ey + ry) / 2} anchor="end" size={12.5} color={C.muted}>shield bonded to element centre</T>
-      {/* centre conductor, capacitor, gamma rod */}
+      <T x={cx - 28} y={(ey + ry) / 2} anchor="end" size={12.5} color={C.muted}>shield bonded to element center</T>
+      {/* center conductor, capacitor, gamma rod */}
       <Wire pts={[[cx, ry], [cx + 36, ry]]} color={C.resist} width={3} />
       <rect x={cx + 42} y={ry - 20} width={16} height={40} fill={C.bg} />
       <Capacitor x={cx + 50} y={ry} len={36} color={C.signal} />

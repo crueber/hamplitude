@@ -60,7 +60,7 @@ export function Sidebar({ current, onNavigate }: { current: string; onNavigate?:
                       const p = `${k}/${a.slug}`
                       return (
                         <li key={p}>
-                          {/* active from the route's normalised path, so the prerendered /x and the browser's /x/ agree */}
+                          {/* active from the route's normalized path, so the prerendered /x and the browser's /x/ agree */}
                           <Link to={articleHref(p)} onClick={onNavigate} aria-current={p === current ? 'page' : undefined} className={`art${p === current ? ' active' : ''}${hasArticle(p) ? '' : ' soon'}`}>
                             {a.title}
                           </Link>

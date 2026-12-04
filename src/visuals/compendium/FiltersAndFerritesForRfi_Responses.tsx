@@ -17,11 +17,11 @@ const PANELS: Panel[] = [
   { y: 228, title: 'Band-reject', sub: 'at an FM radio input', fn: notch, zones: [{ lo: 88, hi: 108, label: 'FM: passes', color: C.good, a: 'end' }, { lo: 144, hi: 148, label: '2 m: blocked', color: C.bad, a: 'start' }] },
 ]
 
-/** Idealised response of the three RFI filters on a log frequency axis. */
+/** Idealized response of the three RFI filters on a log frequency axis. */
 export function FiltersAndFerritesForRfi_Responses() {
   return (
-    <Diagram w={640} h={374} title="Idealised responses of three RFI filters on a logarithmic frequency axis. A low-pass filter at the transmitter passes the HF bands and blocks harmonics in the TV and FM range. A high-pass filter at a TV input blocks HF and passes TV channels. A band-reject filter at an FM radio blocks the 2 metre band and passes the FM broadcast band."
-      caption="Idealised shapes. The filter has to pass what you want and block what you do not, and its cutoff sits between the two.">
+    <Diagram w={640} h={374} title="Idealized responses of three RFI filters on a logarithmic frequency axis. A low-pass filter at the transmitter passes the HF bands and blocks harmonics in the TV and FM range. A high-pass filter at a TV input blocks HF and passes TV channels. A band-reject filter at an FM radio blocks the 2 meter band and passes the FM broadcast band."
+      caption="Idealized shapes. The filter has to pass what you want and block what you do not, and its cutoff sits between the two.">
       {[1, 10, 100, 1000].map((m) => (
         <g key={m}>
           <line x1={px(m)} y1={14} x2={px(m)} y2={312} stroke={C.fill2} strokeWidth={1.2} strokeDasharray="2 4" />

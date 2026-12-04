@@ -18,7 +18,7 @@ export function Acknowledgements() {
   return (
     <div className="wrap ack">
       <header className="ack-head">
-        <div className="eyebrow">Acknowledgements</div>
+        <div className="eyebrow">Acknowledgments</div>
         <h1>Built on other people's generosity</h1>
         <p className="lead">Hamplitude exists because of the people below. Thank you.</p>
       </header>

@@ -27,7 +27,7 @@ export function OverloadAndIntermod_Compression() {
     const x = -A + (i * 2 * A) / 40
     return `${i ? 'L' : 'M'}${(cx + x * sx).toFixed(1)},${(cy - Math.tanh(x) * sy).toFixed(1)}`
   }).join('')
-  // output waveform panel (normalised so the peak is the same height)
+  // output waveform panel (normalized so the peak is the same height)
   const wx0 = 360, wx1 = 620, wy = 92, wa = 48
   const peak = Math.tanh(A)
   const out = Array.from({ length: 121 }, (_, i) => {
@@ -41,8 +41,8 @@ export function OverloadAndIntermod_Compression() {
   const barW = Math.max(4, 260 * g)
   return (
     <>
-      <Diagram w={640} h={262} title={`An idealised amplifier whose output flattens at the extremes. A strong signal of relative size ${A.toFixed(1)} swings it into the flat region, which squares off the strong signal and cuts the gain seen by a weak wanted signal to ${g.toFixed(2)} of normal, or ${db.toFixed(1)} decibels.`}
-        caption="Idealised amplifier, illustrative numbers. The flattened peaks are new frequencies (harmonics and mixing products) and the lost gain is desensitisation.">
+      <Diagram w={640} h={262} title={`An idealized amplifier whose output flattens at the extremes. A strong signal of relative size ${A.toFixed(1)} swings it into the flat region, which squares off the strong signal and cuts the gain seen by a weak wanted signal to ${g.toFixed(2)} of normal, or ${db.toFixed(1)} decibels.`}
+        caption="Idealized amplifier, illustrative numbers. The flattened peaks are new frequencies (harmonics and mixing products) and the lost gain is desensitization.">
         <T x={20} y={20} size={13} bold color={C.muted}>Amplifier: output against input</T>
         <line x1={cx - 128} y1={cy} x2={cx + 128} y2={cy} stroke={C.muted} strokeWidth={1.5} />
         <line x1={cx} y1={cy - 84} x2={cx} y2={cy + 84} stroke={C.muted} strokeWidth={1.5} />
@@ -61,7 +61,7 @@ export function OverloadAndIntermod_Compression() {
         <rect x={wx0} y={198} width={260} height={18} rx={9} fill={C.fill} stroke={C.muted} strokeWidth={1.5} />
         <rect x={wx0} y={198} width={barW} height={18} rx={9} fill={g > 0.8 ? C.good : g > 0.4 ? C.resist : C.bad} />
         <T x={wx0} y={238} size={13} bold mono>{db.toFixed(1)} dB</T>
-        <T x={wx0 + 260} y={238} anchor="end" size={12} color={C.muted}>{db > -0.5 ? 'normal' : 'desensitised'}</T>
+        <T x={wx0 + 260} y={238} anchor="end" size={12} color={C.muted}>{db > -0.5 ? 'normal' : 'desensitized'}</T>
       </Diagram>
       <Controls>
         <Slider label="Strong signal level" value={A} min={0.2} max={4} step={0.1} onChange={setA} format={(v) => `${v.toFixed(1)} × the linear range`} color="var(--d-bad)" />

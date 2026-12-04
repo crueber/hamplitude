@@ -3,7 +3,7 @@ import { C, Controls, Diagram, Ln, Readout, Slider, T, fmt } from '../kit'
 
 /** Parallel-conductor line: Z0 depends on spacing and conductor radius, never on length or frequency. */
 export function G9A_Z0Geometry() {
-  const [sp, setSp] = useState(1.0) // centre-to-centre spacing, inches
+  const [sp, setSp] = useState(1.0) // center-to-center spacing, inches
   const [rad, setRad] = useState(0.04) // conductor radius, inches
   const [len, setLen] = useState(100) // length, feet
   const z0 = 276 * Math.log10(sp / rad) // ideal air-spaced line: 276 log10(2D/d) with d = 2r

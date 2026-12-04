@@ -4,7 +4,7 @@ import { C, Diagram, T } from '../kit'
 export function CertAndCommunityEvents_Venn() {
   return (
     <Diagram w={640} h={330}
-      title="CERT and amateur radio overlap: CERT trains neighbours in first aid, fire safety and light search and rescue; amateur radio supplies communication; both are trained volunteers who work with local agencies"
+      title="CERT and amateur radio overlap: CERT trains neighbors in first aid, fire safety and light search and rescue; amateur radio supplies communication; both are trained volunteers who work with local agencies"
       caption="Complementary skills. A CERT member who is also an amateur covers both circles.">
       <circle cx={240} cy={170} r={140} fill={C.current} fillOpacity={0.16} stroke={C.current} strokeWidth={2.5} />
       <circle cx={400} cy={170} r={140} fill={C.power} fillOpacity={0.16} stroke={C.power} strokeWidth={2.5} />

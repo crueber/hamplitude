@@ -13,7 +13,7 @@ export function G8A_Envelope() {
   for (let k = 1; k <= K; k++) {
     let a = 0, b = 0
     for (let i = 0; i < N; i++) { const v = A(i / N); a += v * Math.cos(TAU * k * i / N); b += v * Math.sin(TAU * k * i / N) }
-    side.push(Math.hypot(a, b) / N) // sideband amplitude = half of the 2/N-normalised harmonic
+    side.push(Math.hypot(a, b) / N) // sideband amplitude = half of the 2/N-normalized harmonic
   }
   const over = g > 1.0001
   const col = over ? C.bad : C.good

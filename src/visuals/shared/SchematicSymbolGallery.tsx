@@ -3,7 +3,7 @@ import { C, Diagram, T, Resistor, Capacitor, PolarizedCapacitor, Inductor, Batte
 
 /**
  * Gallery of the schematic symbols that appear in the official exam figures (T-1, T-2, T-3),
- * each with a one-line "how to recognise it" hook.
+ * each with a one-line "how to recognize it" hook.
  *
  *   <SymbolGallery group="basic" />   groups: basic | semi | variable | coils | all
  */
@@ -11,7 +11,7 @@ export type SymbolGroup = 'basic' | 'semi' | 'variable' | 'coils'
 
 const S = { stroke: C.ink, strokeWidth: 2.2, fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
-/** Exam-style lamp: a dome with a smaller dome inside. Centred, terminals at ±len/2. */
+/** Exam-style lamp: a dome with a smaller dome inside. Centered, terminals at ±len/2. */
 export function LampDome({ len = 64 }: { len?: number }) {
   return (
     <g {...S}>
@@ -36,7 +36,7 @@ function ChassisGround() {
   )
 }
 
-/** Exam-style antenna: flat-topped triangle with a centre line, lead below. */
+/** Exam-style antenna: flat-topped triangle with a center line, lead below. */
 function AntennaTri() {
   return (
     <g {...S} transform="translate(0,-2)">
@@ -139,7 +139,7 @@ const TILES: Record<string, Tile> = {
   zener: { name: 'Zener diode', hook: ['Diode with bent', 'ends on the bar'], draw: () => <Zener /> },
   led: { name: 'LED', hook: ['Diode with', 'light arrows out'], draw: () => <LEDSym /> },
   npn: { name: 'Transistor', hook: ['Three leads in a circle:', 'base, collector, emitter'], draw: () => <g transform="scale(0.62)"><Transistor x={-4} y={0} kind="npn" /></g> },
-  ic: { name: 'Integrated circuit', hook: ['A plain box with', 'leads, often labelled'], draw: () => <RegulatorIC /> },
+  ic: { name: 'Integrated circuit', hook: ['A plain box with', 'leads, often labeled'], draw: () => <RegulatorIC /> },
   vres: { name: 'Variable resistor', hook: ['Zigzag with an arrow', 'touching its middle'], draw: () => <VariableResistorExam /> },
   pot: { name: 'Potentiometer', hook: ['Resistor with a third', 'lead: the moving wiper'], draw: () => <Potentiometer /> },
   vcap: { name: 'Variable capacitor', hook: ['Capacitor with an', 'arrow through it'], draw: () => <VariableCapacitor /> },

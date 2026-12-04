@@ -21,18 +21,18 @@ In the **reactive near field** energy is stored in the fields and returned to th
 
 The boundaries are rules of thumb. A small antenna such as a dipole reaches the far field within a wavelength or so. For a large antenna the reactive region reaches roughly 0.62√(D³ ÷ λ) and the far field begins beyond 2D² ÷ λ, which grows with the square of its size: a 3 m dish at 10 GHz has a far field that begins about 600 m away.
 
-## Near-field behaviour
+## Near-field behavior
 
 <NearField />
 
-Near a dipole the electric field is strongest at the ends and the magnetic field at the centre, so the two peaks are in different places, and ground reflections and nearby objects change the fields from spot to spot. Nothing here is predicted by the simple far-field formulas.
+Near a dipole the electric field is strongest at the ends and the magnetic field at the center, so the two peaks are in different places, and ground reflections and nearby objects change the fields from spot to spot. Nothing here is predicted by the simple far-field formulas.
 
 ## Why it matters
 
 - **Pattern, gain and ERP** are far-field concepts. A measurement or a pattern plot only means what it says when taken far enough out; see <Ref to="radiation-patterns" />.
 - **RF exposure.** The usual power-density formulas assume the far field. Close to an antenna, especially within a wavelength or so, the field strength can differ from that prediction and vary a lot from point to point. Treat the area around an antenna conservatively and use the official guidance; see <Ref to="rf-exposure" />.
 - **Coupling.** Metal in the near field, such as a gutter, tower or another antenna, picks up energy and detunes the antenna. Keep such objects well clear of an antenna where you can.
-- **Small loops** and similar antennas favour one field (here magnetic) in the near field, which is why a small receiving loop can reject some local noise; see <Ref to="receive-loops-and-active-antennas" />.
+- **Small loops** and similar antennas favor one field (here magnetic) in the near field, which is why a small receiving loop can reject some local noise; see <Ref to="receive-loops-and-active-antennas" />.
 
 <E9B_FarField />
 

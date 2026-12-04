@@ -1,6 +1,6 @@
 import { C, Diagram, Ln, T } from '../kit'
 
-/** A smooth hump centred at cx on baseline `base`, half-width hw (to ~1/e^2), height h. */
+/** A smooth hump centered at cx on baseline `base`, half-width hw (to ~1/e^2), height h. */
 function hump(cx: number, hw: number, h: number, base: number) {
   const pts: string[] = []
   for (let dx = -hw * 1.6; dx <= hw * 1.6; dx += hw / 12) {

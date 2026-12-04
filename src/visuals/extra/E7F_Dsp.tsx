@@ -54,8 +54,8 @@ export function SsbQuadrature() {
         <T x={cx} y={base + 18} anchor="middle" size={12} color={C.muted}>carrier frequency</T>
         <path d={`M${cx - 96},${base} L${cx - 88},${base - 50} L${cx - 14},${base - 36} L${cx - 10},${base} Z`} fill={C.signal} fillOpacity={up ? 0.04 : 0.3} stroke={C.signal} strokeWidth={up ? 1.5 : 2.5} strokeDasharray={up ? '5 4' : undefined} />
         <path d={`M${cx + 10},${base} L${cx + 14},${base - 36} L${cx + 88},${base - 50} L${cx + 96},${base} Z`} fill={C.signal} fillOpacity={up ? 0.3 : 0.04} stroke={C.signal} strokeWidth={up ? 2.5 : 1.5} strokeDasharray={up ? undefined : '5 4'} />
-        <T x={cx - 52} y={base - 62} anchor="middle" size={13} bold color={up ? C.muted : C.signal}>{up ? 'cancelled' : 'lower'}</T>
-        <T x={cx + 52} y={base - 62} anchor="middle" size={13} bold color={up ? C.signal : C.muted}>{up ? 'upper' : 'cancelled'}</T>
+        <T x={cx - 52} y={base - 62} anchor="middle" size={13} bold color={up ? C.muted : C.signal}>{up ? 'canceled' : 'lower'}</T>
+        <T x={cx + 52} y={base - 62} anchor="middle" size={13} bold color={up ? C.signal : C.muted}>{up ? 'upper' : 'canceled'}</T>
       </Diagram>
       <div style={{ margin: '-6px 0 14px' }}>
         <Choice label="Combine" value={sub ? 'sub' : 'add'} onChange={(v) => setSub(v === 'sub')} options={[{ value: 'sub', label: 'Subtract paths' }, { value: 'add', label: 'Add paths' }]} />

@@ -2,7 +2,7 @@ import { SdrListening_Window } from '@/visuals/compendium/SdrListening_Window'
 
 ## What it is
 
-A **software-defined radio (SDR)** receiver digitises a whole slice of spectrum and leaves the tuning, filtering and demodulating to software. Inexpensive USB SDR dongles, of which the RTL-SDR is the best-known example, put a wideband receiver in reach of anyone with a computer. You can listen with one, see everything in a band at a glance, and learn a lot about how signals look.
+A **software-defined radio (SDR)** receiver digitizes a whole slice of spectrum and leaves the tuning, filtering and demodulating to software. Inexpensive USB SDR dongles, of which the RTL-SDR is the best-known example, put a wideband receiver in reach of anyone with a computer. You can listen with one, see everything in a band at a glance, and learn a lot about how signals look.
 
 <Facts items={[
   ['Window', 'typically a couple of MHz seen at once, set by the sample rate'],
@@ -15,7 +15,7 @@ A **software-defined radio (SDR)** receiver digitises a whole slice of spectrum 
 
 <SdrListening_Window />
 
-A traditional receiver hears one signal at a time. An SDR hears a whole **window** at once, and its width is set by how fast the converter samples. The software turns the window into a spectrum and a scrolling **waterfall** where each signal is a bright trace, then demodulates whichever one you pick. Moving the centre frequency slides the window, and you can record the whole window to listen to later. The signal chain behind this is in <Ref to="direct-conversion-and-sdr" />.
+A traditional receiver hears one signal at a time. An SDR hears a whole **window** at once, and its width is set by how fast the converter samples. The software turns the window into a spectrum and a scrolling **waterfall** where each signal is a bright trace, then demodulates whichever one you pick. Moving the center frequency slides the window, and you can record the whole window to listen to later. The signal chain behind this is in <Ref to="direct-conversion-and-sdr" />.
 
 Seeing everything is the big advantage: you notice a signal you were not tuned to, spot interference, and watch the band open and close. The cost is **detail**: a wide window shows less of each signal.
 

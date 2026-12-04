@@ -4,7 +4,7 @@ import { C, Diagram, Ground, Ln, T } from '../kit'
 export function StationLayout_Plan() {
   return (
     <Diagram w={640} h={360}
-      title="Top-down plan of a shack: operating desk along one wall, the radio at the centre with accessories close by, an RF entry panel with arrestors and a ground rod outside the wall, and AC power kept apart from RF cables."
+      title="Top-down plan of a shack: operating desk along one wall, the radio at the center with accessories close by, an RF entry panel with arrestors and a ground rod outside the wall, and AC power kept apart from RF cables."
       caption="Schematic. Short runs where it matters, AC and RF kept apart, and a grounded entry where the feed lines come in.">
       <rect x={110} y={16} width={510} height={328} rx={6} fill="none" stroke={C.muted} strokeWidth={3} />
       <T x={120} y={36} size={12} color={C.muted} bold>Shack</T>

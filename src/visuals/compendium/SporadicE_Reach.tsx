@@ -15,7 +15,7 @@ export function SporadicE_Reach() {
   const py = f < 0.5 ? ay + (topY + 4 - ay) * leg : topY + 4 + (ay - topY - 4) * leg
   return (
     <Diagram w={640} h={300} svgRef={ref}
-      title="Geometry of a single sporadic E hop. The lowest ray leaves a station along its horizon and meets the E layer about 100 kilometres up, so one hop spans at most about 2,200 kilometres. Typical hops are somewhat shorter"
+      title="Geometry of a single sporadic E hop. The lowest ray leaves a station along its horizon and meets the E layer about 100 kilometers up, so one hop spans at most about 2,200 kilometers. Typical hops are somewhat shorter"
       caption="Not to scale: the layer height is exaggerated about seven times. Real single hops are typically 1,000 to 2,000 km.">
       <circle cx={cx} cy={cy} r={R} fill={C.fill} stroke={C.muted} strokeWidth={2} />
       <circle cx={cx} cy={cy} r={R + h} fill="none" stroke={C.muted} strokeWidth={1.5} strokeDasharray="5 5" />

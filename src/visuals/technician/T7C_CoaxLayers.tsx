@@ -9,10 +9,10 @@ export function CoaxLayers() {
     { deg: -50, r: 80, y: 28, head: 'Outer jacket', sub: 'UV-resistant, keeps water out' },
     { deg: -18, r: 68, y: 76, head: 'Braid shield', sub: 'woven copper' },
     { deg: 22, r: 42, y: 124, head: 'Dielectric', sub: 'insulator between the two' },
-    { deg: 55, r: 8, y: 172, head: 'Centre conductor', sub: 'carries the signal' },
+    { deg: 55, r: 8, y: 172, head: 'Center conductor', sub: 'carries the signal' },
   ]
   return (
-    <Diagram w={640} h={290} title="Coax cross-section: centre conductor, dielectric, braid shield and outer jacket. Below, how UV damage or a leaky connector lets water into the cable and fails it."
+    <Diagram w={640} h={290} title="Coax cross-section: center conductor, dielectric, braid shield and outer jacket. Below, how UV damage or a leaky connector lets water into the cable and fails it."
       caption="UV cracks the jacket and lets water in. Moisture is what kills the cable.">
       <circle cx={cx} cy={cy} r={86} fill={C.ink} fillOpacity={0.55} stroke={C.ink} strokeWidth={2} />
       <circle cx={cx} cy={cy} r={72} fill={C.fill2} stroke={C.muted} strokeWidth={5} strokeDasharray="2 3" />

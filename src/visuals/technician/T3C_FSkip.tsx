@@ -20,7 +20,7 @@ export function FSkip() {
   return (
     <>
       <Diagram w={640} h={290} svgRef={ref}
-        title={best ? 'By day near the sunspot peak the F region is strongly ionized and bends 10 metre signals back to Earth' : 'At night or at low sunspot activity the F region is weak and 10 metre signals pass through'}
+        title={best ? 'By day near the sunspot peak the F region is strongly ionized and bends 10 meter signals back to Earth' : 'At night or at low sunspot activity the F region is weak and 10 meter signals pass through'}
         caption="Schematic. More sunlight and more sunspots make a denser F region.">
         <rect x={20} y={62} width={600} height={46} rx={10} fill={C.power} opacity={best ? 0.3 : 0.08} stroke={C.power} strokeDasharray="5 5" />
         <T x={608} y={78} anchor="end" bold size={14} color={C.power}>F region</T>

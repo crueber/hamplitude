@@ -28,7 +28,7 @@ export function WavelengthExplorer() {
   const nearest = BANDS.reduce((a, b) => (Math.abs(Math.log(b.mhz / f)) < Math.abs(Math.log(a.mhz / f)) ? b : a))
   return (
     <>
-      <Diagram w={W} h={H} title={`Wavelength at ${fmt(f)} megahertz is about ${fmt(lambda)} metres`} svgRef={ref}
+      <Diagram w={W} h={H} title={`Wavelength at ${fmt(f)} megahertz is about ${fmt(lambda)} meters`} svgRef={ref}
         caption="Top: more waves squeeze into the same space as frequency rises (schematic). Bottom: the real wavelength on a log scale.">
         <path d={sinePath(x0, x1, cy, 48, cycles, phase)} fill="none" stroke={C.signal} strokeWidth={3.5} strokeLinecap="round" />
         <Ln x1={x0} y1={cy} x2={x1} y2={cy} color={C.muted} width={1} dash="3 5" />

@@ -3,7 +3,7 @@ import { Antenna, C, Choice, Diagram, Ln, T } from '../kit'
 
 type Mode = 'direct' | 'mixer'
 
-/** SDR receive chain. Direct sampling digitises the RF itself; the other style mixes down first. */
+/** SDR receive chain. Direct sampling digitizes the RF itself; the other style mixes down first. */
 export function SdrChain() {
   const [mode, setMode] = useState<Mode>('direct')
   const direct = mode === 'direct'
@@ -26,7 +26,7 @@ export function SdrChain() {
   return (
     <>
       <Diagram w={640} h={332}
-        title={direct ? 'Direct-sampling SDR: antenna, RF filter, analog-to-digital converter, digital signal processing, digital-to-analog converter. The incoming RF is digitised without being mixed with a local oscillator.' : 'SDR with a mixer: the incoming RF is mixed with a local oscillator before the analog-to-digital converter, then processed digitally.'}
+        title={direct ? 'Direct-sampling SDR: antenna, RF filter, analog-to-digital converter, digital signal processing, digital-to-analog converter. The incoming RF is digitized without being mixed with a local oscillator.' : 'SDR with a mixer: the incoming RF is mixed with a local oscillator before the analog-to-digital converter, then processed digitally.'}
         caption="After the ADC the signal is just numbers for software to process. Direct sampling skips the mixer and oscillator.">
         <rect x={10} y={32} width={adc.x - 10 - 8} height={160} rx={10} fill={C.resist} fillOpacity={0.08} stroke="none" />
         <rect x={adc.x + adc.w + 8} y={32} width={640 - (adc.x + adc.w + 8) - 10} height={160} rx={10} fill={C.signal} fillOpacity={0.1} stroke="none" />

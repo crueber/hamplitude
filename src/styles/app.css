@@ -136,7 +136,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .meter i { display: block; height: 100%; background: var(--lic, var(--primary)); transition: width 0.5s var(--ease); }
 .meter i.seen { background: color-mix(in srgb, var(--lic, var(--primary)) 38%, transparent); }
 
-/* ───────── licence page ───────── */
+/* ───────── license page ───────── */
 .page-head { padding: 36px 0 8px; }
 .page-head .row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
 .page-head h1 { font-size: clamp(30px, 5vw, 44px); }
@@ -369,7 +369,7 @@ kbd { font-family: var(--font-mono); font-size: 11.5px; padding: 1px 6px; border
 .contact-open { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
 .contact-open code { color: var(--ink); font-size: 14px; }
 
-/* ───────── acknowledgements ───────── */
+/* ───────── acknowledgments ───────── */
 .ack { max-width: 880px; padding-bottom: 24px; }
 .ack-head { padding: 44px 0 6px; }
 .ack-head h1 { font-size: clamp(32px, 5vw, 48px); letter-spacing: -0.03em; max-width: 16em; }

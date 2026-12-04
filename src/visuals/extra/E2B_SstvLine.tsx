@@ -5,7 +5,7 @@ import { C, Choice, Controls, Diagram, Ln, T } from '../kit'
 const GX0 = 80, GX1 = 620, GT = 150, GB = 300
 const fy = (f: number) => GB - ((f - 1100) / (2400 - 1100)) * (GB - GT)
 
-/** Analog SSTV: tone frequency = brightness, sync tone starts each line, colour lines go one after another. */
+/** Analog SSTV: tone frequency = brightness, sync tone starts each line, color lines go one after another. */
 export function E2B_SstvLine() {
   const [colour, setColour] = useState(false)
   const syncW = 22

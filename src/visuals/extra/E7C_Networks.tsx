@@ -19,7 +19,7 @@ const add = (a: Z, b: Z): Z => [a[0] + b[0], a[1] + b[1]]
 const inv = (a: Z): Z => { const d = a[0] * a[0] + a[1] * a[1]; return [a[0] / d, -a[1] / d] }
 type M = [Z, Z, Z, Z]
 const mmul = (p: M, q: M): M => [add(mul(p[0], q[0]), mul(p[1], q[2])), add(mul(p[0], q[1]), mul(p[1], q[3])), add(mul(p[2], q[0]), mul(p[3], q[2])), add(mul(p[2], q[1]), mul(p[3], q[3]))]
-/** Insertion loss in dB (always at or below 0) of a ladder between equal 1-ohm terminations, f normalised to the cutoff. */
+/** Insertion loss in dB (always at or below 0) of a ladder between equal 1-ohm terminations, f normalized to the cutoff. */
 function dB(els: El[], f: number): number {
   const w = f
   let m: M = [[1, 0], [0, 0], [0, 0], [1, 0]]

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { C, Controls, Diagram, Ln, Readout, Slider, T, si } from '../kit'
 
 const F0 = 7.1 // MHz
-/** Q of a tuned circuit = centre frequency / bandwidth. Narrower response = higher Q. */
+/** Q of a tuned circuit = center frequency / bandwidth. Narrower response = higher Q. */
 export function QBandwidth() {
   const [q, setQ] = useState(20)
   const bw = F0 / q
@@ -19,8 +19,8 @@ export function QBandwidth() {
   const xl = X(F0 - bw / 2), xh = X(F0 + bw / 2)
   return (
     <>
-      <Diagram w={640} h={244} title={`A tuned circuit with Q of ${q} centred on ${F0} megahertz has a bandwidth of ${si(bw * 1e6, 'Hz')}. Higher Q means a narrower response.`}
-        caption="Measure Q from the response: find the −3 dB bandwidth, then Q = centre frequency ÷ bandwidth.">
+      <Diagram w={640} h={244} title={`A tuned circuit with Q of ${q} centered on ${F0} megahertz has a bandwidth of ${si(bw * 1e6, 'Hz')}. Higher Q means a narrower response.`}
+        caption="Measure Q from the response: find the −3 dB bandwidth, then Q = center frequency ÷ bandwidth.">
         <Ln x1={x0} y1={base} x2={x1} y2={base} color={C.ink} width={2} />
         <path d={d} fill="none" stroke={C.signal} strokeWidth={3} />
         <Ln x1={x0} y1={yh} x2={x1} y2={yh} color={C.muted} width={1.5} dash="5 4" />

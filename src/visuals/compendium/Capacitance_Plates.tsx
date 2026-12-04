@@ -26,7 +26,7 @@ export function Capacitance_Plates() {
   return (
     <>
       <Diagram w={640} h={300}
-        title={`Parallel-plate capacitor with ${area} square centimetre plates ${fmt(gap)} millimetres apart and ${di.name} between them: ${si(cap, 'F')}`}
+        title={`Parallel-plate capacitor with ${area} square centimeter plates ${fmt(gap)} millimeters apart and ${di.name} between them: ${si(cap, 'F')}`}
         caption="Typical dielectric constants. Bigger plates, closer plates or a better dielectric all raise the capacitance.">
         {di.er > 1 && <rect x={x0} y={top} width={wpx} height={gpx} fill={C.fill2} opacity={0.8} />}
         <rect x={x0} y={top - 12} width={wpx} height={12} rx={2} fill={C.ink} />

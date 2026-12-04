@@ -19,7 +19,7 @@ const S = { stroke: C.ink, strokeWidth: 3, fill: C.fill, strokeLinejoin: 'round'
 
 const tipOf = (g: G) => (g === 'not' ? 14 : g === 'and' || g === 'nand' ? 24 : 28) + (g === 'nand' || g === 'nor' || g === 'not' ? 8 : 0)
 
-/** Gate body centred on (0,0): inputs at y=±12 (x=-44), output at (50,0). `bubble` adds an inversion bubble. */
+/** Gate body centered on (0,0): inputs at y=±12 (x=-44), output at (50,0). `bubble` adds an inversion bubble. */
 function Body({ g }: { g: G }) {
   const inv = g === 'nand' || g === 'nor' || g === 'not'
   const orLike = g === 'or' || g === 'nor' || g === 'xor'

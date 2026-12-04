@@ -11,7 +11,7 @@
     "E9D06": { "why": "A loading coil raises Q. Higher Q gives a sharper resonance, so the SWR bandwidth is **decreased**.", "trap": "Coil position does not rescue bandwidth: any loading raises Q.", "concept": "q" },
     "E9D07": { "why": "A hat or wire at the top keeps current high along the radiator, which **improves radiation efficiency**.", "trap": "Losses and Q do not improve; the benefit is radiation efficiency.", "concept": "place" },
     "E9D08": { "why": "Q measures how sharp the resonance is. Higher Q means a narrower band of good match: **SWR bandwidth decreases**.", "concept": "q" },
-    "E9D09": { "why": "A short antenna has capacitive reactance. The coil adds equal inductive reactance, **cancelling** it so the antenna resonates.", "trap": "The coil does not lower Q or losses; it raises Q and adds some loss.", "concept": "short" },
+    "E9D09": { "why": "A short antenna has capacitive reactance. The coil adds equal inductive reactance, **canceling** it so the antenna resonates.", "trap": "The coil does not lower Q or losses; it raises Q and adds some loss.", "concept": "short" },
     "E9D10": { "why": "Below resonance the antenna is electrically shorter, and a shorter antenna has lower radiation resistance: it **decreases**.", "concept": "short" },
     "E9D11": { "why": "A reflector works with the driven element to put the energy forward, giving **higher gain** than a director in a two-element Yagi.", "concept": "yagi" },
     "E9D12": { "why": "Parasitic elements are excited by induction. Their length sets the **phase** of their current so radiation adds forward and cancels behind.", "trap": "Mechanical balance has nothing to do with it.", "concept": "yagi" }

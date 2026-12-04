@@ -10,7 +10,7 @@
     "E4B05": { "why": "VNA calibration uses three known loads: **short, open and 50 Ω**.", "trap": "A resonant circuit isn't a fixed reference, and 75 Ω and 90 Ω aren't the standard calibration loads.", "concept": "vna" },
     "E4B06": { "why": "Absorbed = forward − reflected = 100 − 25 = **75 W**.", "trap": "Adding them (125 W) treats reflected power as if the load absorbed it.", "concept": "directional" },
     "E4B07": { "why": "The subscripts name the **ports** where the measurement is made.", "trap": "They are port numbers, not time or data quality.", "concept": "s-params" },
-    "E4B08": { "why": "**Q = centre frequency ÷ bandwidth**, so the bandwidth of the frequency response gives Q.", "trap": "Resonant frequency alone doesn't give Q; you also need the bandwidth.", "concept": "q-bandwidth" },
+    "E4B08": { "why": "**Q = center frequency ÷ bandwidth**, so the bandwidth of the frequency response gives Q.", "trap": "Resonant frequency alone doesn't give Q; you also need the bandwidth.", "concept": "q-bandwidth" },
     "E4B09": { "why": "A two-port VNA measures how a device responds across frequency: **filter frequency response**.", "trap": "Phase noise, rise time and forward power need other instruments.", "concept": "vna" },
     "E4B10": { "why": "IMD needs **two AF tones, not harmonically related**, in. A **spectrum analyzer** on the RF out shows the products.", "trap": "The tones go in at audio, not RF, and a logic analyzer can't show RF spectrum.", "concept": "two-tone" },
     "E4B11": { "why": "A VNA measures input impedance, output impedance and reflection coefficient: **all of them**.", "concept": "vna" }

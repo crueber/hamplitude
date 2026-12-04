@@ -29,7 +29,7 @@ export function DishAntennas_Gain() {
   return (
     <>
       <Diagram w={640} h={270}
-        title={`A ${fmt(d, 2)} metre dish at ${fmt(band / 1000, 3)} GHz with ${eff} percent efficiency: gain about ${gain.toFixed(1)} dBi and beamwidth about ${bw.toFixed(1)} degrees`}
+        title={`A ${fmt(d, 2)} meter dish at ${fmt(band / 1000, 3)} GHz with ${eff} percent efficiency: gain about ${gain.toFixed(1)} dBi and beamwidth about ${bw.toFixed(1)} degrees`}
         caption="Beam width is drawn schematically. Gain = efficiency × (π D ÷ λ)². Typical amateur dishes reach 50 to 65% efficiency.">
         <path d={prof} fill="none" stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
         <circle cx={cx + 12} cy={cy} r={5} fill={C.power} />

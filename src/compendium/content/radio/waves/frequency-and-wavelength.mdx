@@ -8,22 +8,22 @@ import { QuarterWave } from '@/visuals/technician/T9A_QuarterWave'
 
 <Facts items={[
   ['Frequency', 'cycles per second: Hz, kHz, MHz, GHz'],
-  ['Wavelength', 'metres (or feet) per cycle: symbol λ'],
+  ['Wavelength', 'meters (or feet) per cycle: symbol λ'],
   ['Link', 'speed of light = frequency × wavelength'],
-  ['Shortcut', 'λ in metres = 300 ÷ f in MHz'],
+  ['Shortcut', 'λ in meters = 300 ÷ f in MHz'],
 ]} />
 
 ## The link between them
 
 <SameSpeed />
 
-Think of a wave as a train of crests moving at a fixed speed, about 300 million metres per second. Make the source wiggle faster and the crests are packed closer together; slow it down and they spread out. The speed never changes, only the spacing does:
+Think of a wave as a train of crests moving at a fixed speed, about 300 million meters per second. Make the source wiggle faster and the crests are packed closer together; slow it down and they spread out. The speed never changes, only the spacing does:
 
 <Formula label="Wavelength and frequency">λ (m) = 300 ÷ f (MHz), and so f (MHz) = 300 ÷ λ (m)</Formula>
 
 <WavelengthExplorer />
 
-The 300 is the speed of light rounded to three figures, which is accurate to well under a tenth of a percent: plenty for antennas. For feet use 984 ÷ f (MHz). Always check the units: megahertz gives metres, kilohertz would give kilometres.
+The 300 is the speed of light rounded to three figures, which is accurate to well under a tenth of a percent: plenty for antennas. For feet use 984 ÷ f (MHz). Always check the units: megahertz gives meters, kilohertz would give kilometers.
 
 The time for one cycle is the **period**, 1 ÷ f. At 14.2 MHz that is about 70 nanoseconds.
 
@@ -49,7 +49,7 @@ Wavelength also shapes how a signal behaves. Short waves are easily blocked or s
 
 ## In a cable or other material
 
-In free space the speed is about 300 million metres per second. In coaxial cable it is slower, by a fraction called the **velocity factor** (often around two thirds for solid-polyethylene coax, depending on the cable), so a wavelength inside the cable is shorter than in air. That is why a "quarter-wave" piece of coax is cut shorter than a quarter wavelength in air. The frequency stays the same; only the speed and the wavelength change. See <Ref to="feed-line-loss" />.
+In free space the speed is about 300 million meters per second. In coaxial cable it is slower, by a fraction called the **velocity factor** (often around two thirds for solid-polyethylene coax, depending on the cable), so a wavelength inside the cable is shorter than in air. That is why a "quarter-wave" piece of coax is cut shorter than a quarter wavelength in air. The frequency stays the same; only the speed and the wavelength change. See <Ref to="feed-line-loss" />.
 
 <ExamLink groups="T3B" />
 

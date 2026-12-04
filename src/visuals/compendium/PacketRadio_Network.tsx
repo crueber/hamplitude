@@ -12,7 +12,7 @@ export function PacketRadio_Network() {
   )
   return (
     <Diagram w={640} h={330}
-      title="Two packet stations that cannot hear each other directly because of distance or terrain. A digipeater on high ground hears both and repeats each packet. The packet carries the call signs and the digipeater path. Below, connected mode uses acknowledgements and retries, while unconnected mode sends once with no acknowledgement."
+      title="Two packet stations that cannot hear each other directly because of distance or terrain. A digipeater on high ground hears both and repeats each packet. The packet carries the call signs and the digipeater path. Below, connected mode uses acknowledgments and retries, while unconnected mode sends once with no acknowledgment."
       caption="VHF is line of sight, so a digipeater on high ground extends the reach of every station that can hear it.">
       {station(14, 'Station A')}
       {station(476, 'Station B')}

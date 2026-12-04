@@ -2,7 +2,7 @@ import { C, Diagram, T } from '../kit'
 
 const STEPS = [
   { h: 'Find', d: 'A spot or a quiet scan shows a station you need.', tag: 'DX cluster, RBN, tuning the band', c: C.signal },
-  { h: 'Check the path', d: 'Is the band open toward them at this hour?', tag: 'Propagation, grey line', c: C.current },
+  { h: 'Check the path', d: 'Is the band open toward them at this hour?', tag: 'Propagation, gray line', c: C.current },
   { h: 'Listen', d: 'Hear how they work: callers, split, who they pick.', tag: 'Patience before power', c: C.power },
   { h: 'Call', d: 'Short and clean, then listen for your own call.', tag: 'Full call sign, once or twice', c: C.resist },
   { h: 'Confirm', d: 'Log it exactly, then confirm for the award record.', tag: 'LoTW, QSL card', c: C.good },

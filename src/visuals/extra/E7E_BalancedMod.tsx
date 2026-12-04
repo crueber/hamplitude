@@ -3,7 +3,7 @@ import { C, Choice, Controls, Diagram, Ln, Slider, T } from '../kit'
 
 type Keep = 'both' | 'upper' | 'lower'
 
-/** Balanced modulator: carrier cancelled, two sidebands remain. A filter then removes one for SSB. */
+/** Balanced modulator: carrier canceled, two sidebands remain. A filter then removes one for SSB. */
 export function BalancedMod() {
   const [bal, setBal] = useState(100)
   const [keep, setKeep] = useState<Keep>('both')
@@ -20,7 +20,7 @@ export function BalancedMod() {
   return (
     <>
       <Diagram w={640} h={372}
-        title={`Balanced modulator: the carrier is cancelled (${bal} percent balanced) and two sidebands remain. Sideband filter set to ${keep === 'both' ? 'pass both' : keep === 'upper' ? 'keep upper only' : 'keep lower only'}, giving ${out}.`}
+        title={`Balanced modulator: the carrier is canceled (${bal} percent balanced) and two sidebands remain. Sideband filter set to ${keep === 'both' ? 'pass both' : keep === 'upper' ? 'keep upper only' : 'keep lower only'}, giving ${out}.`}
         caption="The balanced modulator cancels the carrier. A filter then removes one sideband: SSB.">
         <Block x={14} y={14} w={104} label="Audio" col={C.power} />
         <Block x={14} y={64} w={104} label="Carrier osc." col={C.resist} />
@@ -45,7 +45,7 @@ export function BalancedMod() {
         {carrierH > 0 ? <Ln x1={cx} y1={base} x2={cx} y2={base - carrierH} color={C.resist} width={4} /> : (
           <>
             <Ln x1={cx} y1={base} x2={cx} y2={base - 72} color={C.muted} width={2} dash="4 4" />
-            <T x={cx} y={base - 86} anchor="middle" size={13} bold color={C.muted}>carrier cancelled</T>
+            <T x={cx} y={base - 86} anchor="middle" size={13} bold color={C.muted}>carrier canceled</T>
           </>
         )}
         {carrierH > 0 && <T x={cx} y={base - carrierH - 12} anchor="middle" size={13} bold color={C.resist}>carrier leaks</T>}
@@ -56,7 +56,7 @@ export function BalancedMod() {
         <T x={cx} y={base + 38} anchor="middle" size={12} color={C.muted}>carrier frequency</T>
       </Diagram>
       <Controls>
-        <Slider label="Balance (carrier cancelled)" value={bal} min={0} max={100} step={5} onChange={setBal} format={(v) => `${v}%`} color="var(--d-resist)" />
+        <Slider label="Balance (carrier canceled)" value={bal} min={0} max={100} step={5} onChange={setBal} format={(v) => `${v}%`} color="var(--d-resist)" />
         <div>
           <span className="ctl-label" style={{ display: 'block', marginBottom: 6 }}>Sideband filter keeps</span>
           <Choice label="Sideband filter" value={keep} onChange={setKeep} options={[{ value: 'both', label: 'Both (DSB)' }, { value: 'upper', label: 'Upper' }, { value: 'lower', label: 'Lower' }]} />

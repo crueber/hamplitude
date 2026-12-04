@@ -45,7 +45,7 @@ export function SatelliteOperating_Doppler() {
   return (
     <>
       <Diagram w={640} h={314}
-        title={`Doppler shift over one pass reaching ${el} degrees elevation: about plus and minus ${peak(145.9).toFixed(1)} kilohertz on 2 metres, ${peak(435).toFixed(0)} on 70 centimetres and ${peak(1269).toFixed(0)} on 23 centimetres`}
+        title={`Doppler shift over one pass reaching ${el} degrees elevation: about plus and minus ${peak(145.9).toFixed(1)} kilohertz on 2 meters, ${peak(435).toFixed(0)} on 70 centimeters and ${peak(1269).toFixed(0)} on 23 centimeters`}
         caption="Shift ≈ frequency × (speed toward you ÷ speed of light). Satellite at 500 km, Earth's rotation ignored. The same pass, three bands.">
         <T x={14} y={20} size={13} bold>Received frequency change during one pass (kHz)</T>
         {[-30, -20, -10, 0, 10, 20, 30].map((v) => (

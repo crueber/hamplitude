@@ -10,7 +10,7 @@ const Chip = ({ x, y, w, label, color }: { x: number; y: number; w: number; labe
 /** Where each treatment goes: filters on the signal path, chokes on the unwanted common-mode path. */
 export function FiltersAndFerritesForRfi_Placement() {
   return (
-    <Diagram w={640} h={330} title="Where RFI treatments go. At your transmitter, a low-pass filter sits between the transmitter and the antenna and removes harmonics. At the neighbour's TV, a high-pass or band-reject filter sits at the antenna input to keep your strong signal out, and ferrite chokes go on its AC cord and audio cables."
+    <Diagram w={640} h={330} title="Where RFI treatments go. At your transmitter, a low-pass filter sits between the transmitter and the antenna and removes harmonics. At the neighbor's TV, a high-pass or band-reject filter sits at the antenna input to keep your strong signal out, and ferrite chokes go on its AC cord and audio cables."
       caption="Filters sit in the signal path. Ferrite chokes sit on the cables that carry unwanted common-mode current.">
       <rect x={10} y={10} width={620} height={128} rx={12} fill="none" stroke={C.muted} strokeWidth={1.5} strokeDasharray="5 5" />
       <T x={24} y={30} size={13} bold color={C.muted}>Your side: stop the unwanted signal leaving</T>

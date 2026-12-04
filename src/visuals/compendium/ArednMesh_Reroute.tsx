@@ -49,7 +49,7 @@ export function ArednMesh_Reroute() {
     <>
       <Diagram w={640} h={286}
         title={`Mesh routing. ${sc.label}. ${path ? `Traffic from the shelter to the emergency operations center takes ${path.length - 1} hops via ${path.join(', ')}.` : 'No route remains: the failed nodes cut the network in two.'}`}
-        caption="Conceptual mesh. Every node relays for its neighbours, so a lost node usually just changes the route.">
+        caption="Conceptual mesh. Every node relays for its neighbors, so a lost node usually just changes the route.">
         {EDGES.map(([a, b]) => {
           const A = pos(a), B = pos(b)
           const dead = sc.down.includes(a) || sc.down.includes(b)

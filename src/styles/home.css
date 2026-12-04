@@ -36,7 +36,7 @@
 .hm-lead { margin-top: 36px; max-width: 40em; font-size: clamp(18px, 2vw, 21px); line-height: 1.55; color: var(--ink-2); }
 .hm-lead strong { color: var(--ink); font-weight: 650; }
 .hm-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
-/* Window-wide separator: sits outside the centred .wrap column, so it just fills the page. The rings layer overflows upward
+/* Window-wide separator: sits outside the centered .wrap column, so it just fills the page. The rings layer overflows upward
    behind the hero text (the hero is raised above it) and, faintly, through the translucent header. */
 .hm-band { --bh: clamp(170px, 18vw, 280px); position: relative; z-index: 0; height: var(--bh); margin-top: 24px; }
 .hm-band-waves { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

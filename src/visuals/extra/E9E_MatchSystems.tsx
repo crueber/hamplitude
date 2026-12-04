@@ -5,7 +5,7 @@ type Kind = 'gamma' | 'hairpin' | 'stub' | 'tower'
 
 const W = 640, H = 300
 
-/** Series capacitor drawn as two plates on a vertical wire centred at (x, y). */
+/** Series capacitor drawn as two plates on a vertical wire centered at (x, y). */
 function Cap({ x, y, color = C.power }: { x: number; y: number; color?: string }) {
   return (
     <g>

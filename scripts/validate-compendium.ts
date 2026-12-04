@@ -108,7 +108,7 @@ for (const f of walk(vdir).filter((f) => f.endsWith('.tsx'))) {
   const name = f.slice(vdir.length + 1)
   const src = readFileSync(f, 'utf8')
   const hex = src.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?![0-9a-zA-Z])/g)
-  if (hex) err(name, `hard-codes colours (${[...new Set(hex)].slice(0, 3).join(', ')}); use the C tokens`)
+  if (hex) err(name, `hard-codes colors (${[...new Set(hex)].slice(0, 3).join(', ')}); use the C tokens`)
   const prefix = name.split('_')[0]
   if (!slugOfFile.has(prefix)) warn(name, `name should start with an article slug in PascalCase, e.g. HalfWaveDipole_Pattern.tsx`)
   if (!/title=/.test(src)) warn(name, 'no accessible title on its <Diagram>')

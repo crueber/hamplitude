@@ -46,8 +46,8 @@ Markdown works (bold, lists, GFM tables). MDX gotchas from `CONTENT.md` apply (n
 | `##` sections | 2-5 | 2 min, 8 max |
 | visuals | 1-3 | text-only is flagged |
 
-Cut. Say it once. A diagram plus three crisp sentences beats a page of prose. Don't duplicate a neighbouring article:
-each one has a distinct scope (see its taxonomy summary and its neighbours); link instead of repeating.
+Cut. Say it once. A diagram plus three crisp sentences beats a page of prose. Don't duplicate a neighboring article:
+each one has a distinct scope (see its taxonomy summary and its neighbors); link instead of repeating.
 
 ## Depth and accuracy (this matters more than anything)
 

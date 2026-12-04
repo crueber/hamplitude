@@ -11,9 +11,9 @@ a corrected fact, a sharper explanation, a better diagram, a typo, a bug fix.
 * **Accuracy matters most.** People study from this for real exams, so numbers should be checked and anything uncertain softened or left out.
   The answer keys come straight from the official NCVEC pools and must not be changed.
 
-## Get listed on the Acknowledgements page
+## Get listed on the Acknowledgments page
 
-Contributors are thanked on the [Acknowledgements page](https://hamplitude.net/acknowledgements/). In your pull request, add yourself
+Contributors are thanked on the [Acknowledgments page](https://hamplitude.net/acknowledgements/). In your pull request, add yourself
 to `src/data/contributors.json`:
 
 ```json

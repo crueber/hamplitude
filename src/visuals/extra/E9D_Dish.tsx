@@ -16,7 +16,7 @@ export function E9D_Dish() {
   const L = 240, a = (half * Math.PI) / 180
   return (
     <>
-      <Diagram w={640} h={290} title={`Ideal parabolic dish, ${fmt(d)} metre diameter at ${f} GHz: gain ${g.toFixed(1)} dBi. Doubling the frequency adds 6 dB, giving ${g2.toFixed(1)} dBi.`}
+      <Diagram w={640} h={290} title={`Ideal parabolic dish, ${fmt(d)} meter diameter at ${f} GHz: gain ${g.toFixed(1)} dBi. Doubling the frequency adds 6 dB, giving ${g2.toFixed(1)} dBi.`}
         caption="Gain = (π × diameter ÷ wavelength)². Bigger across, or shorter wavelength: narrower beam, more gain.">
         <path d={pts} fill="none" stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
         <Ln x1={cx - depth + 4} y1={cy} x2={cx - depth + 40} y2={cy} color={C.muted} width={3} />

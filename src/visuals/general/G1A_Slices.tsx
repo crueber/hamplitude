@@ -17,7 +17,7 @@ const ROWS: Row[] = [
 const X0 = 70
 const X1 = 470
 
-/** To-scale strips: a tested slice of each band, coloured by whether a General may be control operator there. */
+/** To-scale strips: a tested slice of each band, colored by whether a General may be control operator there. */
 export function G1A_Slices() {
   return (
     <Diagram w={640} h={246} title="Three bands drawn to scale with a tested slice highlighted: 7.125 to 7.175 MHz on 40 meters is Amateur Extra only; 21.275 to 21.300 MHz on 15 meters and 28.000 to 28.025 MHz on 10 meters are open to General class" caption="Each strip is its whole band, to scale. Only the highlighted slice is being tested.">

@@ -7,7 +7,7 @@ export function Beverage() {
   const { t, ref } = useTime(0.5)
   const x0 = 110, x1 = 530, wy = 120, gy = 188
   const ph = (t % 1)
-  // positions of travelling markers along the wire
+  // positions of traveling markers along the wire
   const wanted = x1 - ph * (x1 - x0) // right to left, toward the receiver
   const unwanted = x0 + ph * (x1 - x0) // left to right, toward the resistor
   const reflected = x1 - ph * (x1 - x0)

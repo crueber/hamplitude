@@ -4,7 +4,7 @@ import { C, Controls, Diagram, Ln, Readout, Slider, T, TAU, fmt } from '../kit'
 const S0 = 0, N0 = -10, FLOOR = -45 // dB: signal, atmospheric noise (both at the antenna with no loss), receiver noise floor
 const dbSum = (a: number, b: number) => 10 * Math.log10(Math.pow(10, a / 10) + Math.pow(10, b / 10))
 
-/** Lobe shape ((1 + cos) / 2)^n, normalised to a peak of 1. */
+/** Lobe shape ((1 + cos) / 2)^n, normalized to a peak of 1. */
 const lobe = (th: number, n: number) => Math.pow((1 + Math.cos(th)) / 2, n)
 /** Peak over average power gain (RDF) for that lobe in this flat view. */
 function rdf(n: number) {

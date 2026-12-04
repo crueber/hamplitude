@@ -5,7 +5,7 @@
   "why": {
     "G7C01": { "why": "A balanced modulator gives both sidebands. A **filter** removes one, leaving a single sideband.", "trap": "The IF and RF amplifiers only amplify. They do not select a sideband.", "concept": "ssb-chain" },
     "G7C02": { "why": "A balanced modulator mixes audio with a carrier, cancels the carrier, and outputs **double-sideband** RF.", "trap": "It makes no FM, and it does not extract audio.", "concept": "ssb-chain" },
-    "G7C03": { "why": "A transformer **presents the desired impedance** to the transmitter and to the feed line.", "trap": "The aim is to transfer power well, not to minimise it.", "concept": "match-xfmr" },
+    "G7C03": { "why": "A transformer **presents the desired impedance** to the transmitter and to the feed line.", "trap": "The aim is to transfer power well, not to minimize it.", "concept": "match-xfmr" },
     "G7C04": { "why": "A **product detector** mixes the SSB signal with a carrier in an SSB receiver and recovers the audio.", "trap": "It is not test gear, a multiplier, or an FM filter.", "concept": "ssb-chain" },
     "G7C05": { "why": "A DDS gives a **variable output frequency**, set digitally, with the **stability of a crystal** oscillator.", "trap": "A DDS tunes over a wide range and its raw output needs filtering and amplifying.", "concept": "dds" },
     "G7C06": { "why": "A DSP filter is software, so a **wide range of bandwidths and shapes** can be created by changing numbers.", "trap": "DSP does not reduce mixing products, and it is not a VHF-specific advantage.", "concept": "sdr-dsp" },

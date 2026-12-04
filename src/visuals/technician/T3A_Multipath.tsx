@@ -21,7 +21,7 @@ export function Multipath() {
   const xr = XR0 + p * (XR1 - XR0)
   const s = strength(p)
   const bx = (TX + xr) / 2
-  const verdict = s > 0.8 ? 'Reinforced' : s < 0.35 ? 'Cancelled' : 'In between'
+  const verdict = s > 0.8 ? 'Reinforced' : s < 0.35 ? 'Canceled' : 'In between'
   const vcol = s > 0.8 ? C.good : s < 0.35 ? C.bad : C.resist
   const gx0 = 90, gx1 = 560, gy0 = 236, gy1 = 316
   const pts = Array.from({ length: 121 }, (_, i) => {

@@ -15,7 +15,7 @@ export function T1A_Coordinator() {
   )
 }
 
-/** RACES control operator: licence plus enrollment certified by a civil defense organization. */
+/** RACES control operator: license plus enrollment certified by a civil defense organization. */
 export function T1A_Races() {
   return (
     <Diagram w={640} h={130} title="To be a RACES control operator you need an FCC amateur license plus certification of current enrollment by a civil defense organization" caption="ARES or ARRL membership is not the requirement.">

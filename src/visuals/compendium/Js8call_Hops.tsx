@@ -12,7 +12,7 @@ export function Js8call_Hops() {
   const y = 78
   return (
     <Diagram w={640} h={298}
-      title="JS8Call message relay. Station A cannot reach station D directly. The message hops to B, then C, then D, each station acknowledging. Below, three things JS8Call adds to FT8 modulation: free-text keyboard messages, directed messages with acknowledgement, and relaying through other stations."
+      title="JS8Call message relay. Station A cannot reach station D directly. The message hops to B, then C, then D, each station acknowledging. Below, three things JS8Call adds to FT8 modulation: free-text keyboard messages, directed messages with acknowledgment, and relaying through other stations."
       caption="Illustrative: a relay chain over HF. Each hop is its own short transmission, in timed slots.">
       <path d="M 76 46 Q 320 -12 564 46" fill="none" stroke={C.bad} strokeWidth={2.2} strokeDasharray="6 5" />
       <rect x={200} y={6} width={240} height={22} rx={6} fill={C.bg} />

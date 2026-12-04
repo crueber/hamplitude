@@ -21,7 +21,7 @@ export function Paths() {
   const mid = pt(deg / 2), midL = pt((deg + 360) / 2)
   return (
     <>
-      <Diagram w={640} h={300} title={`Short path ${Math.round(dShort)} kilometres arrives after ${fmt(tS, 2)} milliseconds; long path ${Math.round(dLong)} kilometres arrives ${fmt(echo, 2)} milliseconds later, heard as a slightly delayed echo`}
+      <Diagram w={640} h={300} title={`Short path ${Math.round(dShort)} kilometers arrives after ${fmt(tS, 2)} milliseconds; long path ${Math.round(dLong)} kilometers arrives ${fmt(echo, 2)} milliseconds later, heard as a slightly delayed echo`}
         caption="Top view of the Earth. Both paths carry the same signal, so you hear it twice.">
         <circle cx={cx} cy={cy} r={r} fill={C.fill} stroke={C.muted} strokeWidth={2} />
         <path d={arc(0, deg)} fill="none" stroke={C.good} strokeWidth={6} strokeLinecap="round" />

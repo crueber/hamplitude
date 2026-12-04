@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { C, Choice, Controls, Diagram, Ln, Readout, Slider, T, fmt } from '../kit'
 
 const F = 14.1 // MHz, as in the exam question
-const HALF = 299.792458 / F / 2 // free-space half wavelength, metres
+const HALF = 299.792458 / F / 2 // free-space half wavelength, meters
 
 const PRESETS = [
   { v: 0.66, label: 'Solid plastic coax ≈ 0.66' },
@@ -18,7 +18,7 @@ export function Velocity() {
   const wx = (m: number) => x0 + (m / HALF) * full
   return (
     <>
-      <Diagram w={640} h={250} title={`At 14.10 megahertz a half-wave of free space is ${fmt(HALF, 3)} metres. In a line with velocity factor ${fmt(vf, 3)} the same half wave is ${fmt(len, 3)} metres long.`}
+      <Diagram w={640} h={250} title={`At 14.10 megahertz a half-wave of free space is ${fmt(HALF, 3)} meters. In a line with velocity factor ${fmt(vf, 3)} the same half wave is ${fmt(len, 3)} meters long.`}
         caption="Slower wave, shorter wavelength in the line, so the line is physically shorter for the same electrical length.">
         <T x={x0} y={22} size={13} bold color={C.signal}>Half wave in free space (air)</T>
         <Ln x1={x0} y1={50} x2={x0 + full} y2={50} color={C.signal} width={8} />

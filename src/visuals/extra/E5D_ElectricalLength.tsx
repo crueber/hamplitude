@@ -8,7 +8,7 @@ export function E5D_ElectricalLength() {
   const [lcm, setL] = useState(10)
   const [e, setE] = useState(Math.log10(146)) // log10(MHz)
   const fMHz = 10 ** e
-  const lam = 299.8 / fMHz // metres
+  const lam = 299.8 / fMHz // meters
   const len = lcm / 100
   const frac = len / lam
   const phase = 360 * frac
@@ -19,7 +19,7 @@ export function E5D_ElectricalLength() {
   const wy = 190
   return (
     <>
-      <Diagram w={640} h={290} title={`A ${lcm} centimetre wire at ${si(fMHz * 1e6, 'Hz')} is ${fmt(frac, 3)} of a wavelength, so the signal shifts ${fmt(phase, 3)} degrees along it.`}
+      <Diagram w={640} h={290} title={`A ${lcm} centimeter wire at ${si(fMHz * 1e6, 'Hz')} is ${fmt(frac, 3)} of a wavelength, so the signal shifts ${fmt(phase, 3)} degrees along it.`}
         caption="Short wire at low frequency: no shift. The same wire at microwave frequencies spans many wavelengths.">
         <path d={sinePath(PX, PX + PW, 90, 42, win, 0, 400)} fill="none" stroke={C.signal} strokeWidth={2.5} />
         <Ln x1={PX} y1={90} x2={PX + PW} y2={90} color={C.fill2} width={1} />

@@ -3,9 +3,9 @@ import { NoiseCancelling_Phasor } from '@/visuals/compendium/NoiseCancelling_Pha
 
 ## What it is
 
-Noise cancelling removes **local** noise before the receiver by using a second antenna. The second antenna hears the same noise, mainly. Its output is adjusted in size and phase and added to the main antenna's so the two noise signals are equal and opposite and cancel. The second antenna is chosen to hear the wanted signal much more weakly than the noise, so most of the signal survives.
+Noise canceling removes **local** noise before the receiver by using a second antenna. The second antenna hears the same noise, mainly. Its output is adjusted in size and phase and added to the main antenna's so the two noise signals are equal and opposite and cancel. The second antenna is chosen to hear the wanted signal much more weakly than the noise, so most of the signal survives.
 
-It is a different tool from a noise blanker (which mutes short pulses) or software noise reduction, which work on the signal after the receiver. Cancelling works on the radio wave itself.
+It is a different tool from a noise blanker (which mutes short pulses) or software noise reduction, which work on the signal after the receiver. Canceling works on the radio wave itself.
 
 <Facts items={[
   ['Needs', 'a main antenna, a noise antenna, and an adjustable phase and gain stage'],
@@ -37,14 +37,14 @@ The null is sharp. For each depth of cancellation, this is the largest gain erro
 | 30 dB | about 0.3 dB | about 2° |
 | 40 dB | about 0.1 dB | about 0.6° |
 
-Real noise drifts with temperature, wind and the source's own behaviour, so deep nulls need occasional readjustment.
+Real noise drifts with temperature, wind and the source's own behavior, so deep nulls need occasional readjustment.
 
 ## In practice
 
 - A canceller helps with one noise source in one direction. Many separate sources (every house on the street) cannot all be nulled at once.
 - The same effect is an array with a null pointed at the noise; see <Ref to="phased-arrays" />. Adaptive cancellers in some radios do the adjustment automatically.
-- Cancelling is a remedy, not a cure. Finding and fixing the source is better. See <Ref to="power-line-noise" /> and <Ref to="rfi-and-emi" />.
-- If the wanted signal is strong in the noise antenna, it is cancelled along with the noise. Choose a noise antenna that hears the noise much better than the signal.
+- Canceling is a remedy, not a cure. Finding and fixing the source is better. See <Ref to="power-line-noise" /> and <Ref to="rfi-and-emi" />.
+- If the wanted signal is strong in the noise antenna, it is canceled along with the noise. Choose a noise antenna that hears the noise much better than the signal.
 
 <ExamLink groups="E4E" />
 

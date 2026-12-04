@@ -19,7 +19,7 @@ src/visuals/<license>/<GROUP>_<Name>.tsx   visuals unique to this group (optiona
 1. **Answer first, then the mechanism.** Under each concept heading, the first sentences are the direct
    answer to that question (the fact or rule, such as "1:1 means a perfect match", never the pool
    letter), before any widget. Then teach the mechanism so the *why* is clear. A learner who
-   only memorises `C` has learned nothing; one who understands *why* can answer any variant of the question.
+   only memorizes `C` has learned nothing; one who understands *why* can answer any variant of the question.
    The heading itself is a question, and it covers only what sits under it. The opening answer of the first
    card must be fully visible on a 1440×900 desktop and must finish on a 375×812 phone screen.
 2. **Extremely concise.** Most ham-radio prose is wordy. Cut. If a sentence doesn't change what the learner
@@ -36,7 +36,7 @@ src/visuals/<license>/<GROUP>_<Name>.tsx   visuals unique to this group (optiona
    report your concern in your final message. Don't assert facts you aren't sure of; omit them.
    Don't invent FCC rules, band edges, or numbers beyond what the pool and syllabus support.
 6. **Reason, don't recite.** For calculations show the formula and arithmetic. For rules, give the logic
-   or a memory hook ("10 minutes and when you're done"). For lists that truly must be memorised
+   or a memory hook ("10 minutes and when you're done"). For lists that truly must be memorized
    (e.g. band edges), use a table or visual, plus a hook.
 
 ## Budgets (the validator enforces some of these)
@@ -95,7 +95,7 @@ Finished examples to imitate: `src/visuals/shared/*` and `src/visuals/technician
 **Reuse before building.** Shared visuals you can import as-is:
 `EmWave`, `WavelengthExplorer`, `SpectrumBar`, `SameSpeed`, `OhmsLaw`, `SeriesParallel`, `RepeaterFlow`.
 Don't edit `kit/` or `shared/` files. If a shared visual almost fits, write your own variant in your group's folder.
-If you build something broadly reusable (resistor colour code, dB scale, SWR, antenna pattern…), you may add it
+If you build something broadly reusable (resistor color code, dB scale, SWR, antenna pattern…), you may add it
 to `src/visuals/shared/` with a distinctive name, only if no equivalent exists. Check first (`ls src/visuals/shared`).
 
 **New visual files**: `src/visuals/<license>/<GROUP>_<Name>.tsx` (the group prefix prevents collisions between authors).
@@ -104,8 +104,8 @@ Export a named React component. Props optional.
 Rules:
 * Wrap in `<Diagram w h title caption>`. `title` is the accessible description. `caption` is one short line.
 * **Only theme tokens**: use `C.*` from the kit (`C.voltage`, `C.current`, `C.resist`, `C.power`, `C.signal`, `C.good`,
-  `C.bad`, `C.ink`, `C.muted`, `C.fill`, `C.fill2`, `C.bg`). **No hex or rgb colours**: dark mode depends on this.
-  Colour meaning is fixed site-wide: voltage red, current blue, resistance amber, power violet, signal/teal for waves.
+  `C.bad`, `C.ink`, `C.muted`, `C.fill`, `C.fill2`, `C.bg`). **No hex or rgb colors**: dark mode depends on this.
+  Color meaning is fixed site-wide: voltage red, current blue, resistance amber, power violet, signal/teal for waves.
 * Draw to a 640-wide viewBox; text ≥ 12 px. Nothing may overlap or clip. Keep labels clear of lines and each other.
 * **Interactive only when interaction teaches** (a slider that shows a relationship). Otherwise a clear static diagram,
   or a gentle animation via `useTime`. Everything must still read as a still frame (reduced-motion users).
@@ -126,13 +126,13 @@ Bad: *"In a series circuit, because there exists only a single path available fo
 ```bash
 bunx tsc -b                                   # types, imports
 bun scripts/show-group.ts T5E                  # read the group's questions + answer key
-bun scripts/validate-content.ts T5E T5F       # contract: coverage, budgets, anchors, colours
+bun scripts/validate-content.ts T5E T5F       # contract: coverage, budgets, anchors, colors
 bun scripts/shot-el.ts /technician/T5E "#anchor-id .diagram" /tmp/x.png          # light
 bun scripts/shot-el.ts /technician/T5E "#anchor-id .diagram" /tmp/x-dark.png dark # dark
 ```
 
 The dev server runs on `http://localhost:5173` (it's already up; don't start another). Open the screenshots
-(Read the PNG) and **look**: overlapping labels, clipped text, unreadable colours in dark mode, confusing layout. Fix and re-shoot.
+(Read the PNG) and **look**: overlapping labels, clipped text, unreadable colors in dark mode, confusing layout. Fix and re-shoot.
 `shot-el.ts <route> <css-selector> <out.png> [dark]` screenshots the first match, so you can target a specific card or diagram.
 `bun scripts/shot.ts <route> <out.png> --full [--dark] [--mobile]` shoots the whole page; check mobile (`--mobile`) for at least one lesson.
 For interactive visuals, also drive them with a small Playwright script (see `scripts/flow-test.ts`) to confirm sliders update values.

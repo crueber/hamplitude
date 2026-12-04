@@ -13,7 +13,7 @@ export function Wires240() {
   const x0 = 120, x1 = 520
   return (
     <Diagram w={640} h={300} title="Four-conductor 240 volt AC circuit: fuses or circuit breakers go only in the two hot wires. The neutral and the ground wire are never fused."
-      caption="Fuse the hots, never neutral or ground. Colours vary: a white wire can be re-marked as a hot.">
+      caption="Fuse the hots, never neutral or ground. Colors vary: a white wire can be re-marked as a hot.">
       <rect x={20} y={40} width={100} height={200} rx={10} fill={C.fill} stroke={C.ink} strokeWidth={2} />
       <T x={70} y={140} anchor="middle" size={13} bold>Panel</T>
       <rect x={520} y={40} width={100} height={200} rx={10} fill={C.fill} stroke={C.ink} strokeWidth={2} />

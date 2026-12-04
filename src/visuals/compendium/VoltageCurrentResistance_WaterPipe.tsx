@@ -62,7 +62,7 @@ export function VoltageCurrentResistance_WaterPipe() {
       <T x={470} y={180} anchor="middle" size={13} color={C.voltage} bold>voltage</T>
       <T x={470} y={198} anchor="middle" size={12} color={C.muted}>from the battery</T>
       <T x={556} y={140} anchor="end" size={13} bold color={C.resist}>resistor →</T>
-      <T x={160} y={304} anchor="middle" size={12} color={C.muted}>litres per second</T>
+      <T x={160} y={304} anchor="middle" size={12} color={C.muted}>liters per second</T>
       <T x={480} y={304} anchor="middle" size={12} color={C.muted}>amperes (coulombs per second)</T>
     </Diagram>
   )

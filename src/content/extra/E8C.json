@@ -17,6 +17,6 @@
     "E8C12": { "why": "A CW signal widens with faster **keying speed** and with sharper **rise and fall times** (shape factor).", "trap": "Modulation index and IF bandwidth do not set a transmitted CW signal's width.", "concept": "shaping" },
     "E8C13": { "why": "Each dot in the diagram is an allowed symbol: the **possible phase and amplitude states** for each symbol.", "trap": "It does not show frequency response or error-correction bits.", "concept": "constellation" },
     "E8C14": { "why": "Mesh nodes use **Internet Protocol (IP) addresses**, like any network.", "concept": "mesh" },
-    "E8C15": { "why": "Nodes find neighbours and build the mesh with **discovery and link establishment protocols**.", "concept": "mesh" }
+    "E8C15": { "why": "Nodes find neighbors and build the mesh with **discovery and link establishment protocols**.", "concept": "mesh" }
   }
 }

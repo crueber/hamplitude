@@ -26,14 +26,14 @@ If every neighbor repeated at once, they would collide. The Meshtastic documenta
 
 Before sending, a node checks that the channel is free, as Wi-Fi does (the documentation calls this CSMA/CA). If it is busy, the node waits a random number of short slots, chosen from a window that **grows as the channel gets busier**, which lowers the chance of two nodes starting together.
 
-A broadcast has no reply to wait for, so the sender treats any rebroadcast it hears, from any Meshtastic node whether or not it shares the key, as an **implicit acknowledgement**. If it hears none, it sends again, up to three sends in all for a reliable broadcast.
+A broadcast has no reply to wait for, so the sender treats any rebroadcast it hears, from any Meshtastic node whether or not it shares the key, as an **implicit acknowledgment**. If it hears none, it sends again, up to three sends in all for a reliable broadcast.
 
 ## Direct messages learn a route
 
 A direct message is first flooded. The node notes which neighbors relayed it, and when a reply comes back through one of them, that neighbor is remembered as the **next hop**. From then on only that node relays, which saves airtime. The choice is made hop by hop, and the node falls back to flooding on its last retry if it does not hear its next hop relay.
 
 <Sources items={[
-  ['Meshtastic: Mesh broadcast algorithm', 'https://meshtastic.org/docs/overview/mesh-algo/', 'managed flooding, CSMA/CA, acknowledgements, next-hop routing'],
+  ['Meshtastic: Mesh broadcast algorithm', 'https://meshtastic.org/docs/overview/mesh-algo/', 'managed flooding, CSMA/CA, acknowledgments, next-hop routing'],
   ['Meshtastic: Overview', 'https://meshtastic.org/docs/overview/', 'how a packet is relayed, duplicates, hop limit, retransmission'],
   ['Meshtastic: LoRa configuration', 'https://meshtastic.org/docs/configuration/radio/lora/', 'default and maximum hop limit'],
 ]} />

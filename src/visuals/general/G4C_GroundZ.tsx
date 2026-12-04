@@ -4,7 +4,7 @@ import { C, Controls, Diagram, Ln, Readout, Slider, T } from '../kit'
 const Zmax = 10
 const zOf = (l: number) => Math.min(Math.abs(Math.tan(2 * Math.PI * l)), Zmax) / Zmax
 
-/** An idealised ground wire: impedance at the equipment end rises with length and peaks at a quarter wavelength. */
+/** An idealized ground wire: impedance at the equipment end rises with length and peaks at a quarter wavelength. */
 export function GroundZ() {
   const [len, setLen] = useState(0.06)
   const z = zOf(len)

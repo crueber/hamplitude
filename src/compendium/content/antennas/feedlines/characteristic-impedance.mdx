@@ -4,7 +4,7 @@ import { G9A_Z0Geometry } from '@/visuals/general/G9A_Z0Geometry'
 
 ## What it is
 
-Characteristic impedance (Z0) is the ratio of voltage to current of a wave travelling along a feed line. It is fixed by the line's shape and insulation. It is **not** loss, it is **not** a resistance you can measure with an ohmmeter, and it does not change with the line's length.
+Characteristic impedance (Z0) is the ratio of voltage to current of a wave traveling along a feed line. It is fixed by the line's shape and insulation. It is **not** loss, it is **not** a resistance you can measure with an ohmmeter, and it does not change with the line's length.
 
 <Facts items={[
   ['Coax', '50 Ω (ham gear) or 75 Ω (video)'],
@@ -25,11 +25,11 @@ Because every stretch of line looks the same, a wave never sees an "end" until i
 
 <CharacteristicImpedance_CoaxZ0 />
 
-For coax, Z0 depends on the ratio of the shield's inside diameter to the centre conductor's, and on the insulator: **Z0 ≈ (138 ÷ √εr) × log10(D ÷ d)**. Because of the logarithm you need big changes in the ratio to move Z0 much. Foam or air lowers εr and raises Z0 for the same size, so a foam cable needs a relatively fatter centre conductor to stay at 50 Ω.
+For coax, Z0 depends on the ratio of the shield's inside diameter to the center conductor's, and on the insulator: **Z0 ≈ (138 ÷ √εr) × log10(D ÷ d)**. Because of the logarithm you need big changes in the ratio to move Z0 much. Foam or air lowers εr and raises Z0 for the same size, so a foam cable needs a relatively fatter center conductor to stay at 50 Ω.
 
 <G9A_Z0Geometry />
 
-For two parallel wires it is similar: **Z0 ≈ 276 × log10(2s ÷ d)** with air between them, where s is the spacing between wire centres and d is the wire diameter. Wide spacing and thin wire give the few hundred ohms of <Ref to="open-wire-line">ladder line</Ref>. The same insulator that sets Z0 also sets the <Ref to="feed-line-loss">velocity factor</Ref>.
+For two parallel wires it is similar: **Z0 ≈ 276 × log10(2s ÷ d)** with air between them, where s is the spacing between wire centers and d is the wire diameter. Wide spacing and thin wire give the few hundred ohms of <Ref to="open-wire-line">ladder line</Ref>. The same insulator that sets Z0 also sets the <Ref to="feed-line-loss">velocity factor</Ref>.
 
 ## In practice
 

@@ -29,7 +29,7 @@ export function DspBasics_Fir() {
     <>
       <Diagram w={640} h={252}
         title={`A noisy sine wave and the same wave after a ${taps}-tap moving-average filter. The filtered wave is smoother, with ${(gain * 100).toFixed(0)} percent of the original amplitude, arriving ${h} samples late.`}
-        caption="Grey: noisy samples in. Teal: filtered samples out, running a little late. Longer filters remove more noise but also shave the wanted signal.">
+        caption="Gray: noisy samples in. Teal: filtered samples out, running a little late. Longer filters remove more noise but also shave the wanted signal.">
         <path d={path(clean)} fill="none" stroke={C.fill2} strokeWidth={6} opacity={0.9} />
         <path d={path(noisy)} fill="none" stroke={C.muted} strokeWidth={1.5} />
         <path d={path(out)} fill="none" stroke={C.signal} strokeWidth={3} strokeLinejoin="round" />

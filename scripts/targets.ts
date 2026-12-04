@@ -9,7 +9,7 @@ export interface Target { label: string; url: string; wait: string }
 export function targets(filters: string[]): Target[] {
   const out: Target[] = []
   const all = !filters.length
-  // exam lessons: filter by licence name or group id
+  // exam lessons: filter by license name or group id
   for (const lic of ['technician', 'general', 'extra']) {
     for (const f of readdirSync(join(ROOT, 'src/content', lic)).filter((f) => f.endsWith('.mdx'))) {
       const id = f.replace('.mdx', '')

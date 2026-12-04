@@ -25,8 +25,8 @@ export function SdrListening_Window() {
   return (
     <>
       <Diagram w={640} h={330}
-        title={`A software radio window ${fmt(width, 3)} MHz wide centred on ${fmt(c, 5)} MHz captures ${inWin.length} of the ${SIGS.length} signals in this slice of the 2 meter band at once`}
-        caption="Illustrative 2 meter slice. The window is what the dongle digitises; the software shows it and decodes whichever signal you click.">
+        title={`A software radio window ${fmt(width, 3)} MHz wide centered on ${fmt(c, 5)} MHz captures ${inWin.length} of the ${SIGS.length} signals in this slice of the 2 meter band at once`}
+        caption="Illustrative 2 meter slice. The window is what the dongle digitizes; the software shows it and decodes whichever signal you click.">
         <T x={30} y={16} size={13} bold color={C.muted}>Slice of the band: 144 to 148 MHz</T>
         <rect x={30} y={30} width={580} height={86} rx={8} fill={C.fill} />
         {SIGS.map((s, i) => {
@@ -52,7 +52,7 @@ export function SdrListening_Window() {
         <T x={320} y={304} anchor="middle" size={13} color={C.muted}>{inWin.length} {inWin.length === 1 ? 'signal' : 'signals'} visible at once; wider window, more signals, less detail</T>
       </Diagram>
       <Controls>
-        <Slider label="Centre frequency" value={c} min={144} max={148} step={0.05} onChange={setCentre} format={(v) => `${v.toFixed(2)} MHz`} color="var(--d-signal)" />
+        <Slider label="Center frequency" value={c} min={144} max={148} step={0.05} onChange={setCentre} format={(v) => `${v.toFixed(2)} MHz`} color="var(--d-signal)" />
         <Slider label="Window width (sample rate)" value={width} min={0.25} max={3} step={0.25} onChange={setWidth} format={(v) => `${v} MHz`} color="var(--d-power)" />
       </Controls>
     </>

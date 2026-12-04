@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { C, Controls, Diagram, Ln, Readout, Slider, T } from '../kit'
 
-/** Folded dipole generalised: n equal wires joined at the ends, fed in one. Radiating current is n x the feed current, so Z = 73 n^2. */
+/** Folded dipole generalized: n equal wires joined at the ends, fed in one. Radiating current is n x the feed current, so Z = 73 n^2. */
 export function FoldedDipole_Wires() {
   const [n, setN] = useState(2)
   const x0 = 110, x1 = 530, cy = 150, gap = 50

@@ -5,7 +5,7 @@ const pow10 = (e: number) => '10' + String(e).replace(/./g, (c) => SUP[c])
 
 type Row = { name: string; exp: number; hi?: number; text: string }
 
-// Typical room-temperature resistivities in ohm-metres (approximate; real samples vary, especially water, glass and silicon).
+// Typical room-temperature resistivities in ohm-meters (approximate; real samples vary, especially water, glass and silicon).
 const ROWS: Row[] = [
   { name: 'Silver', exp: Math.log10(1.6e-8), text: '1.6×10⁻⁸' },
   { name: 'Copper', exp: Math.log10(1.7e-8), text: '1.7×10⁻⁸' },
@@ -28,7 +28,7 @@ export function ConductorsAndInsulators_Resistivity() {
   const bottom = top + (ROWS.length - 1) * step + 20
   return (
     <Diagram w={640} h={bottom + 58}
-      title="Resistivity of common materials on a logarithmic scale, in ohm-metres. Metals such as silver, copper and aluminum are around ten to the minus eight. Silicon is around two thousand. Glass is ten to the ten and up, and PTFE is above ten to the twenty-three. The range is about thirty decades."
+      title="Resistivity of common materials on a logarithmic scale, in ohm-meters. Metals such as silver, copper and aluminum are around ten to the minus eight. Silicon is around two thousand. Glass is ten to the ten and up, and PTFE is above ten to the twenty-three. The range is about thirty decades."
       caption="Each gridline is ×10,000. Typical room-temperature values; real samples vary. The hollow dot means &quot;at least&quot;.">
       <T x={x0} y={14} size={13} bold color={C.muted}>← carries current easily</T>
       <T x={x1} y={14} size={13} bold color={C.muted} anchor="end">blocks current →</T>

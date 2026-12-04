@@ -13,7 +13,7 @@ function N({ x, y, w, a, b, col }: { x: number; y: number; w: number; a: string;
 /** Two Winlink routes: via a gateway to the internet, and peer-to-peer. */
 export function WinlinkEmergency_Routes() {
   return (
-    <Diagram w={640} h={330} title="Two ways a Winlink message can travel. Route one: your station connects by radio to a gateway, which passes the message on over the internet to the recipient's email. This needs the gateway to have a working internet connection. Route two: peer to peer, where your station connects by radio directly to another Winlink station, such as one at an emergency operations centre, with no gateway and no internet needed." caption="Gateway route needs the gateway's internet. Peer-to-peer needs only two stations in radio range.">
+    <Diagram w={640} h={330} title="Two ways a Winlink message can travel. Route one: your station connects by radio to a gateway, which passes the message on over the internet to the recipient's email. This needs the gateway to have a working internet connection. Route two: peer to peer, where your station connects by radio directly to another Winlink station, such as one at an emergency operations center, with no gateway and no internet needed." caption="Gateway route needs the gateway's internet. Peer-to-peer needs only two stations in radio range.">
       <T x={14} y={20} size={14} bold color={C.resist}>Via a gateway</T>
       <N x={14} y={36} w={150} a="Your station" b="client + radio" col={C.signal} />
       <N x={245} y={36} w={150} a="Gateway" b="radio + internet link" col={C.resist} />

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { C, Choice, Controls, Diagram, Ln, Readout, Slider, T, fmt } from '../kit'
 
 const R = 50 // matched at resonance, to isolate the effect of Q
-const F0_KHZ = 7150 // example centre frequency: the 40 m band
+const F0_KHZ = 7150 // example center frequency: the 40 m band
 
 const swrAt = (q: number, d: number) => {
   const X = 2 * q * R * d
@@ -28,7 +28,7 @@ export function BandwidthAndEfficiency_SwrCurve() {
   return (
     <>
       <Diagram w={640} h={296} title={`SWR against frequency for a resonant antenna with Q of ${q}: the SWR stays under ${thr} to 1 over a band ${fmt(bwPct, 3)} percent wide`}
-        caption="Illustrative model of a resonant antenna matched at its centre. Higher Q, a sharper dip, a narrower usable band.">
+        caption="Illustrative model of a resonant antenna matched at its center. Higher Q, a sharper dip, a narrower usable band.">
         <Ln x1={xv(-10)} y1={bot} x2={xv(10)} y2={bot} color={C.muted} width={2} />
         <Ln x1={xv(-10)} y1={top} x2={xv(-10)} y2={bot} color={C.muted} width={2} />
         {[1, 2, 3, 4, 5].map((s) => (
@@ -42,7 +42,7 @@ export function BandwidthAndEfficiency_SwrCurve() {
         <Ln x1={xv(-10)} y1={yv(thr)} x2={xv(10)} y2={yv(thr)} color={C.power} width={2} dash="6 4" />
         <T x={xv(10) - 2} y={yv(thr) - 12} size={12.5} anchor="end" bold color={C.power}>limit {thr} : 1</T>
         <path d={pts.join('')} fill="none" stroke={C.signal} strokeWidth={3.5} strokeLinejoin="round" />
-        {[-10, -5, 0, 5, 10].map((pp) => <T key={pp} x={xv(pp)} y={bot + 16} size={12} anchor="middle" color={C.muted}>{pp === 0 ? 'centre' : `${pp > 0 ? '+' : '−'}${Math.abs(pp)}%`}</T>)}
+        {[-10, -5, 0, 5, 10].map((pp) => <T key={pp} x={xv(pp)} y={bot + 16} size={12} anchor="middle" color={C.muted}>{pp === 0 ? 'center' : `${pp > 0 ? '+' : '−'}${Math.abs(pp)}%`}</T>)}
         <Ln x1={xl} y1={252} x2={xr} y2={252} color={C.good} width={3} arrow="both" />
         <T x={x0} y={274} size={13.5} bold anchor="middle" color={C.good}>bandwidth {fmt(bwPct, 3)}%, about {fmt((bwPct / 100) * F0_KHZ, 3)} kHz at 7.15 MHz</T>
       </Diagram>

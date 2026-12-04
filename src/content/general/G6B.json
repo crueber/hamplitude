@@ -12,7 +12,7 @@
     "G6B07": { "why": "A **Type N** is a threaded, **moisture-resistant** connector useful to 10 GHz.", "trap": "Small bayonet is a BNC. The PL-259 is a different connector, not a plated N.", "concept": "connectors" },
     "G6B08": { "why": "An LED emits light when it is **forward biased**: current flows anode to cathode.", "trap": "Reverse bias and the Zener region are not how an LED lights.", "concept": "led-bias" },
     "G6B10": { "why": "The ferrite **creates an impedance** in the path of the common-mode current on the shield.", "trap": "It does not cancel the current, convert it to differential mode, or expel fields.", "concept": "ferrite-choke" },
-    "G6B11": { "why": "An **SMA** is a small threaded connector that works to several GHz.", "trap": "It is not an adaptor, not serial data, and not a high-voltage connector.", "concept": "connectors" },
+    "G6B11": { "why": "An **SMA** is a small threaded connector that works to several GHz.", "trap": "It is not an adapter, not serial data, and not a high-voltage connector.", "concept": "connectors" },
     "G6B12": { "why": "The **RCA phono** plug is the usual choice for low-frequency or DC connections.", "trap": "PL-259, BNC and N are RF connectors.", "concept": "connectors" }
   }
 }

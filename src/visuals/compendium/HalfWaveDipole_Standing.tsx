@@ -1,6 +1,6 @@
 import { C, Diagram, Ln, T, TAU, useTime } from '../kit'
 
-/** Standing-wave current and voltage on a half-wave dipole: current peaks at the centre feed point, voltage at the ends. */
+/** Standing-wave current and voltage on a half-wave dipole: current peaks at the center feed point, voltage at the ends. */
 export function HalfWaveDipole_Standing() {
   const { t, ref } = useTime(0.5)
   const x0 = 70, x1 = 570, wy = 150, A = 52
@@ -14,7 +14,7 @@ export function HalfWaveDipole_Standing() {
   }
   return (
     <Diagram w={640} h={300} svgRef={ref}
-      title="A half-wave dipole: current is largest at the centre feed point and zero at the ends; voltage is largest at the ends and zero at the centre"
+      title="A half-wave dipole: current is largest at the center feed point and zero at the ends; voltage is largest at the ends and zero at the center"
       caption="Current and voltage on the wire swap places in time. Averaged over a cycle: current is strong in the middle, voltage is strong at the ends.">
       <path d={cur.join('')} fill="none" stroke={C.current} strokeWidth={3.5} strokeLinecap="round" />
       <path d={vol.join('')} fill="none" stroke={C.voltage} strokeWidth={3.5} strokeLinecap="round" />

@@ -17,7 +17,7 @@ Antenna modeling is predicting how an antenna will behave by calculation, before
 
 The program divides every wire into short **segments** and assumes the current is roughly uniform within each one. Each segment's current produces a field, which acts on every other segment, so the solver sets up and solves a large set of simultaneous equations for all the currents at once. From those currents it computes the far-field pattern, and from the current at the source segment, the feed-point impedance. That is the **Method of Moments**.
 
-The wire has to be cut finely enough to follow the true current. Using fewer than about 10 segments per half wavelength is a classic mistake: the computed feed-point impedance can come out wrong. Segments that are extremely short compared with the wire diameter, or sudden size changes between neighbours, cause errors too.
+The wire has to be cut finely enough to follow the true current. Using fewer than about 10 segments per half wavelength is a classic mistake: the computed feed-point impedance can come out wrong. Segments that are extremely short compared with the wire diameter, or sudden size changes between neighbors, cause errors too.
 
 ## What it can and cannot tell you
 

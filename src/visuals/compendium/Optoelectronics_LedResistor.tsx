@@ -52,7 +52,7 @@ export function Optoelectronics_LedResistor() {
         <T x={28} y={316} size={13} mono>Resistor heat = I² × R = <tspan fill={C.power} fontWeight={700}>{si(pR, 'W', 2)}</tspan></T>
       </Diagram>
       <Controls>
-        <Choice label="LED colour" value={ci} onChange={setCi} options={COLORS.map((c, k) => ({ value: k, label: c.name }))} />
+        <Choice label="LED color" value={ci} onChange={setCi} options={COLORS.map((c, k) => ({ value: k, label: c.name }))} />
         <Slider label="Supply voltage" value={vs} min={5} max={15} step={0.5} onChange={setVs} format={(v) => `${v} V`} color={C.voltage} />
         <Slider label="Wanted LED current" value={ma} min={2} max={20} step={1} onChange={setMa} format={(v) => `${v} mA`} color={C.current} />
       </Controls>

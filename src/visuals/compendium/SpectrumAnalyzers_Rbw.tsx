@@ -55,7 +55,7 @@ export function SpectrumAnalyzers_Rbw() {
           </g>
         ))}
         <T x={x0 + 6} y={Y(floor) - 10} anchor="start" size={12} bold color={C.bad}>noise floor</T>
-        <T x={X(0)} y={268} anchor="middle" size={12.5} color={C.muted}>centre frequency</T>
+        <T x={X(0)} y={268} anchor="middle" size={12.5} color={C.muted}>center frequency</T>
         <T x={x0} y={268} size={12.5} color={C.muted}>span 10 kHz →</T>
         <T x={x1} y={268} anchor="end" size={12.5} color={C.muted}>tones A, B, C at −1, +1, +3.5 kHz</T>
         <T x={320} y={292} anchor="middle" size={13} bold>{`RBW ${fmtHz(rbw)}: floor ${floor.toFixed(0)} dBm, A and B ${sepAB >= 1.3 ? 'resolved' : 'merged'}, C ${seeC ? 'visible' : 'hidden'}`}</T>

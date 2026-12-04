@@ -8,7 +8,7 @@
     "E1A03": { "why": "USB data grows upward and the segment ends at 14.150 MHz: 14.150 minus 0.0028 = **14.1472 MHz**. Any higher and the top spills over.", "concept": "sideband" },
     "E1A04": { "why": "LSB at 3.601 MHz extends down to about 3.598, **below the phone segment edge**. The dial reading looks legal but the sideband is not.", "trap": "The displayed (carrier) frequency being inside the band is not enough.", "concept": "sideband" },
     "E1A05": { "why": "Any person with an **FCC amateur license** (or alien reciprocal authorization) may control the station. No marine license or special permit.", "concept": "vessel" },
-    "E1A06": { "why": "On channelized 60 m a CW signal goes at the **centre frequency** of the channel.", "concept": "sixty" },
+    "E1A06": { "why": "On channelized 60 m a CW signal goes at the **center frequency** of the channel.", "concept": "sixty" },
     "E1A07": { "why": "The 2200 m limit is **1 W EIRP**: power as radiated by the antenna, gain included, not PEP at the transmitter.", "trap": "5 W EIRP is the 630 m limit.", "concept": "lowbands" },
     "E1A08": { "why": "The **control operator of the originating station** is primarily accountable. Relaying stations are not primarily accountable.", "concept": "forwarding" },
     "E1A09": { "why": "The 630 m limit is **5 W EIRP** (except some parts of Alaska).", "trap": "1 W EIRP is the 2200 m limit.", "concept": "lowbands" },

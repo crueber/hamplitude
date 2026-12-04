@@ -30,7 +30,7 @@ export function SolarCycleAndIndices_Cycle() {
   ]
   return (
     <Diagram w={640} h={300}
-      title="Schematic of two solar cycles of about eleven years each. Solar flux rises from about 70 at minimum to a peak that differs from cycle to cycle. Near the peak the higher HF bands such as 10 and 15 metres open often; at minimum 20 metres still works in daylight"
+      title="Schematic of two solar cycles of about eleven years each. Solar flux rises from about 70 at minimum to a peak that differs from cycle to cycle. Near the peak the higher HF bands such as 10 and 15 meters open often; at minimum 20 meters still works in daylight"
       caption="Illustrative shape, not real data. Daily values (thin line) bounce around the smoothed trend (bold).">
       <Ln x1={x0} y1={y0} x2={x1 + 8} y2={y0} color={C.muted} width={2} arrow />
       <Ln x1={x0} y1={y0} x2={x0} y2={y1 - 12} color={C.muted} width={2} arrow />

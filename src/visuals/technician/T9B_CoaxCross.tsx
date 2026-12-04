@@ -1,6 +1,6 @@
 import { C, Diagram, Ln, T } from '../kit'
 
-/** Coax cross-section: centre conductor, insulator, braided shield, jacket. */
+/** Coax cross-section: center conductor, insulator, braided shield, jacket. */
 export function CoaxCross() {
   const cx = 150, cy = 150
   const labels: { y: number; n: string; sub: string; color: string; tx: number; ty: number }[] = [

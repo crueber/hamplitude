@@ -23,7 +23,7 @@ export function E5A_QBandwidth() {
   const yb = yv(Math.SQRT1_2)
   return (
     <>
-      <Diagram w={640} h={300} title={`Resonance curve centred on ${si(f0, 'Hz')} with Q of ${q}. The half-power bandwidth is ${si(bw, 'Hz')}.`}
+      <Diagram w={640} h={300} title={`Resonance curve centered on ${si(f0, 'Hz')} with Q of ${q}. The half-power bandwidth is ${si(bw, 'Hz')}.`}
         caption="Bandwidth is measured between the half-power (−3 dB) points: 70.7% of the peak voltage.">
         <Ln x1={PX} y1={PB} x2={PX + PW} y2={PB} color={C.muted} />
         <Ln x1={PX} y1={PT} x2={PX} y2={PB} color={C.muted} />

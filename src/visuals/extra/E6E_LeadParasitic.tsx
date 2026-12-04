@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { C, Choice, Controls, Diagram, Ln, Readout, Slider, T, fmt } from '../kit'
 
-/** Every millimetre of lead is a little inductor (rule of thumb: about 1 nH per mm). Its reactance X = 2πfL grows with frequency. */
+/** Every millimeter of lead is a little inductor (rule of thumb: about 1 nH per mm). Its reactance X = 2πfL grows with frequency. */
 export function LeadParasitic() {
   const [mm, setMm] = useState(10)
   const [mhz, setMhz] = useState(450)
@@ -12,7 +12,7 @@ export function LeadParasitic() {
   return (
     <>
       <Diagram w={640} h={250}
-        title={`A component with ${mm} millimetre leads has about ${nh} nanohenries of stray inductance. At ${mhz} megahertz that is ${fmt(x, 3)} ohms of unwanted reactance.`}
+        title={`A component with ${mm} millimeter leads has about ${nh} nanohenries of stray inductance. At ${mhz} megahertz that is ${fmt(x, 3)} ohms of unwanted reactance.`}
         caption="Long leads add stray inductance. Its reactance grows with frequency, which is why leaded parts fail at UHF.">
         <rect x={110} y={84} width={70} height={36} rx={6} fill={C.fill2} stroke={C.ink} strokeWidth={2.5} />
         <T x={145} y={102} anchor="middle" size={12} bold>part</T>

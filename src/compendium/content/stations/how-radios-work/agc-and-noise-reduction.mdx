@@ -10,7 +10,7 @@ Signals vary enormously in strength, and noise rides along with them. Three rece
 
 Signals at the antenna can differ by 100 dB or more, but your ears want a fairly steady volume. The AGC circuit measures the signal level late in the IF chain, turns it into a control voltage, and uses that to **reduce the gain of earlier stages** when the signal is strong. The S-meter in many receivers reads the same control voltage (see <Ref to="signal-reports" />).
 
-Two times set its behaviour: **attack** (how fast it turns the gain down, a few milliseconds) and **decay** or **release** (how fast the gain comes back after the signal drops).
+Two times set its behavior: **attack** (how fast it turns the gain down, a few milliseconds) and **decay** or **release** (how fast the gain comes back after the signal drops).
 
 <AgcAndNoiseReduction_Agc />
 
@@ -32,7 +32,7 @@ It has to sit **ahead of the narrow filters**: a pulse is only short and sharp w
 
 ## Noise reduction and notch filters
 
-Continuous noise (hiss, buzz, the "grass" on a band) has no pulses to blank. **DSP noise reduction** works on the sampled audio: voice and CW have structure that repeats from moment to moment, noise does not. The processor emphasises the repeating parts and suppresses the random ones.
+Continuous noise (hiss, buzz, the "grass" on a band) has no pulses to blank. **DSP noise reduction** works on the sampled audio: voice and CW have structure that repeats from moment to moment, noise does not. The processor emphasizes the repeating parts and suppresses the random ones.
 
 It cannot create signal that is not there, and strong settings make speech sound "watery" or digitally garbled. A modest setting can make weak signals easier to copy.
 

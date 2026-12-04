@@ -34,9 +34,9 @@ On the air you often meet **AFSK**: the tones are made as audio by a computer so
 
 <DigitalModulation_Constellation />
 
-A **constellation** plots each allowed symbol as a point: angle is phase, distance from the centre is amplitude. QPSK has four phases (2 bits per symbol). 16-QAM has 16 amplitude-and-phase combinations (4 bits), 64-QAM has 64 (6 bits). With M points, the bits per symbol is log₂ M.
+A **constellation** plots each allowed symbol as a point: angle is phase, distance from the center is amplitude. QPSK has four phases (2 bits per symbol). 16-QAM has 16 amplitude-and-phase combinations (4 bits), 64-QAM has 64 (6 bits). With M points, the bits per symbol is log₂ M.
 
-The catch is spacing. At the same average power the points of a denser constellation sit closer together, so smaller noise pushes a symbol across a boundary and it is misread. Each extra two bits per symbol needs very roughly 6 dB more signal-to-noise ratio. High-order modes are for strong, clean paths; BPSK and FSK are for weak, noisy ones. Neighbouring points are usually labelled in **Gray code**, where adjacent points differ in one bit, so a near-miss costs one bit error instead of several.
+The catch is spacing. At the same average power the points of a denser constellation sit closer together, so smaller noise pushes a symbol across a boundary and it is misread. Each extra two bits per symbol needs very roughly 6 dB more signal-to-noise ratio. High-order modes are for strong, clean paths; BPSK and FSK are for weak, noisy ones. Neighboring points are usually labeled in **Gray code**, where adjacent points differ in one bit, so a near-miss costs one bit error instead of several.
 
 ## Keeping it narrow
 

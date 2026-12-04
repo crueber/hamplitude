@@ -3,7 +3,7 @@ import { Box, C, Diagram, Ln, T } from '../kit'
 /** What plugs into the back and front of a typical HF base-station transceiver. */
 export function HfTransceivers_Connections() {
   return (
-    <Diagram w={640} h={330} title="An HF transceiver at the centre of a station: antenna through a tuner, a 13.8 volt power supply, microphone or key and headphones, a computer for control and digital modes, an optional amplifier, and a station ground"
+    <Diagram w={640} h={330} title="An HF transceiver at the center of a station: antenna through a tuner, a 13.8 volt power supply, microphone or key and headphones, a computer for control and digital modes, an optional amplifier, and a station ground"
       caption="The usual connections around an HF rig. Most are optional except power, antenna and a way to key or talk.">
       <Box x={225} y={10} w={130} h={46} label="Antenna tuner" sub="built in or external" color={C.power} size={13} />
       <Box x={440} y={10} w={140} h={46} label="Antenna" sub="via coax" color={C.signal} size={13} />

@@ -9,7 +9,7 @@ function field(theta: number, L: number, term: boolean) {
     const a = 2 * Math.PI * (c - 1) // traveling wave out to the right
     return Math.abs(s) * Math.abs(Math.abs(a) < 1e-6 ? L : Math.sin((a * L) / 2) / (a / 2)) / L
   }
-  // standing wave: current sin(k(L/2 - |z|)), centre-fed
+  // standing wave: current sin(k(L/2 - |z|)), center-fed
   let sum = 0
   const k = 2 * Math.PI
   for (let i = 0; i < N; i++) {

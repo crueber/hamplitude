@@ -5,7 +5,7 @@ type Mode = 'bpsk' | 'qpsk' | 'psk8' | 'qam16' | 'qam64'
 const NAMES: Record<Mode, string> = { bpsk: 'BPSK', qpsk: 'QPSK', psk8: '8-PSK', qam16: '16-QAM', qam64: '64-QAM' }
 const BITS: Record<Mode, number> = { bpsk: 1, qpsk: 2, psk8: 3, qam16: 4, qam64: 6 }
 
-/** Constellation points normalised to unit average power. */
+/** Constellation points normalized to unit average power. */
 function points(mode: Mode): { x: number; y: number }[] {
   if (mode === 'bpsk') return [{ x: 1, y: 0 }, { x: -1, y: 0 }]
   if (mode === 'qpsk' || mode === 'psk8') {

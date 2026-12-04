@@ -12,11 +12,11 @@ const N: { x: number; y: number; ip: string }[] = [
 const L: [number, number][] = [[0, 1], [0, 4], [1, 2], [1, 4], [1, 5], [2, 3], [2, 5], [2, 6], [3, 6], [4, 5], [5, 6]]
 const PATH = [0, 1, 2, 3]
 
-/** A mesh: every node has an IP address and discovers neighbours to build links. */
+/** A mesh: every node has an IP address and discovers neighbors to build links. */
 export function Mesh() {
   const onPath = (a: number, b: number) => PATH.some((p, i) => i < PATH.length - 1 && ((p === a && PATH[i + 1] === b) || (p === b && PATH[i + 1] === a)))
   return (
-    <Diagram w={640} h={296} title="A mesh network of seven nodes. Each node has an IP address, finds its neighbours with discovery and link establishment protocols, and traffic can hop across several nodes."
+    <Diagram w={640} h={296} title="A mesh network of seven nodes. Each node has an IP address, finds its neighbors with discovery and link establishment protocols, and traffic can hop across several nodes."
       caption="Nodes find each other, link up, and relay traffic by IP address.">
       {L.map(([a, b]) => {
         const p = onPath(a, b)

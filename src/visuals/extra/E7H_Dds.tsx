@@ -9,7 +9,7 @@ export function Dds() {
   const [step, setStep] = useState(3)
   const phase = (k: number) => ((k * step) % NCLK) / NCLK // 0..1
   const kx = (k: number) => X0 + (k / (NCLK - 1)) * (X1 - X0)
-  const row = (i: number) => 36 + i * 100 // plot centre rows
+  const row = (i: number) => 36 + i * 100 // plot center rows
   const accPath: string[] = [], tabPts: [number, number][] = [], smooth: string[] = []
   for (let k = 0; k < NCLK; k++) {
     const p = phase(k)

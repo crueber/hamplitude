@@ -13,7 +13,7 @@ export function SensSel() {
     return pts.join(' ')
   }
   return (
-    <Diagram w={640} h={290} title="Left: sensitivity is detecting a weak signal that barely rises above the noise. Right: selectivity is a passband that accepts the wanted signal and rejects its neighbours."
+    <Diagram w={640} h={290} title="Left: sensitivity is detecting a weak signal that barely rises above the noise. Right: selectivity is a passband that accepts the wanted signal and rejects its neighbors."
       caption="Sensitivity: how weak can it hear? Selectivity: how close can it tell apart?">
       {/* Sensitivity */}
       <T x={160} y={22} anchor="middle" bold size={16} color={C.signal}>Sensitivity</T>

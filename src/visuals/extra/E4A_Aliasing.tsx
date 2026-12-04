@@ -23,7 +23,7 @@ export function Aliasing() {
         <path d={sinePath(x0, x1, cy, amp, f * win, 0, 900)} fill="none" stroke={C.muted} strokeWidth={1.2} opacity={0.7} />
         <path d={sinePath(x0, x1, cy, amp, Math.abs(fa) * win, fa < 0 ? Math.PI : 0, 400)} fill="none" stroke={col} strokeWidth={3} />
         {pts.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={4.5} fill={C.ink} stroke={C.bg} strokeWidth={1.5} />)}
-        <T x={x0} y={196} size={13} color={C.muted}>thin grey = real signal</T>
+        <T x={x0} y={196} size={13} color={C.muted}>thin gray = real signal</T>
         <T x={x0} y={216} size={13} bold color={col}>{aliased ? 'thick red = what the scope shows (false, low frequency)' : 'thick teal = what the scope shows (correct)'}</T>
         <T x={x1} y={196} anchor="end" size={13} mono color={C.muted}>{FS} kS/s sample rate</T>
         <T x={x1} y={216} anchor="end" size={13} mono bold color={col}>{aliased ? `shown: ${Math.abs(fa)} kHz` : `shown: ${f} kHz`}</T>

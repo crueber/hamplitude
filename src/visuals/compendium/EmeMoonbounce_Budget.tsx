@@ -27,7 +27,7 @@ export function EmeMoonbounce_Budget() {
   return (
     <>
       <Diagram w={640} h={236}
-        title={`Moonbounce at ${band} megahertz with the Moon ${d.toLocaleString('en-US')} kilometres away: round trip about ${delay.toFixed(2)} seconds, path loss about ${loss.toFixed(0)} decibels`}
+        title={`Moonbounce at ${band} megahertz with the Moon ${d.toLocaleString('en-US')} kilometers away: round trip about ${delay.toFixed(2)} seconds, path loss about ${loss.toFixed(0)} decibels`}
         caption="Loss is for isotropic (0 dBi) antennas: antenna gain at both ends comes off it dB for dB. Not to scale.">
         <circle cx={ex} cy={y} r={34} fill={C.current} fillOpacity={0.3} stroke={C.current} strokeWidth={2.5} />
         <T x={ex} y={y} anchor="middle" size={14} bold>Earth</T>

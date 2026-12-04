@@ -2,7 +2,7 @@
  * Validates lesson content against the authoring contract (see CONTENT.md).
  *   bun scripts/validate-content.ts                 # everything authored so far
  *   bun scripts/validate-content.ts T1A T1B         # specific groups
- *   bun scripts/validate-content.ts technician      # one licence
+ *   bun scripts/validate-content.ts technician      # one license
  *   bun scripts/validate-content.ts --missing       # also list groups with no content yet
  * Exits non-zero if any error is found. Warnings don't fail the run.
  */
@@ -102,7 +102,7 @@ for (const lic of LICENSES as LicenseId[]) {
         for (const f of readdirSync(vdir).filter((f) => f.startsWith(g + '_'))) {
           const src = readFileSync(join(vdir, f), 'utf8')
           const hex = src.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?![0-9a-zA-Z])/g)
-          if (hex) err(g, `${f} hard-codes colours (${[...new Set(hex)].slice(0, 3).join(', ')}); use the C tokens`)
+          if (hex) err(g, `${f} hard-codes colors (${[...new Set(hex)].slice(0, 3).join(', ')}); use the C tokens`)
           if (!/title=/.test(src)) warn(g, `${f} has no accessible title on its <Diagram>`)
         }
       }

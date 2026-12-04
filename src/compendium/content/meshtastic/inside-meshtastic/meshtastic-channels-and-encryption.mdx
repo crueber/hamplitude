@@ -25,7 +25,7 @@ That is why every node in range receives and may relay your packets whether or n
 
 - **Channel messages** use the channel's pre-shared key. A 16-byte key gives AES-128 and a 32-byte key gives AES-256. Anyone who has the key can read every message on the channel.
 - **Direct messages** use a key that only the two nodes can work out, from one node's private key and the other's public key. A node learns public keys from the NodeInfo that others broadcast.
-- **Exceptions:** traceroute, NodeInfo, position and acknowledgement packets normally use the channel key, even when they are addressed to one node.
+- **Exceptions:** traceroute, NodeInfo, position and acknowledgment packets normally use the channel key, even when they are addressed to one node.
 
 ## What that means for privacy
 

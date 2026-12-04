@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { C, Choice, Controls, Diagram, Readout, T, si } from '../kit'
 
-/** Colour-code decoder for 4- and 5-band resistors. Band colours are physical paint colours, so named CSS colours are used. */
+/** Color-code decoder for 4- and 5-band resistors. Band colors are physical paint colors, so named CSS colors are used. */
 interface Col { name: string; paint: string; digit?: number; mult?: number; tol?: number }
 const COLS: Col[] = [
   { name: 'black', paint: 'black', digit: 0, mult: 1 },
@@ -12,7 +12,7 @@ const COLS: Col[] = [
   { name: 'green', paint: 'green', digit: 5, mult: 1e5, tol: 0.5 },
   { name: 'blue', paint: 'royalblue', digit: 6, mult: 1e6, tol: 0.25 },
   { name: 'violet', paint: 'darkviolet', digit: 7, mult: 1e7, tol: 0.1 },
-  { name: 'grey', paint: 'gray', digit: 8, mult: 1e8, tol: 0.05 },
+  { name: 'gray', paint: 'gray', digit: 8, mult: 1e8, tol: 0.05 },
   { name: 'white', paint: 'white', digit: 9, mult: 1e9 },
   { name: 'gold', paint: 'darkgoldenrod', mult: 0.1, tol: 5 },
   { name: 'silver', paint: 'silver', mult: 0.01, tol: 10 },
@@ -63,7 +63,7 @@ export function Resistors_ColorCode() {
   return (
     <>
       <Diagram w={640} h={196}
-        title={`Resistor colour code: bands ${seq.join(', ')} read as ${si(ohms, 'Ω')} with ${t} percent tolerance`}
+        title={`Resistor color code: bands ${seq.join(', ')} read as ${si(ohms, 'Ω')} with ${t} percent tolerance`}
         caption="Start from the end with the bands bunched together. The widely spaced band at the far end is the tolerance.">
         <line x1={60} y1={80} x2={bx0} y2={80} stroke={C.muted} strokeWidth={5} strokeLinecap="round" />
         <line x1={bx0 + bodyW} y1={80} x2={580} y2={80} stroke={C.muted} strokeWidth={5} strokeLinecap="round" />

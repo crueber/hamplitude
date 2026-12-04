@@ -28,7 +28,7 @@ export function E5A_SeriesParallelZ() {
   return (
     <>
       <Diagram w={640} h={300} title={kind === 'series' ? 'A series resonant circuit has its lowest impedance, equal to R, at resonance' : 'A parallel resonant circuit has its highest impedance, equal to R, at resonance'}
-        caption="Same two parts, opposite behaviour at resonance.">
+        caption="Same two parts, opposite behavior at resonance.">
         <Ln x1={PX} y1={PB} x2={PX + PW} y2={PB} color={C.muted} />
         <Ln x1={PX} y1={PT} x2={PX} y2={PB} color={C.muted} />
         <Ln x1={xr(1)} y1={PT} x2={xr(1)} y2={PB} color={C.fill2} dash="5 5" width={1.5} />

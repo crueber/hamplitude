@@ -20,8 +20,8 @@ export function CharacteristicImpedance_CoaxZ0() {
   return (
     <>
       <Diagram w={640} h={262}
-        title={`A coax whose shield inside diameter is ${fmt(ratio, 3)} times the centre conductor diameter, with an insulator of dielectric constant ${fmt(er, 3)}, has a characteristic impedance of about ${fmt(z0, 3)} ohms and a velocity factor of about ${fmt(vf, 2)}`}
-        caption="Fatter centre conductor (lower D ÷ d) means lower Z0. More plastic (higher εr) lowers Z0 and slows the wave. Idealised formula.">
+        title={`A coax whose shield inside diameter is ${fmt(ratio, 3)} times the center conductor diameter, with an insulator of dielectric constant ${fmt(er, 3)}, has a characteristic impedance of about ${fmt(z0, 3)} ohms and a velocity factor of about ${fmt(vf, 2)}`}
+        caption="Fatter center conductor (lower D ÷ d) means lower Z0. More plastic (higher εr) lowers Z0 and slows the wave. Idealized formula.">
         <circle cx={cx} cy={cy} r={R + 6} fill={C.fill2} stroke={C.ink} strokeWidth={2} />
         <circle cx={cx} cy={cy} r={R} fill={C.fill} stroke={C.ink} strokeWidth={2} />
         <circle cx={cx} cy={cy} r={R} fill={C.signal} opacity={shade} />

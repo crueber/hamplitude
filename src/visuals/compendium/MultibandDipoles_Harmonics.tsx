@@ -14,7 +14,7 @@ export function MultibandDipoles_Harmonics({ feed = 0.5, title, caption }: { fee
       title={title ?? 'Current along a wire at its fundamental frequency and its 2nd, 3rd and 4th harmonics, with the feed point marked. Where the feed point lands on the standing wave decides the impedance there.'}
       caption={caption ?? 'Ideal thin wire in free space; real antennas shift these figures. Current is blue, the feed point is purple.'}>
       <T x={x0} y={20} size={13} bold color={C.current}>Current along the wire (blue)</T>
-      <T x={x0} y={40} size={12} color={C.muted}>one lobe per half-wave; neighbouring lobes flow in opposite directions</T>
+      <T x={x0} y={40} size={12} color={C.muted}>one lobe per half-wave; neighboring lobes flow in opposite directions</T>
       {rows.map((n, i) => {
         const cy = top + i * rh + rh / 2 - 6
         const pts: string[] = []

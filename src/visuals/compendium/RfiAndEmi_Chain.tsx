@@ -7,16 +7,16 @@ interface Scenario { name: string; source: Part; path: Part; victim: Part }
 
 const SCENARIOS: Record<string, Scenario> = {
   tx: {
-    name: 'Your signal in a neighbour’s TV',
+    name: 'Your signal in a neighbor’s TV',
     source: { head: 'Your transmitter', lines: ['clean it up, lower power'], who: 'you' },
     path: { head: 'Air, mains wiring, cables', lines: ['move antenna, add chokes'], who: 'shared' },
     victim: { head: 'Their TV or stereo', lines: ['filter at its input', 'needs their cooperation'], who: 'them' },
   },
   noise: {
-    name: 'A neighbour’s LED lamp in your receiver',
+    name: 'A neighbor’s LED lamp in your receiver',
     source: { head: 'Their LED lamp or charger', lines: ['replace or filter it', 'needs their cooperation'], who: 'them' },
     path: { head: 'Air and mains wiring', lines: ['filter your power lead', 'move your antenna'], who: 'shared' },
-    victim: { head: 'Your receiver', lines: ['noise-cancelling, DSP', 'a quieter antenna spot'], who: 'you' },
+    victim: { head: 'Your receiver', lines: ['noise-canceling, DSP', 'a quieter antenna spot'], who: 'you' },
   },
   mic: {
     name: 'Your own antenna into your own mic cable',

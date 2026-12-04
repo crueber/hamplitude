@@ -4,7 +4,7 @@ import { C, Controls, Diagram, Ln, Readout, Slider, T } from '../kit'
 /** Magnetic flux rises with current, then flattens: a saturated core can't add more flux, so inductance collapses. */
 export function Saturation() {
   const [i, setI] = useState(30)
-  const b = Math.tanh(i / 45) // flux, normalised
+  const b = Math.tanh(i / 45) // flux, normalized
   const lRel = 1 / Math.cosh(i / 45) ** 2 // slope = effective inductance
   const sat = lRel < 0.4
   const x0 = 60, x1 = 340, y0 = 200, y1 = 40

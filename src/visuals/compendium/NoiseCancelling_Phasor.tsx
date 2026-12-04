@@ -9,7 +9,7 @@ const U = 84 // pixels per unit
 
 const cplx = (m: number, deg: number): [number, number] => [m * Math.cos((deg * Math.PI) / 180), m * Math.sin((deg * Math.PI) / 180)]
 
-/** Phasor view of noise cancelling: the noise antenna's adjusted noise is added to the main antenna's. Zero residual needs equal size and opposite phase. */
+/** Phasor view of noise canceling: the noise antenna's adjusted noise is added to the main antenna's. Zero residual needs equal size and opposite phase. */
 export function NoiseCancelling_Phasor() {
   const [g, setG] = useState(3)
   const [p, setP] = useState(80)
@@ -30,7 +30,7 @@ export function NoiseCancelling_Phasor() {
     <>
       <Diagram w={640} h={300}
         title={`Phasor sum of noise from the main antenna and the adjusted noise from the noise antenna. Gain ${fmt(g, 3)} dB, phase ${p} degrees: noise reduced by ${fmt(reduction, 3)} dB, wanted signal changed by ${fmt(sig, 2)} dB`}
-        caption="Arrows are noise voltages. Cancelling needs the added arrow to be the same length and point the opposite way.">
+        caption="Arrows are noise voltages. Canceling needs the added arrow to be the same length and point the opposite way.">
         <T x={20} y={16} size={13} bold color={C.muted}>Noise phasors</T>
         <circle cx={ox} cy={oy} r={U} fill="none" stroke={C.fill2} strokeWidth={1.5} strokeDasharray="4 4" />
         <Ln x1={ox - 110} y1={oy} x2={ox + 190} y2={oy} color={C.fill2} width={1} />

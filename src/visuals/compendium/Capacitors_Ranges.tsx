@@ -8,7 +8,7 @@ const ROWS: Row[] = [
   { name: 'Silver mica', note: 'very stable: RF circuits', lo: 1e-12, hi: 1e-8, color: C.power },
   { name: 'Film (polyester, polypropylene)', note: 'stable, general purpose', lo: 1e-9, hi: 1e-5, color: C.current },
   { name: 'Aluminum electrolytic', note: 'bulk storage: power filtering', lo: 1e-6, hi: 1e-1, color: C.voltage, polar: true },
-  { name: 'Tantalum', note: 'compact, polarised', lo: 1e-7, hi: 1e-3, color: C.voltage, polar: true },
+  { name: 'Tantalum', note: 'compact, polarized', lo: 1e-7, hi: 1e-3, color: C.voltage, polar: true },
   { name: 'Air variable', note: 'tuning: adjustable plates', lo: 1e-11, hi: 5e-10, color: C.resist },
 ]
 

@@ -60,7 +60,7 @@ export function Mnemonic({ children }: { children: ReactNode }) {
   )
 }
 
-/** A formula or worked line, set in mono and centred. */
+/** A formula or worked line, set in mono and centered. */
 export function Formula({ children, label }: { children: ReactNode; label?: string }) {
   return (
     <div className="formula">
@@ -79,7 +79,7 @@ export function Row({ children, cols = '1fr 1fr' }: { children: ReactNode; cols?
   )
 }
 
-/** A small labelled chip, for terms in running text. */
+/** A small labeled chip, for terms in running text. */
 export function Term({ children }: { children: ReactNode }) {
   return <span className="term">{children}</span>
 }

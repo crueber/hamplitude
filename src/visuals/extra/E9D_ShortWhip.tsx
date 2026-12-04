@@ -10,7 +10,7 @@ function model(r: number, q: number) {
   return { rr, xc, rcoil, rg, eff: rr / (rr + rcoil + rg) }
 }
 
-/** Operating below a whip's resonant frequency: lower radiation resistance, capacitive reactance cancelled by a coil whose own resistance wastes power. */
+/** Operating below a whip's resonant frequency: lower radiation resistance, capacitive reactance canceled by a coil whose own resistance wastes power. */
 export function E9D_ShortWhip() {
   const [r, setR] = useState(0.5)
   const [q, setQ] = useState(150)
@@ -21,7 +21,7 @@ export function E9D_ShortWhip() {
   const showCoil = r < 0.995
   return (
     <>
-      <Diagram w={640} h={300} title={`Base-fed whip operating at ${Math.round(r * 100)} percent of its resonant frequency: radiation resistance ${m.rr.toFixed(0)} ohms, capacitive reactance ${m.xc.toFixed(0)} ohms cancelled by a loading coil, efficiency ${pct} percent. Illustrative values.`}
+      <Diagram w={640} h={300} title={`Base-fed whip operating at ${Math.round(r * 100)} percent of its resonant frequency: radiation resistance ${m.rr.toFixed(0)} ohms, capacitive reactance ${m.xc.toFixed(0)} ohms canceled by a loading coil, efficiency ${pct} percent. Illustrative values.`}
         caption="Illustrative model. Lower frequency or shorter whip: radiation resistance drops fast, and the coil's own resistance takes a bigger share.">
         <Ln x1={gx - 50} y1={gy} x2={gx + 50} y2={gy} color={C.muted} width={5} />
         <T x={gx} y={gy + 20} anchor="middle" size={12} color={C.muted}>ground</T>

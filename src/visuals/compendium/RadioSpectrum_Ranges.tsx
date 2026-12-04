@@ -40,7 +40,7 @@ export function RadioSpectrum_Ranges() {
   return (
     <Diagram w={640} h={318}
       title="The radio spectrum on a log scale from 3 kilohertz to 300 gigahertz, in eight bands from VLF to EHF each ten times wider than the one before, with amateur allocations and some everyday services marked"
-      caption="Log scale: each range spans a factor of ten. Green: US amateur allocations, rounded; the HF span is several bands with gaps. Grey: typical everyday users.">
+      caption="Log scale: each range spans a factor of ten. Green: US amateur allocations, rounded; the HF span is several bands with gaps. Gray: typical everyday users.">
       <T x={X0} y={14} size={12.5} color={C.muted}>lower frequency · longer waves</T>
       <T x={X1} y={14} size={12.5} color={C.muted} anchor="end">higher frequency · shorter waves</T>
       {BANDS.map((b) => {

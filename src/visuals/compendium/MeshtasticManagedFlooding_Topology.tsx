@@ -23,7 +23,7 @@ function Arrow({ a, b, color, dash, width = 2 }: { a: number; b: number; color: 
 export function MeshtasticManagedFlooding_Topology() {
   return (
     <Diagram w={640} h={330}
-      title="Four nodes, A to D. A sends a broadcast that only B and C can hear. C is farther away, so it hears the packet at a lower signal-to-noise ratio and waits less before relaying, so it relays first. A hears that relay, which counts as an acknowledgement. B also hears it and stays quiet. D hears the packet for the first time and relays it on."
+      title="Four nodes, A to D. A sends a broadcast that only B and C can hear. C is farther away, so it hears the packet at a lower signal-to-noise ratio and waits less before relaying, so it relays first. A hears that relay, which counts as an acknowledgment. B also hears it and stays quiet. D hears the packet for the first time and relays it on."
       caption="Illustrative. C receives A's packet at a lower signal-to-noise ratio than B does, so its random wait is shorter and it relays first.">
       {/* step 1: the original broadcast */}
       <Arrow a={0} b={1} color={C.signal} />
@@ -45,7 +45,7 @@ export function MeshtasticManagedFlooding_Topology() {
       ))}
 
       <T x={24} y={272} size={13} color={C.muted}>Dashed arrows: C's relay, heard by A and B, who need not repeat it.</T>
-      <T x={24} y={296} size={13} color={C.muted}>A counts that relay as an acknowledgement, though no one sent a reply.</T>
+      <T x={24} y={296} size={13} color={C.muted}>A counts that relay as an acknowledgment, though no one sent a reply.</T>
     </Diagram>
   )
 }

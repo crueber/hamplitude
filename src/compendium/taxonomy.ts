@@ -32,7 +32,7 @@ export interface SectionDef {
   title: string
   blurb: string
   icon: IconName
-  /** Not amateur radio: a neighbouring service or practice, shown apart from the ham sections. */
+  /** Not amateur radio: a neighboring service or practice, shown apart from the ham sections. */
   adjacent?: boolean
   /** A standing caution shown on the section's pages when `adjacent` (subsection notes win over it). */
   note?: string
@@ -94,7 +94,7 @@ export const SECTIONS: SectionDef[] = [
         ['muf-and-luf', 'MUF, LUF and the best frequency', 'The highest and lowest usable frequencies for a path.'],
         ['propagation-beacons', 'Propagation beacons: NCDXF/IARU and WWV', 'Known signals on known frequencies that tell you which HF bands are open, and to where.', 'Eighteen NCDXF/IARU beacons take 10-second turns on 14.100, 18.110, 21.150, 24.930 and 28.200 MHz, every 3 minutes. Hear one and that path is open.'],
         ['solar-cycle-and-indices', 'The solar cycle and propagation indices', 'Sunspots, solar flux, and the A and K indices.'],
-        ['grey-line-and-long-path', 'Grey line and long path', 'Dawn-and-dusk enhancement, and signals that go the long way around.'],
+        ['grey-line-and-long-path', 'Gray line and long path', 'Dawn-and-dusk enhancement, and signals that go the long way around.'],
         ['sporadic-e', 'Sporadic E', 'Short-lived patches of ionization that open VHF over long distances.'],
         ['tropospheric-propagation', 'Tropospheric ducting and scatter', 'Weather that bends VHF and UHF well past the horizon.'],
         ['meteor-scatter', 'Meteor scatter', 'Bouncing signals off ionized meteor trails.'],
@@ -248,7 +248,7 @@ export const SECTIONS: SectionDef[] = [
       sub('receiving', 'Receiving and direction-finding antennas', 'Antennas chosen for hearing rather than transmitting.', [
         ['beverage-antennas', 'Beverage antennas', 'A long wire close to the ground that listens directionally.'],
         ['receive-loops-and-active-antennas', 'Receive loops and active antennas', 'Small receiving antennas for noisy locations.'],
-        ['noise-cancelling', 'Noise cancelling and phasing', 'Nulling local noise.'],
+        ['noise-cancelling', 'Noise canceling and phasing', 'Nulling local noise.'],
         ['direction-finding-antennas', 'Direction-finding antennas', 'Loops, Adcock arrays and Yagis for finding a transmitter.'],
       ]),
       sub('feedlines', 'Feed lines and matching', 'Getting power to the antenna and keeping it there.', [

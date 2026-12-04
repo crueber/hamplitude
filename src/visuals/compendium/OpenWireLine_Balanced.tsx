@@ -25,7 +25,7 @@ export function OpenWireLine_Balanced() {
       <Ln x1={440} y1={66} x2={440} y2={124} color={C.muted} width={1.5} arrow="both" />
       <T x={450} y={95} size={12.5} color={C.muted}>spacing</T>
       <T x={100} y={146} anchor="middle" size={12.5} color={C.muted}>spacer</T>
-      <T x={320} y={186} anchor="middle" size={13} color={C.muted}>Each wire's field is cancelled by the other's, so a balanced line radiates very little.</T>
+      <T x={320} y={186} anchor="middle" size={13} color={C.muted}>Each wire's field is canceled by the other's, so a balanced line radiates very little.</T>
 
       {types.map((t) => {
         const w = 170

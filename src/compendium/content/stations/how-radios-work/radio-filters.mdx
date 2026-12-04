@@ -4,7 +4,7 @@ import { Selectivity } from '@/visuals/extra/E4C_Selectivity'
 
 ## What it is
 
-A filter passes some frequencies and blocks others. A radio uses a whole series of them, from broad ones at the antenna to very narrow ones near the speaker, because **each filter protects the stages after it** and the last ones decide what you hear. The narrower and steeper the final filter, the better the receiver separates a signal from its neighbours (see <Ref to="receiver-performance" />).
+A filter passes some frequencies and blocks others. A radio uses a whole series of them, from broad ones at the antenna to very narrow ones near the speaker, because **each filter protects the stages after it** and the last ones decide what you hear. The narrower and steeper the final filter, the better the receiver separates a signal from its neighbors (see <Ref to="receiver-performance" />).
 
 <Facts items={[
   ['Typical SSB filter', 'about 2.4 kHz wide'],
@@ -42,7 +42,7 @@ That last point is why even an SDR still needs good analog filters ahead of its 
 
 ## In practice
 
-- **Match the width to the signal.** Too wide lets in noise and neighbours; too narrow clips the signal itself (see <Ref to="receiver-performance" />).
+- **Match the width to the signal.** Too wide lets in noise and neighbors; too narrow clips the signal itself (see <Ref to="receiver-performance" />).
 - **Very narrow filters "ring":** after each dit the filter keeps ringing for a moment, which blurs fast CW. Extremely narrow is not always better.
 - **IF shift or passband tuning** slides the passband up or down without changing the pitch of the signal, to move an interfering signal out of the edge.
 

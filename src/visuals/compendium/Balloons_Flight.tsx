@@ -32,7 +32,7 @@ export function Balloons_Flight() {
   const d = pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.t).toFixed(1)},${Y(p.h).toFixed(1)}`).join('')
   return (
     <Diagram w={640} h={308}
-      title={`Typical balloon flight: a steady climb of about ${Math.round(tUp)} minutes to roughly ${BURST} kilometres, burst, then a parachute descent of about ${Math.round(tEnd - tUp)} minutes`}
+      title={`Typical balloon flight: a steady climb of about ${Math.round(tUp)} minutes to roughly ${BURST} kilometers, burst, then a parachute descent of about ${Math.round(tEnd - tUp)} minutes`}
       caption="Illustrative profile, not a prediction: real flights depend on balloon, payload mass, gas and weather.">
       {[0, 10, 20, 30].map((k) => (
         <g key={k}>

@@ -24,7 +24,7 @@ export function SixMeters_Seasons() {
   const thresh = base - (base - top) * 0.62
   return (
     <Diagram w={640} h={300}
-      title="Left: sporadic E openings on 6 metres are most likely in early summer, with a smaller peak around midwinter. Right: F2 layer openings happen mostly around the peak of the eleven-year solar cycle"
+      title="Left: sporadic E openings on 6 meters are most likely in early summer, with a smaller peak around midwinter. Right: F2 layer openings happen mostly around the peak of the eleven-year solar cycle"
       caption="Schematic, not measured data: the pattern is real, the heights are not numbers.">
       <T x={ax0} y={22} size={13} bold>Sporadic E through the year</T>
       <T x={ax0} y={40} size={12} color={C.muted}>likelihood of an opening (relative)</T>

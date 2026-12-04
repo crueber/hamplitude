@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-/** Labelled range slider. Styled in diagrams.css. */
+/** Labeled range slider. Styled in diagrams.css. */
 export function Slider({
   label, value, min, max, step = 1, onChange, format, color,
 }: {

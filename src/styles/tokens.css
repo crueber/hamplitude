@@ -1,5 +1,5 @@
 /* Design tokens. Every visual and component reads from these, so light/dark and
-   per-license accent colours come for free. */
+   per-license accent colors come for free. */
 
 :root {
   --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;

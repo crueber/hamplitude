@@ -16,7 +16,7 @@ const ERAS: Era[] = [
     name: 'Licenses and the shortwave era', color: C.current,
     events: [
       { y: '1912', t: 'US Radio Act', d: 'Stations and operators licensed; amateurs kept to short wavelengths' },
-      { y: '1914', t: 'ARRL founded', d: 'The American Radio Relay League: amateurs organised to relay messages' },
+      { y: '1914', t: 'ARRL founded', d: 'The American Radio Relay League: amateurs organized to relay messages' },
       { y: '1921–23', t: 'Across the Atlantic', d: 'Amateur signals heard in 1921; first two-way contact in 1923' },
       { y: '1925', t: 'IARU founded', d: 'International Amateur Radio Union, formed in Paris' },
       { y: '1934', t: 'Communications Act', d: 'Creates the FCC, the regulator that still licenses US amateurs' },

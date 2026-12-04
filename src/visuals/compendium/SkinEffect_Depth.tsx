@@ -2,13 +2,13 @@ import { useState } from 'react'
 import { C, Choice, Controls, Diagram, Ln, Readout, Slider, T, fmt, si } from '../kit'
 
 const MU0 = 4e-7 * Math.PI
-const RHO = 1.72e-8 // ohm-metres, annealed copper
+const RHO = 1.72e-8 // ohm-meters, annealed copper
 const WIRES = [
   { value: 22, d: 0.644 },
   { value: 14, d: 1.628 },
   { value: 10, d: 2.588 },
 ] // AWG and diameter in mm
-const depth = (f: number) => Math.sqrt(RHO / (Math.PI * f * MU0)) // metres
+const depth = (f: number) => Math.sqrt(RHO / (Math.PI * f * MU0)) // meters
 
 /** Skin depth in copper against frequency, with the wire's own radius for comparison. */
 export function SkinEffect_Depth() {
@@ -30,8 +30,8 @@ export function SkinEffect_Depth() {
   return (
     <>
       <Diagram w={640} h={310}
-        title={`Skin depth in copper against frequency on log axes. At ${si(f, 'Hz')} it is ${fmt(dUm, 3)} micrometres, compared with a ${awg} AWG wire radius of ${fmt(rUm, 3)} micrometres.`}
-        caption="Copper (about 66 µm at 1 MHz, falling as the square root of frequency). Where the curve dips below the wire's radius, the wire's centre stops carrying current.">
+        title={`Skin depth in copper against frequency on log axes. At ${si(f, 'Hz')} it is ${fmt(dUm, 3)} micrometers, compared with a ${awg} AWG wire radius of ${fmt(rUm, 3)} micrometers.`}
+        caption="Copper (about 66 µm at 1 MHz, falling as the square root of frequency). Where the curve dips below the wire's radius, the wire's center stops carrying current.">
         <rect x={xf(fcM)} y={yd(rUm)} width={PX + PW - xf(fcM)} height={PB - yd(rUm)} fill={C.current} opacity={0.1} />
         {ys.map((v) => (
           <g key={v}>

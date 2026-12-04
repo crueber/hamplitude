@@ -7,7 +7,7 @@ export function Reactance() {
   const cycles = 9 - 4 * v // more capacitance -> lower frequency
   const size = 10 + 10 * v // plate gap visual: more C = bigger plates
   const lab = v > 0.15 ? 'high' : v < -0.15 ? 'low' : 'medium'
-  const flab = v > 0.15 ? 'lower' : v < -0.15 ? 'higher' : 'at centre'
+  const flab = v > 0.15 ? 'lower' : v < -0.15 ? 'higher' : 'at center'
   return (
     <>
       <Diagram w={640} h={300}

@@ -24,7 +24,7 @@ export function VaraAndArdop_Adapt() {
   return (
     <Diagram w={640} h={352}
       title="Adaptive ARQ modes. Top: the quality of the radio path varies over time, with a deep fade in the later part. Bottom: the data rate steps up when the path is good and down when it worsens, following with a short delay. A fast, wide mode would fail in the fade; an adaptive mode slows down and keeps the link alive."
-      caption="Schematic: the mode measures the path with every acknowledgement and changes speed, so it is fast when it can be and robust when it must be.">
+      caption="Schematic: the mode measures the path with every acknowledgment and changes speed, so it is fast when it can be and robust when it must be.">
       <T x={14} y={20} size={13} bold color={C.signal}>Path quality</T>
       <rect x={X0} y={30} width={X1 - X0} height={116} rx={6} fill={C.fill} stroke={C.fill2} strokeWidth={1.5} />
       <path d={pts.join('')} fill="none" stroke={C.signal} strokeWidth={3} />

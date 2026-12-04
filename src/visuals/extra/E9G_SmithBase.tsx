@@ -9,13 +9,13 @@ export interface Geo { cx: number; cy: number; R: number }
 export const cabs = (g: Cx) => Math.hypot(g.re, g.im)
 export const neg = (g: Cx): Cx => ({ re: -g.re, im: -g.im })
 
-/** Normalised impedance r + jx to reflection coefficient. */
+/** Normalized impedance r + jx to reflection coefficient. */
 export function gammaOf(r: number, x: number): Cx {
   const d = (r + 1) * (r + 1) + x * x
   return { re: (r * r + x * x - 1) / d, im: (2 * x) / d }
 }
 
-/** Reflection coefficient to normalised impedance r + jx. */
+/** Reflection coefficient to normalized impedance r + jx. */
 export function zOf(g: Cx): { r: number; x: number } {
   const d = (1 - g.re) * (1 - g.re) + g.im * g.im
   return { r: (1 - g.re * g.re - g.im * g.im) / d, x: (2 * g.im) / d }
@@ -65,7 +65,7 @@ const XS = [0.2, 0.5, 1, 2, 5]
 
 export interface GridProps {
   geo: Geo
-  /** Show ohm values for this Z0 under the normalised resistance labels. */
+  /** Show ohm values for this Z0 under the normalized resistance labels. */
   z0?: number
   /** Label the outer circle with reactance values. */
   reactLabels?: boolean

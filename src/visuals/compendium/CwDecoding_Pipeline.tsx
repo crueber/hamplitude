@@ -50,7 +50,7 @@ export function CwDecoding_Pipeline() {
       <T x={560} y={82} anchor="middle" size={20} bold color={C.good}>C</T>
       <Ln x1={14} y1={156} x2={626} y2={156} color={C.fill2} width={1.5} />
       <T x={14} y={178} size={13} bold>Why it is hard</T>
-      <T x={14} y={202} size={13} color={C.muted}>Static, fading and neighbours make the on/off decision ambiguous.</T>
+      <T x={14} y={202} size={13} color={C.muted}>Static, fading and neighbors make the on/off decision ambiguous.</T>
       <T x={14} y={222} size={13} color={C.muted}>Hand-sent code has uneven spacing, so a 3:1 ratio rule fails.</T>
     </Diagram>
   )

@@ -22,7 +22,7 @@ export function LfAndMf_Efficiency() {
   return (
     <>
       <Diagram w={640} h={264}
-        title={`A ${h} metre vertical at ${f} kilohertz is ${(h / lam * 100).toFixed(1)} percent of a wavelength tall, with radiation resistance about ${rr.toFixed(3)} ohms. With ${loss} ohms of ground loss only ${(eff * 100).toFixed(2)} percent of the power is radiated`}
+        title={`A ${h} meter vertical at ${f} kilohertz is ${(h / lam * 100).toFixed(1)} percent of a wavelength tall, with radiation resistance about ${rr.toFixed(3)} ohms. With ${loss} ohms of ground loss only ${(eff * 100).toFixed(2)} percent of the power is radiated`}
         caption="Radiation resistance of a short vertical ≈ 395 × (height ÷ wavelength)² Ω (illustrative: current tapers to zero at the top; top loading raises it).">
         <T x={14} y={20} size={13} bold>Your antenna against one wavelength</T>
         <Ln x1={gx0} y1={96} x2={gx1} y2={96} color={C.muted} width={1.5} dash="3 5" />

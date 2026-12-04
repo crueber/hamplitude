@@ -24,7 +24,7 @@ export function AmateurSatellites_Altitude() {
   return (
     <>
       <Diagram w={640} h={304}
-        title={`A satellite at ${h} kilometres altitude orbits in about ${period.toFixed(0)} minutes at ${speed.toFixed(1)} kilometres per second and can see ground up to about ${radius.toFixed(0)} kilometres away`}
+        title={`A satellite at ${h} kilometers altitude orbits in about ${period.toFixed(0)} minutes at ${speed.toFixed(1)} kilometers per second and can see ground up to about ${radius.toFixed(0)} kilometers away`}
         caption="Higher orbit: slower, longer lap, wider footprint, longer pass. Height is exaggerated in the drawing.">
         <circle cx={cx} cy={cy} r={OR} fill="none" stroke={C.muted} strokeWidth={1.5} strokeDasharray="3 6" />
         <circle cx={cx} cy={cy} r={R} fill={C.fill2} stroke={C.muted} strokeWidth={2} />

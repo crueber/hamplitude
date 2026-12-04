@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-/** Semantic colours for diagrams. Meaning is consistent everywhere in the site. */
+/** Semantic colors for diagrams. Meaning is consistent everywhere in the site. */
 export const C = {
   voltage: 'var(--d-voltage)',
   current: 'var(--d-current)',
@@ -18,7 +18,7 @@ export const C = {
 
 export const TAU = Math.PI * 2
 
-/** SVG path for a sine wave across [x0,x1], centred on cy. `cycles` may be fractional. */
+/** SVG path for a sine wave across [x0,x1], centered on cy. `cycles` may be fractional. */
 export function sinePath(x0: number, x1: number, cy: number, amp: number, cycles: number, phase = 0, steps = 160): string {
   const pts: string[] = []
   for (let i = 0; i <= steps; i++) {

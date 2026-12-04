@@ -3,8 +3,8 @@ import { C } from './util'
 import { T } from './Diagram'
 
 /**
- * US-style schematic symbols. Each is drawn horizontally, centred on (x, y), with
- * terminals at (x - len/2, y) and (x + len/2, y). `rot` rotates about the centre
+ * US-style schematic symbols. Each is drawn horizontally, centered on (x, y), with
+ * terminals at (x - len/2, y) and (x + len/2, y). `rot` rotates about the center
  * (90 = vertical, terminals top/bottom).
  *
  *   <Resistor x={200} y={100} label="R1" value="100 Ω" />

@@ -103,11 +103,11 @@ export function seoFor(rawPath: string): Seo {
 
   if (parts[0] === 'acknowledgements' && parts.length === 1) {
     return {
-      title: `Acknowledgements | ${SITE_NAME}`,
+      title: `Acknowledgments | ${SITE_NAME}`,
       description: clip('The people behind Hamplitude: the family who inspired it, the creators who help bring newcomers into amateur radio, and its open-source contributors.'),
       path, type: 'website',
-      jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Acknowledgements', url: canonicalUrl(path), inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/` } },
-        breadcrumb([['Home', '/'], ['Acknowledgements', '/acknowledgements']])],
+      jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Acknowledgments', url: canonicalUrl(path), inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/` } },
+        breadcrumb([['Home', '/'], ['Acknowledgments', '/acknowledgements']])],
     }
   }
 

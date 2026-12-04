@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { C, Controls, Diagram, Ln, Readout, Slider, T, fmt } from '../kit'
 
 /**
- * Gain squeezes the same power into a narrower beam. Idealised single-lobe pattern; beamwidth from the
+ * Gain squeezes the same power into a narrower beam. Idealized single-lobe pattern; beamwidth from the
  * pencil-beam rule of thumb G = 41253 / (BW x BW) with equal beamwidths in both planes.
  */
 export function GainAndDirectivity_Beam() {
@@ -25,8 +25,8 @@ export function GainAndDirectivity_Beam() {
   const eirp = 100 * G
   return (
     <>
-      <Diagram w={640} h={300} title={`An idealised beam with ${fmt(dbi, 3)} dBi of gain: its half-power beamwidth is about ${fmt(bw, 2)} degrees, and its peak field is much stronger than an isotropic radiator's`}
-        caption="Same total power, different shape: more gain means a narrower beam. Idealised single-lobe pattern, field-strength scale.">
+      <Diagram w={640} h={300} title={`An idealized beam with ${fmt(dbi, 3)} dBi of gain: its half-power beamwidth is about ${fmt(bw, 2)} degrees, and its peak field is much stronger than an isotropic radiator's`}
+        caption="Same total power, different shape: more gain means a narrower beam. Idealized single-lobe pattern, field-strength scale.">
         {[0.33, 0.66, 1].map((k) => <circle key={k} cx={cx} cy={cy} r={R * k} fill="none" stroke={C.fill2} strokeWidth={1.5} />)}
         <Ln x1={cx - R - 8} y1={cy} x2={cx + R + 8} y2={cy} color={C.fill2} width={1.5} />
         <path d={pts.join('') + 'Z'} fill={C.signal} fillOpacity={0.22} stroke={C.signal} strokeWidth={3} strokeLinejoin="round" />

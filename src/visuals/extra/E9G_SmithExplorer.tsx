@@ -40,8 +40,8 @@ export function SmithExplorer({ normalize = false }: { normalize?: boolean }) {
   return (
     <>
       <Diagram w={640} h={430} svgRef={ref}
-        title={`Smith chart. The point is ${rTxt} ${xTxt} normalised, SWR ${fmt(swr, 3)}. Amber circles are constant resistance, teal arcs are constant reactance, the outer circle is the reactance axis, and the horizontal line is the resistance axis.`}
-        caption={normalize ? 'The chart is normalised: its center is 1 + j0, which means "equals the line impedance". Change Z₀ and only the ohm labels change.' : 'Drag the point. Every position is one impedance: the circle through it gives r, the arc through it gives x.'}>
+        title={`Smith chart. The point is ${rTxt} ${xTxt} normalized, SWR ${fmt(swr, 3)}. Amber circles are constant resistance, teal arcs are constant reactance, the outer circle is the reactance axis, and the horizontal line is the resistance axis.`}
+        caption={normalize ? 'The chart is normalized: its center is 1 + j0, which means "equals the line impedance". Change Z₀ and only the ohm labels change.' : 'Drag the point. Every position is one impedance: the circle through it gives r, the arc through it gives x.'}>
         <SmithGrid geo={geo} z0={normalize ? z0 : undefined}>
           {z.r < 40 && <circle cx={rc.cx} cy={rc.cy} r={rc.r} fill="none" stroke={C.resist} strokeWidth={3.5} />}
           {Math.abs(z.x) > 0.03 && <path d={xArcPath(geo, z.x)} fill="none" stroke={C.signal} strokeWidth={3.5} />}

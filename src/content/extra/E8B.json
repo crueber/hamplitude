@@ -11,7 +11,7 @@
     "E8B06": { "why": "Deviation ratio = 7.5 kHz ÷ 3.5 kHz = **2.14**.", "trap": "0.47 is 3.5 ÷ 7.5: flipped.", "concept": "dev-ratio" },
     "E8B07": { "why": "OFDM is a modulation technique for **digital modes**, sending data on many subcarriers.", "concept": "ofdm" },
     "E8B08": { "why": "OFDM is **digital modulation using subcarriers** at frequencies chosen to avoid intersymbol interference.", "trap": "It is not frequency modulation, a compression method, or a slow narrow-band mode.", "concept": "ofdm" },
-    "E8B09": { "why": "Deviation ratio = **maximum carrier deviation ÷ highest audio modulating frequency**.", "trap": "The carrier centre frequency is never part of it.", "concept": "dev-ratio" },
+    "E8B09": { "why": "Deviation ratio = **maximum carrier deviation ÷ highest audio modulating frequency**.", "trap": "The carrier center frequency is never part of it.", "concept": "dev-ratio" },
     "E8B10": { "why": "FDM puts different data streams in **separate frequency bands** at the same time.", "trap": "Jumping band to band is frequency hopping, not FDM.", "concept": "mux" },
     "E8B11": { "why": "Digital TDM lets several signals **share discrete time slots** on one transmission, taking turns.", "trap": "Subcarriers divide frequency, not time.", "concept": "mux" }
   }

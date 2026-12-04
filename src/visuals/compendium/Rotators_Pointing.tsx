@@ -25,7 +25,7 @@ export function Rotators_Pointing() {
   return (
     <>
       <Diagram w={640} h={300} title={`A beam ${bw} degrees wide pointed ${err} degrees away from the station loses about ${off ? 'more than 12' : fmt(loss, 2)} dB`}
-        caption="Narrow beams need accurate aiming; wide beams forgive it. Idealised single-lobe pattern, field-strength scale.">
+        caption="Narrow beams need accurate aiming; wide beams forgive it. Idealized single-lobe pattern, field-strength scale.">
         {[0.5, 1].map((k) => <circle key={k} cx={cx} cy={cy} r={R * k} fill="none" stroke={C.fill2} strokeWidth={1.5} />)}
         <path d={lobe.join('') + 'Z'} fill={C.signal} fillOpacity={0.22} stroke={C.signal} strokeWidth={3} strokeLinejoin="round" />
         <Ln x1={cx} y1={cy} x2={cx + R + 14} y2={cy} color={C.ink} width={2.5} arrow />

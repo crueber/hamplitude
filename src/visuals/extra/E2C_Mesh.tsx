@@ -15,7 +15,7 @@ function route(down: string | null) {
   return path[0] === 'A' ? path : []
 }
 
-/** Mesh: ordinary wireless routers with custom firmware, each relaying for its neighbours on shared unlicensed-band frequencies. */
+/** Mesh: ordinary wireless routers with custom firmware, each relaying for its neighbors on shared unlicensed-band frequencies. */
 export function E2C_Mesh() {
   const [down, setDown] = useState<'none' | 'B'>('none')
   const path = route(down === 'B' ? 'B' : null)

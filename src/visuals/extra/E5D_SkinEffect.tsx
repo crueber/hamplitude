@@ -25,7 +25,7 @@ export function E5D_SkinEffect() {
   )
   return (
     <>
-      <Diagram w={640} h={310} title={`Cross-section of a 1 mm radius copper wire. At DC current fills it. At ${si(fMHz * 1e6, 'Hz')} the current is confined to a ${fmt(depth * 1000)} micrometre layer at the surface.`}
+      <Diagram w={640} h={310} title={`Cross-section of a 1 mm radius copper wire. At DC current fills it. At ${si(fMHz * 1e6, 'Hz')} the current is confined to a ${fmt(depth * 1000)} micrometer layer at the surface.`}
         caption="Blue is where current flows. Same wire, same current, far less metal doing the work.">
         {disc(165, 118, rad * K, 'DC or low frequency', 'current uses the whole wire')}
         {disc(475, 118, Math.max(d * K, 1.5), si(fMHz * 1e6, 'Hz'), `current only in the outer ${fmt(depth * 1000, 2)} µm`)}

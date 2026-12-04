@@ -6,7 +6,7 @@ export function SwitchAmp() {
   const cols = [{ x: 20, name: 'Linear amplifier', sub: 'in between most of the time', col: C.resist }, { x: 335, name: 'Switching amplifier', sub: 'fully on or fully off', col: C.good }]
   const pw = 270, ph = 46
   const rows = [{ name: 'Voltage across device', c: C.voltage }, { name: 'Current through device', c: C.current }, { name: 'Heat = V × I', c: C.power }]
-  // normalised 0..1 waveforms over 2 cycles
+  // normalized 0..1 waveforms over 2 cycles
   const lin = (r: number, u: number) => {
     const s = Math.sin(u * 4 * Math.PI + 0.35)
     const v = 0.5 + 0.35 * s, i = 0.5 - 0.35 * s

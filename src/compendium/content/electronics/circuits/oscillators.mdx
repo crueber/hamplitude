@@ -39,7 +39,7 @@ A **VFO** (variable frequency oscillator) tunes an LC circuit with a variable ca
 
 - **Drift** is slow wander as parts warm up. LC oscillators use temperature-stable (NP0 or C0G) capacitors, a rigid build and a regulated supply. Crystal types add temperature compensation (TCXO) or a heated oven (OCXO), each better than the last.
 - **Buffer the output.** A following stage isolates the oscillator from changes in its load; otherwise tuning the next stage pulls the frequency.
-- **Purity counts.** Noise on the oscillator (phase noise) is copied onto every signal it mixes, and it limits how well a receiver copes with strong neighbours; see <Ref to="receiver-performance" />.
+- **Purity counts.** Noise on the oscillator (phase noise) is copied onto every signal it mixes, and it limits how well a receiver copes with strong neighbors; see <Ref to="receiver-performance" />.
 - **Accidental oscillation** is any amplifier with enough stray feedback, such as a power amplifier squealing at its own frequency. Layout, bypass capacitors and neutralizing cure it.
 
 <ExamLink groups="G7B G7C E7H" />

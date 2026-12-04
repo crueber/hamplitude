@@ -43,7 +43,7 @@ export function PhasedArrays_Pair() {
     <>
       <Diagram w={640} h={300}
         title={`Two vertical elements ${fmt(d, 2)} wavelength apart, right element lagging by ${p} degrees, seen from above. ${name}. Gain over one element ${fmt(gain, 2)} dB, front-to-back ${fbText}`}
-        caption="Top view. Equal currents, ideal elements, no mutual coupling. The beam favours the lagging element when the spacing is a quarter wave.">
+        caption="Top view. Equal currents, ideal elements, no mutual coupling. The beam favors the lagging element when the spacing is a quarter wave.">
         <circle cx={cx} cy={cy} r={R} fill="none" stroke={C.fill2} strokeWidth={1.5} />
         <circle cx={cx} cy={cy} r={R / 2} fill="none" stroke={C.fill2} strokeWidth={1.5} />
         <Ln x1={cx - R - 8} y1={cy} x2={cx + R + 8} y2={cy} color={C.fill2} width={1} dash="4 4" />

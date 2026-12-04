@@ -25,8 +25,8 @@ export function ClubsAndElmers_Help() {
     </g>
   )
   return (
-    <Diagram w={640} h={318} title="Six sources of help for a new amateur: an Elmer or mentor, a radio club, volunteer examiners, on-air nets, hamfests, and online groups, all connected to you at the centre"
-      caption="Clubs host exams, run nets and organise hamfests; many members are Elmers.">
+    <Diagram w={640} h={318} title="Six sources of help for a new amateur: an Elmer or mentor, a radio club, volunteer examiners, on-air nets, hamfests, and online groups, all connected to you at the center"
+      caption="Clubs host exams, run nets and organize hamfests; many members are Elmers.">
       {LEFT.map((n, i) => <Ln key={n.t} x1={cx - 42} y1={cy + (i - 1) * 22} x2={8 + bw + 2} y2={ys[i] + bh / 2} color={n.c} width={2} />)}
       {RIGHT.map((n, i) => <Ln key={n.t} x1={cx + 42} y1={cy + (i - 1) * 22} x2={640 - 8 - bw - 2} y2={ys[i] + bh / 2} color={n.c} width={2} />)}
       {LEFT.map((n, i) => node(n, 8, ys[i]))}

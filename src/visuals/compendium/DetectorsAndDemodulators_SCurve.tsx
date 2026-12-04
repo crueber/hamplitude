@@ -11,7 +11,7 @@ export function DetectorsAndDemodulators_SCurve() {
   const ph = t % 1
   const f = dev * Math.sin(TAU * ph)
 
-  const cx = 140, cy = 130, sx = 4.6, sy = 70 // left chart centre and scales
+  const cx = 140, cy = 130, sx = 4.6, sy = 70 // left chart center and scales
   const gx = (k: number) => cx + k * sx
   const gy = (v: number) => cy - v * sy
   const curve = Array.from({ length: 101 }, (_, k) => {

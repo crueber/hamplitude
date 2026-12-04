@@ -29,7 +29,7 @@ export function TransmitterBasics_Chain() {
   return (
     <Diagram w={640} h={row(9) + 8}
       title="SSB transmitter chain from microphone to antenna. Audio is mixed with a 9 MHz carrier in a balanced modulator, which removes the carrier and leaves two sidebands. A filter keeps one sideband. A mixer with a 5.2 MHz VFO moves it to 14.2 MHz. A band-pass filter, driver, power amplifier and low-pass filter follow before the antenna."
-      caption="One way to build an SSB transmitter, with typical values. Sketches show the spectrum after each block (dashed or grey: removed or unwanted), not to scale.">
+      caption="One way to build an SSB transmitter, with typical values. Sketches show the spectrum after each block (dashed or gray: removed or unwanted), not to scale.">
       {rows.map((r, i) => {
         const y = row(i)
         return (

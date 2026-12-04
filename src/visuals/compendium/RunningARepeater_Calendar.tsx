@@ -5,7 +5,7 @@ const ROWS: { label: string; color: string; a: string; b: string }[] = [
   { label: 'Weekly or monthly', color: C.current, a: 'Listen on the air: ID, tone, courtesy tone and audio quality.', b: 'Read user reports and the log; answer questions from users.' },
   { label: 'Quarterly', color: C.power, a: 'Test the backup power for real. Check battery, charger, fans and', b: 'connectors, and that the control link works and codes are current.' },
   { label: 'Yearly', color: C.resist, a: 'Measure power and reflected power. Inspect antenna, feedline and', b: 'grounding. Review the site agreement, insurance and user policy.' },
-  { label: 'Every few years', color: C.good, a: 'Replace batteries and ageing parts. Renew the station license', b: 'in good time. Review control operators and the succession plan.' },
+  { label: 'Every few years', color: C.good, a: 'Replace batteries and aging parts. Renew the station license', b: 'in good time. Review control operators and the succession plan.' },
 ]
 
 /** A typical maintenance calendar for a repeater, from automatic checks to multi-year renewals. */

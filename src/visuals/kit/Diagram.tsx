@@ -45,7 +45,7 @@ type TProps = Omit<SVGProps<SVGTextElement>, 'fontSize' | 'fontWeight'> & {
   anchor?: 'start' | 'middle' | 'end'
 }
 
-/** Text with the diagram font/colour tokens. Use \n-free strings; for multi-line use <Lines>. */
+/** Text with the diagram font/color tokens. Use \n-free strings; for multi-line use <Lines>. */
 export function T({ size = 14, bold, mono, color = C.ink, anchor, children, style, ...rest }: TProps) {
   return (
     <text
@@ -92,7 +92,7 @@ export function Ln({ color = C.ink, width = 2, dash, arrow, ...rest }: LineProps
   )
 }
 
-/** A rounded labelled box. */
+/** A rounded labeled box. */
 export function Box({
   x, y, w, h, label, sub, color = C.ink, fill = C.fill, r = 10, size = 14, dash,
 }: {

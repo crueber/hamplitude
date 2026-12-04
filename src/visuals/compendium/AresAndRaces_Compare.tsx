@@ -2,7 +2,7 @@ import { C, Diagram, Ln, T } from '../kit'
 
 const ROWS: { k: string; a: string[]; r: string[] }[] = [
   { k: 'What it is', a: ['A volunteer group of', 'registered amateurs'], r: ['An FCC amateur service for', 'civil-defense communication'] },
-  { k: 'Organised by', a: ['Amateur radio organisations,', 'run locally'], r: ['Government emergency', 'management agencies'] },
+  { k: 'Organized by', a: ['Amateur radio organizations,', 'run locally'], r: ['Government emergency', 'management agencies'] },
   { k: 'To take part', a: ['Register your skills and', 'equipment with the group'], r: ['Be enrolled and certified', 'by the agency'] },
   { k: 'Typical use', a: ['Local emergencies, helping', 'served agencies'], r: ['Government emergency', 'communication, drills'] },
 ]
@@ -12,7 +12,7 @@ export function AresAndRaces_Compare() {
   const y0 = 56, rh = 58
   return (
     <Diagram w={640} h={342}
-      title="ARES compared with RACES: ARES is a volunteer group of registered amateurs organised by amateur radio organisations; RACES is a government-run FCC amateur service for civil defense and requires certification by the agency. Part 97 always applies to both"
+      title="ARES compared with RACES: ARES is a volunteer group of registered amateurs organized by amateur radio organizations; RACES is a government-run FCC amateur service for civil defense and requires certification by the agency. Part 97 always applies to both"
       caption="Different organisers, same radio service. Many amateurs belong to both. Details differ by place, so ask your local group.">
       <T x={190} y={20} anchor="middle" size={15} bold color={C.signal}>ARES</T>
       <T x={470} y={20} anchor="middle" size={15} bold color={C.power}>RACES</T>

@@ -90,14 +90,14 @@ Known caveats worth a human glance before relying on them:
   dashboard's good/poor cut-offs are rules of thumb, not official limits.
 * The E8C bandwidth formulas (CW about 4 × WPM, FSK baud + 1.2 × shift) were reverse-engineered from the keyed answers.
 * The main JS bundle (~380 KB gzipped) holds all pools and explanations so feedback is instant and offline-friendly;
-  splitting content per licence is the obvious next optimisation. The compendium search index (~270 KB gzipped) is a separate lazy chunk.
+  splitting content per license is the obvious next optimization. The compendium search index (~270 KB gzipped) is a separate lazy chunk.
 * Compendium articles state typical or illustrative figures as such, and avoid regulations, dates and program rules that change; readers are told to check current rules.
 
 Not affiliated with the FCC, NCVEC, or any VEC. Always check ncvec.org for the pool in effect on your exam date.
 
 ## Contributing
 
-Fixes and improvements are welcome; see **CONTRIBUTING.md**. Contributors are thanked on the site's Acknowledgements page (`src/data/contributors.json`).
+Fixes and improvements are welcome; see **CONTRIBUTING.md**. Contributors are thanked on the site's Acknowledgments page (`src/data/contributors.json`).
 
 ## License
 

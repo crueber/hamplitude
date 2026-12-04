@@ -21,7 +21,7 @@ export function groupSession(groupId: string): Question[] {
     .map((id) => qs.get(id)!)
 }
 
-/** Mixed review across a licence: due cards first, then new material. */
+/** Mixed review across a license: due cards first, then new material. */
 export function reviewSession(license: LicenseId, size = 15): Question[] {
   const { cards, lessonsRead } = getState()
   const pool = POOLS[license]

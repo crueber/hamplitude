@@ -53,9 +53,9 @@ Other helpers (all under `scripts/`): `show-group.ts`, `find-groups.ts`, `list-v
 ## Repository map
 
 ```
-src/pages/            Home.tsx (+ home-data.ts), License, Lesson, Practice, Browse, Settings, About, Acknowledgements
+src/pages/            Home.tsx (+ home-data.ts), License, Lesson, Practice, Browse, Settings, About, Acknowledgments
 src/components/       Layout (topbar, footer), WaveBand (hero), Quiz, ExamRunner, Ring, Seo, ...
-src/styles/           tokens.css (colours, type, radii), app.css, home.css (.hm-*), compendium.css (.cmp-*)
+src/styles/           tokens.css (colors, type, radii), app.css, home.css (.hm-*), compendium.css (.cmp-*)
 src/routes.tsx        every route; shared by the browser (main.tsx) and the prerenderer (entry-server.tsx)
 src/lib/              store (progress, settings, theme), srs, sessions, seo
 src/data/             typed pool access, contributors.json, pools/*.json (generated)
@@ -116,7 +116,7 @@ across the whole compendium. Only list articles in the taxonomy that you have wr
 ## Visuals (diagrams)
 
 - Use the drawing kit in `src/visuals/kit/` (`Diagram`, `T`, `Lines`, `Ln`, `Box`, controls). Wrap every diagram in `<Diagram w h title caption>`; `title` is the accessible description.
-- **Theme tokens only** (`C.*` from the kit). Never hex or rgb colours: dark mode depends on it. Colour meaning is fixed: voltage red, current blue, resistance amber, power violet, signal and waves teal.
+- **Theme tokens only** (`C.*` from the kit). Never hex or rgb colors: dark mode depends on it. Color meaning is fixed: voltage red, current blue, resistance amber, power violet, signal and waves teal.
 - Draw to a 640-wide canvas with text at 12 px or larger. Diagrams scroll sideways on phones, so do not rely on narrower layouts.
 - **Nothing may overlap or clip.** Keep labels short and widths generous. Earlier diagrams overflowed their boxes: avoid monospace text for row labels in tight layouts, and make sure a label fits inside its box in a wider-than-expected font.
 - Make interactives only when interaction teaches. Everything must read as a still frame, and animation must degrade for reduced motion.
@@ -128,7 +128,7 @@ across the whole compendium. Only list articles in the taxonomy that you have wr
 - Check at least 390 px (phone), 768 px (tablet) and 1440 px (desktop), and confirm `document.documentElement.scrollWidth` equals the viewport width (no sideways scroll).
 - **The tagline is fixed**: "Don't memorize ham radio." on the first line and "Understand it." on the second, always two lines. It appears in `src/pages/home-data.ts`, `index.html`, `src/lib/seo.ts` and `scripts/make-brand-assets.ts`. Change all four together and regenerate the brand assets.
 - The landing headline's font size is calculated from the viewport so the longer line never wraps (about 8% of the content width). If you change the headline's width, recompute it. Do not use container query units (`cqi`): they could not be verified in the headless renderer.
-- Landing page parts: `Home.tsx` (hero, tabbed switcher with "Explore the compendium" and "Exam study guides"), `home.css` (`.hm-*` classes only), `WaveBand.tsx` (the window-wide wave band). The band sits outside the centred column, and its rings layer rises behind the headline and, faintly, through the translucent topbar (`z-index: 20`, 82% opaque with a blur). Keep the rings faint enough that text stays readable in both themes.
+- Landing page parts: `Home.tsx` (hero, tabbed switcher with "Explore the compendium" and "Exam study guides"), `home.css` (`.hm-*` classes only), `WaveBand.tsx` (the window-wide wave band). The band sits outside the centered column, and its rings layer rises behind the headline and, faintly, through the translucent topbar (`z-index: 20`, 82% opaque with a blur). Keep the rings faint enough that text stays readable in both themes.
 - Both exam panels stay in the prerendered HTML (the inactive one is `hidden`), and exactly one element has `id="exams"`.
 - CSS in this app is global. Give anything new its own prefix and never reuse another feature's class names.
 - Keep the page `<title>` and SEO text in step with content changes (`src/lib/seo.ts`).
@@ -150,8 +150,8 @@ bun run build                          # prerenders every page; the page count r
 
 ## Tooling notes for this machine
 
-- The Playwright helper scripts launch `/usr/bin/chromium`. On this machine Chromium is a snap at `/snap/bin/chromium`, and `scripts/make-brand-assets.ts` honours a `CHROMIUM` environment variable. The snap cannot read files in `/tmp`, so give it a temp directory under the home directory: `TMPDIR=~/brand-tmp CHROMIUM=/snap/bin/chromium bun run brand` (create and remove `~/brand-tmp` yourself).
-- A lightweight browser, Obscura (`~/.local/bin/obscura`), can render pages and take screenshots: `obscura serve --port <port> --allow-private-network`, then connect with `playwright-core` `connectOverCDP`. Use a port other than 9222, which another process may hold. Its layout engine renders real pages, but in testing it did not honour container query units, and it may not apply `backdrop-filter`, so check the translucent header in a real browser if it matters. A pointer click through it did not switch tabs: trigger clicks with `element.click()` in `page.evaluate`.
+- The Playwright helper scripts launch `/usr/bin/chromium`. On this machine Chromium is a snap at `/snap/bin/chromium`, and `scripts/make-brand-assets.ts` honors a `CHROMIUM` environment variable. The snap cannot read files in `/tmp`, so give it a temp directory under the home directory: `TMPDIR=~/brand-tmp CHROMIUM=/snap/bin/chromium bun run brand` (create and remove `~/brand-tmp` yourself).
+- A lightweight browser, Obscura (`~/.local/bin/obscura`), can render pages and take screenshots: `obscura serve --port <port> --allow-private-network`, then connect with `playwright-core` `connectOverCDP`. Use a port other than 9222, which another process may hold. Its layout engine renders real pages, but in testing it did not honor container query units, and it may not apply `backdrop-filter`, so check the translucent header in a real browser if it matters. A pointer click through it did not switch tabs: trigger clicks with `element.click()` in `page.evaluate`.
 - Do not run `pkill -f vite` or `pkill -f obscura` from your shell: the pattern also matches your own shell command and kills it. Find the PID with `ss -ltnp` and `kill <pid>`.
 - Start at most one dev server, and stop servers you started when you are done.
 
@@ -167,6 +167,6 @@ then the page falls back to `og.png` and `bun run validate` prints a warning for
 
 `public/CNAME` is the custom-domain switch (it holds `hamplitude.net`). `site.config.ts` derives the base path and canonical origin from it. `seo.config.json` holds site-verification codes, the IndexNow key, and the contact address. The Umami tracker tag lives in `index.html`'s `<head>`, so it ends up on every prerendered page and `404.html`; keep it there, and block `umami.packden.us` in any script that loads real pages. See `SEO.md` for details. Every indexable page is prerendered with a canonical URL, Open Graph tags and JSON-LD, and `sitemap.xml` is generated from the routes and taxonomy.
 
-## Contributors and licence
+## Contributors and license
 
-Contributors are thanked on the Acknowledgements page; add them to `src/data/contributors.json` (see CONTRIBUTING.md). The project is under the O'Saasy License (`LICENSE`); question text is public domain from the NCVEC and fonts are under the SIL Open Font License. The site is not affiliated with the FCC, the NCVEC or any VEC, and must not claim to be.
+Contributors are thanked on the Acknowledgments page; add them to `src/data/contributors.json` (see CONTRIBUTING.md). The project is under the O'Saasy License (`LICENSE`); question text is public domain from the NCVEC and fonts are under the SIL Open Font License. The site is not affiliated with the FCC, the NCVEC or any VEC, and must not claim to be.

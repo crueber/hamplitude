@@ -3,7 +3,7 @@ import { C, Choice, Controls, Diagram, Ln, Readout, Slider, T } from '../kit'
 
 type Mode = 'dep' | 'enh'
 
-/** Idealised N-channel curves, normalised. Depletion conducts at 0 V gate; enhancement needs gate voltage first. */
+/** Idealized N-channel curves, normalized. Depletion conducts at 0 V gate; enhancement needs gate voltage first. */
 const id = (mode: Mode, v: number) => (mode === 'dep' ? (v > -3 ? Math.min(1, (1 + v / 3) ** 2 / 4) : 0) : v > 1.5 ? Math.min(1, ((v - 1.5) / 2.5) ** 2) : 0)
 
 export function FetGate() {
@@ -17,7 +17,7 @@ export function FetGate() {
   return (
     <>
       <Diagram w={640} h={290}
-        title={`Idealised N-channel FET transfer curve for a ${mode === 'dep' ? 'depletion-mode' : 'enhancement-mode'} device. At zero gate volts the drain current is ${id(mode, 0) > 0 ? 'already flowing' : 'zero'}. The gate is insulated, so it draws almost no current.`}
+        title={`Idealized N-channel FET transfer curve for a ${mode === 'dep' ? 'depletion-mode' : 'enhancement-mode'} device. At zero gate volts the drain current is ${id(mode, 0) > 0 ? 'already flowing' : 'zero'}. The gate is insulated, so it draws almost no current.`}
         caption={mode === 'dep' ? 'Depletion mode: conducts with zero gate voltage; gate voltage squeezes the channel shut.' : 'Enhancement mode: no current at zero gate voltage; gate voltage opens the channel.'}>
         <T x={180} y={20} anchor="middle" bold size={14}>Drain current vs gate voltage</T>
         <Ln x1={50} y1={214} x2={316} y2={214} width={1.5} />

@@ -14,7 +14,7 @@ export function ResonanceAndQ_Curve() {
   const XL = TAU * f0 * L
   const Q = XL / R
   const SPAN = 0.15
-  // response normalised to its own peak
+  // response normalized to its own peak
   const raw = (r: number) => {
     const w = TAU * f0 * r
     if (kind === 'series') return R / Math.hypot(R, w * L - 1 / (w * Cap))

@@ -20,7 +20,7 @@ export function SystemFusion_FourLevel() {
   return (
     <Diagram w={640} h={300}
       title="Frequency against time for the same twelve symbols: with two frequency levels each symbol carries one bit, with four levels each symbol carries two bits"
-      caption="Idealised. Real transmitters smooth the steps to keep the signal narrow. Four-level FSK is also written 4FSK; C4FM is a constant-envelope form of it.">
+      caption="Idealized. Real transmitters smooth the steps to keep the signal narrow. Four-level FSK is also written 4FSK; C4FM is a constant-envelope form of it.">
       <T x={14} y={22} size={15} bold color={C.resist}>Two levels</T>
       <T x={14} y={42} size={12.5} color={C.muted}>1 bit per symbol</T>
       <T x={14} y={62} size={12.5} color={C.muted}>12 symbols = 12 bits</T>

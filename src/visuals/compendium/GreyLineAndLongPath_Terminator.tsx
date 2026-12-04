@@ -6,7 +6,7 @@ export function GreyLineAndLongPath_Terminator() {
   const ay = cy - 66, by = cy + 62
   return (
     <Diagram w={640} h={300}
-      title="The Earth seen from the side with the Sun to the left. The grey line is the thin band along the day-night boundary. A north-south path between two stations on it has dusk or dawn at both ends, so little D-layer absorption at either end while the F layer is still ionized"
+      title="The Earth seen from the side with the Sun to the left. The gray line is the thin band along the day-night boundary. A north-south path between two stations on it has dusk or dawn at both ends, so little D-layer absorption at either end while the F layer is still ionized"
       caption="Schematic, at an equinox when the boundary runs north-south. At other seasons it tilts.">
       <defs>
         <clipPath id="gl-disc"><circle cx={cx} cy={cy} r={R} /></clipPath>
@@ -20,7 +20,7 @@ export function GreyLineAndLongPath_Terminator() {
       <Ln x1={cx} y1={cy - R - 6} x2={cx} y2={cy + R + 6} color={C.power} width={2} dash="5 4" />
       <T x={cx - 56} y={cy - 24} anchor="middle" bold size={14} color={C.resist}>day</T>
       <T x={cx + 56} y={cy - 24} anchor="middle" bold size={14}>night</T>
-      <T x={cx} y={cy - R - 18} anchor="middle" bold size={13} color={C.power}>grey line (dusk)</T>
+      <T x={cx} y={cy - R - 18} anchor="middle" bold size={13} color={C.power}>gray line (dusk)</T>
       {[-70, -35, 0, 35, 70].map((dy) => (
         <Ln key={dy} x1={14} y1={cy + dy} x2={cx - R - 12} y2={cy + dy} color={C.resist} width={2} arrow />
       ))}

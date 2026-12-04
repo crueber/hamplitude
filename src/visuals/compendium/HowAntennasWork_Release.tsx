@@ -2,7 +2,7 @@ import { C, Diagram, Ln, T } from '../kit'
 
 const arrow = 'url(#hx-arrow)'
 
-/** Transmission line to dipole: bend the conductors apart and their currents stop cancelling, so the fields escape. */
+/** Transmission line to dipole: bend the conductors apart and their currents stop canceling, so the fields escape. */
 export function HowAntennasWork_Release() {
   const cy = 150
   const pa = 8, pb = 190, pc = 372

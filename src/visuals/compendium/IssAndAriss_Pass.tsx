@@ -35,7 +35,7 @@ export function IssAndAriss_Pass() {
   return (
     <>
       <Diagram w={640} h={296}
-        title={`A pass of a station orbiting at about 400 kilometres that reaches ${el} degrees elevation lasts about ${cur.total.toFixed(0)} minutes above the horizon and ${cur.above10.toFixed(0)} minutes above 10 degrees`}
+        title={`A pass of a station orbiting at about 400 kilometers that reaches ${el} degrees elevation lasts about ${cur.total.toFixed(0)} minutes above the horizon and ${cur.above10.toFixed(0)} minutes above 10 degrees`}
         caption="Elevation of the station during one pass (illustrative: 410 km, Earth's rotation ignored). Faint curves: a low and an overhead pass.">
         <rect x={gx0} y={Y(10)} width={gx1 - gx0} height={gy0 - Y(10)} fill={C.bad} fillOpacity={0.1} />
         <rect x={gx1 - 238} y={11} width={14} height={14} rx={3} fill={C.bad} fillOpacity={0.25} />

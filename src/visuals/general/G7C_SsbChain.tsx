@@ -20,7 +20,7 @@ const BASE = 112, CX = PW / 2
 const carrier = (dx = 0, ghost = false) => (
   <g>
     <line x1={CX + dx} y1={BASE} x2={CX + dx} y2={ghost ? 74 : 58} stroke={ghost ? C.muted : C.resist} strokeWidth={4} strokeDasharray={ghost ? '4 4' : undefined} strokeLinecap="round" />
-    <T x={CX + dx} y={ghost ? 62 : BASE + 14} anchor="middle" size={12} bold color={ghost ? C.muted : C.resist}>{ghost ? 'carrier cancelled' : 'carrier'}</T>
+    <T x={CX + dx} y={ghost ? 62 : BASE + 14} anchor="middle" size={12} bold color={ghost ? C.muted : C.resist}>{ghost ? 'carrier canceled' : 'carrier'}</T>
   </g>
 )
 const band = (x: number, w: number, label: string, col: string, ghost = false) => (

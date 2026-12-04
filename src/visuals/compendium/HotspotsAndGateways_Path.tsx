@@ -6,7 +6,7 @@ export function HotspotsAndGateways_Path() {
   const lbl = (x: number, y: number, s: string, c: string) => <T x={x} y={y} anchor="middle" size={12} bold color={c}>{s}</T>
   return (
     <Diagram w={640} h={304} title="One digital voice call, followed through its path: your handheld talks by radio to a hotspot, the hotspot sends it over your home internet to the network, and the network delivers it to a repeater or another hotspot that transmits it by radio to the other station"
-      caption="Radio links (teal) are short and low power. The long distance is carried by the internet (grey).">
+      caption="Radio links (teal) are short and low power. The long distance is carried by the internet (gray).">
       <Box x={14} y={y1} w={150} h={h} label="Your handheld" sub="digital voice mode" color={C.signal} size={14} />
       <Box x={246} y={y1} w={150} h={h} label="Hotspot" sub="modem + small computer" color={C.power} size={14} />
       <Box x={478} y={y1} w={148} h={h} label="Home network" sub="Wi-Fi or Ethernet" color={C.ink} size={14} />

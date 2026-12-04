@@ -1,11 +1,11 @@
 import { Antenna, C, Box, Diagram, Ln, T } from '../kit'
 
-/** Noise cancelling: a second antenna that hears mostly the noise, adjusted in phase and gain, then added to cancel the noise in the main antenna. */
+/** Noise canceling: a second antenna that hears mostly the noise, adjusted in phase and gain, then added to cancel the noise in the main antenna. */
 export function NoiseCancelling_Layout() {
   const my = 70, ny = 190
   return (
     <Diagram w={640} h={290}
-      title="Noise cancelling: a local noise source reaches both the main antenna and a second noise antenna. The noise antenna's signal is adjusted in phase and gain and added to the main antenna's, cancelling the noise while the distant wanted signal, which only the main antenna hears well, remains"
+      title="Noise canceling: a local noise source reaches both the main antenna and a second noise antenna. The noise antenna's signal is adjusted in phase and gain and added to the main antenna's, canceling the noise while the distant wanted signal, which only the main antenna hears well, remains"
       caption="Adjust phase and gain until the noise cancels. The wanted signal is weak in the noise antenna, so most of it survives.">
       <Box x={16} y={110} w={116} h={56} label="Noise source" sub="house, power line" color={C.bad} size={13} />
       <Ln x1={132} y1={128} x2={196} y2={my + 6} color={C.bad} width={2.5} dash="5 4" arrow />

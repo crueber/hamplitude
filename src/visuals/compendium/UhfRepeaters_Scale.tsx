@@ -1,6 +1,6 @@
 import { C, Diagram, T } from '../kit'
 
-// Typical pairs: [band label, example output MHz, offset MHz, quarter wavelength in inches (75 / f_MHz metres)]
+// Typical pairs: [band label, example output MHz, offset MHz, quarter wavelength in inches (75 / f_MHz meters)]
 const ROWS: { band: string; out: number; off: number; offText: string }[] = [
   { band: '2 m', out: 146.94, off: 0.6, offText: '600 kHz' },
   { band: '70 cm', out: 447, off: 5, offText: '5 MHz' },

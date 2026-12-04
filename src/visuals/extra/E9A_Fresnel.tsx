@@ -14,7 +14,7 @@ export function E9A_Fresnel() {
   const cx = 240, cy = 120, a = 185
   const k = 80 / r1(0.9)
   return (
-    <Diagram w={640} h={236} title="First Fresnel zones for a one-kilometre link at 900 MHz, 2.4, 3.4 and 5.8 GHz. Higher frequency gives a thinner zone; 5.8 GHz is the smallest."
+    <Diagram w={640} h={236} title="First Fresnel zones for a one-kilometer link at 900 MHz, 2.4, 3.4 and 5.8 GHz. Higher frequency gives a thinner zone; 5.8 GHz is the smallest."
       caption="Fresnel zone radius at mid-path = ½ √(λ × distance). Shorter wavelength, thinner zone.">
       {BANDS.map((b) => {
         const rr = r1(b.ghz) * k

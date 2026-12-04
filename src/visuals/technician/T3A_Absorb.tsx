@@ -11,7 +11,7 @@ export function Absorb() {
   const { t, ref } = useTime(0.5)
   const x0 = 24, xa = 250, xb = 380, x1 = 616
   return (
-    <Diagram w={640} h={330} svgRef={ref} title="Fog, rain and vegetation barely affect 10 and 6 metre signals but absorb UHF and microwave signals"
+    <Diagram w={640} h={330} svgRef={ref} title="Fog, rain and vegetation barely affect 10 and 6 meter signals but absorb UHF and microwave signals"
       caption="Schematic: wave height after the barrier shows how much signal survives.">
       {ROWS.map((r, i) => {
         const cy = 66 + i * 94

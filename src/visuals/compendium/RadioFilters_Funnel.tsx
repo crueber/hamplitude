@@ -22,12 +22,12 @@ const STAGES = [
   { name: '4  DSP filter', detail: 'any width, down to tens of Hz', hw: 14 },
 ]
 
-/** The receive path as a funnel: each filter narrows the window, so fewer neighbours get through. */
+/** The receive path as a funnel: each filter narrows the window, so fewer neighbors get through. */
 export function RadioFilters_Funnel() {
   return (
     <Diagram w={640} h={TOP0 + ROW * 4 + 6}
-      title="Receiver filters as a funnel. A band-pass filter passes the whole band, a roofing filter a few kilohertz to about fifteen, an IF filter about 2.4 kilohertz, and a DSP filter narrower still. Each stage removes more of the strong neighbours around the wanted signal."
-      caption="Not to scale: each window is far narrower than the one before. Red and amber are neighbours that are blocked (faint, dashed) or still passing.">
+      title="Receiver filters as a funnel. A band-pass filter passes the whole band, a roofing filter a few kilohertz to about fifteen, an IF filter about 2.4 kilohertz, and a DSP filter narrower still. Each stage removes more of the strong neighbors around the wanted signal."
+      caption="Not to scale: each window is far narrower than the one before. Red and amber are neighbors that are blocked (faint, dashed) or still passing.">
       {STAGES.map((s, r) => {
         const y = TOP0 + r * ROW
         const by = y + 22

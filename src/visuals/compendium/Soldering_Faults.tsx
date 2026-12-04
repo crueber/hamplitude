@@ -18,12 +18,12 @@ function Board({ c, pads }: { c: number; pads: number[] }) {
 
 const blob = { fill: C.muted, fillOpacity: 0.45, stroke: C.ink, strokeWidth: 1.5, strokeLinejoin: 'round' as const }
 
-/** Three common faults seen in side view: too little solder, too much solder, and a bridge between neighbouring pads. */
+/** Three common faults seen in side view: too little solder, too much solder, and a bridge between neighboring pads. */
 export function Soldering_Faults() {
   const cs = [110, 320, 530]
   return (
     <Diagram w={640} h={282}
-      title="Three common soldering faults. Too little solder leaves the pad barely covered. Too much solder forms a ball that can hide a poor joint. A bridge joins two neighbouring pads and shorts them together."
+      title="Three common soldering faults. Too little solder leaves the pad barely covered. Too much solder forms a ball that can hide a poor joint. A bridge joins two neighboring pads and shorts them together."
       caption="Judge a joint by its shape: a good one is a smooth, shiny cone that fans out over the pad. See the earlier comparison of good and cold joints.">
       <Board c={cs[0]} pads={[0]} />
       <Board c={cs[1]} pads={[0]} />

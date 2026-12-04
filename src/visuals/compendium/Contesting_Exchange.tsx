@@ -10,12 +10,12 @@ const L: Line[] = [
   { who: 'A', col: C.signal, parts: [{ t: 'TU', c: C.muted, w: 28 }, { t: 'N0CALL', c: C.signal, w: 64 }], note: 'TU, thanks. A signs, then calls CQ again. The contact took seconds.' },
 ]
 
-/** Anatomy of a typical contest exchange on CW, with the exchange pieces coloured. Placeholder calls, example format. */
+/** Anatomy of a typical contest exchange on CW, with the exchange pieces colored. Placeholder calls, example format. */
 export function Contesting_Exchange() {
   const rh = 56
   return (
     <Diagram w={640} h={L.length * rh + 40}
-      title="A typical contest contact on CW with placeholder call signs. Station A calls CQ TEST, B answers with a call sign, A sends B's call plus a signal report and a serial number, B replies with R plus its own report and number, and A says TU and signs. The report is coloured blue and the serial number amber."
+      title="A typical contest contact on CW with placeholder call signs. Station A calls CQ TEST, B answers with a call sign, A sends B's call plus a signal report and a serial number, B replies with R plus its own report and number, and A says TU and signs. The report is colored blue and the serial number amber."
       caption="Illustrative: the exchange is different in every contest. 5NN is the CW shorthand for the report 599.">
       {L.map((l, i) => {
         const y = 8 + i * rh

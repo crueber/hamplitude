@@ -46,7 +46,7 @@ export function Passband() {
         <T x={44} y={30} size={13} color={C.muted}>frequency →</T>
       </Diagram>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', margin: '-6px 0 14px' }}>
-        <Choice label="Situation" value={scn} onChange={(v) => { setScn(v); setFix(false) }} options={[{ value: 'voice', label: 'Carrier on an SSB signal' }, { value: 'cw', label: 'Neighbour on CW' }]} />
+        <Choice label="Situation" value={scn} onChange={(v) => { setScn(v); setFix(false) }} options={[{ value: 'voice', label: 'Carrier on an SSB signal' }, { value: 'cw', label: 'Neighbor on CW' }]} />
         <Choice label="Fix" value={fix ? 'on' : 'off'} onChange={(v) => setFix(v === 'on')} options={[{ value: 'off', label: 'No fix' }, { value: 'on', label: voice ? 'Notch filter on' : 'Opposite sideband' }]} />
       </div>
     </>

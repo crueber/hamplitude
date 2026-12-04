@@ -1,7 +1,7 @@
 import { C, Diagram, Ln, T } from '../kit'
 
 interface Props {
-  /** which named ranges to emphasise */
+  /** which named ranges to emphasize */
   highlight?: ('MF' | 'HF' | 'VHF' | 'UHF')[]
 }
 
