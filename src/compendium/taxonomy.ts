@@ -301,7 +301,7 @@ export const SECTIONS: SectionDef[] = [
       sub('controls', 'Radio controls and features', 'The knobs, menus and settings that matter.', [
         ['squelch-and-tones', 'Squelch, CTCSS and DCS', 'Keeping the speaker quiet until it matters.'],
         ['memories-and-scanning', 'Memories and scanning', 'Storing and searching frequencies.'],
-        ['programming-with-chirp', 'Programming a handheld with CHIRP', 'Loading repeater channels from a computer: download first, then fill in the right columns.', 'CHIRP edits a copy downloaded from your radio, then writes it back. A 2 m repeater row needs Duplex + or −, a 0.6 MHz offset and Tone mode.'],
+        ['programming-with-chirp', 'Programming a handheld with CHIRP', 'Loading repeater channels from a computer: download first, then fill in the right columns.', 'CHIRP edits a copy downloaded from your radio, then writes it back. A 2 m repeater row needs Duplex + or −, a 0.6 MHz offset and usually Tone mode.'],
         ['power-and-swr-protection', 'Power output and SWR protection', 'Setting power and protecting the final amplifier.'],
         ['speech-processing-and-mic-gain', 'Mic gain, compression and ALC', 'Getting a clean SSB signal.'],
         ['cat-control', 'CAT control and rig software', 'Controlling the radio from a computer.'],
