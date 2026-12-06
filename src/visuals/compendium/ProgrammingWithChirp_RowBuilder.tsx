@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { C, Choice, Controls, Diagram, Readout, Slider, T } from '../kit'
+import { C, Choice, Controls, Diagram, Slider, T } from '../kit'
 
 // Typical US practice from the ARRL band plan (arrl.org/band-plan). Not live data; the repeater directory wins.
 const TONE10 = [670, 693, 719, 744, 770, 797, 825, 854, 885, 915, 948, 974, 1000, 1035, 1072, 1109, 1148, 1188, 1230, 1273, 1318, 1365, 1413, 1462, 1514, 1567, 1598, 1622, 1655, 1679, 1713, 1738, 1773, 1799, 1835, 1862, 1899, 1928, 1966, 1995, 2035, 2065, 2107, 2181, 2257, 2291, 2336, 2418, 2503, 2541]
@@ -70,20 +70,20 @@ export function ProgrammingWithChirp_RowBuilder() {
   return (
     <>
       <Diagram w={640} h={252} svgRef={fit} title={title} caption="Typical US practice from the ARRL band plan, as an example. Not live data; the repeater directory wins.">
-        <T x={16} y={22} size={14} bold color={C.muted}>Your repeater row, in CHIRP's column order</T>
+        <T x={16} y={22} size={16} bold color={C.muted}>Your repeater row, in CHIRP's column order</T>
         {cells.map((c, i) => {
           const x = 16 + i * 124
           return (
             <g key={c[0]}>
-              <rect x={x} y={40} width={116} height={78} rx={10} fill={C.fill} stroke={C.muted} strokeWidth={1.5} />
-              <T x={x + 58} y={62} anchor="middle" size={14} color={C.muted}>{c[0]}</T>
-              <T x={x + 58} y={92} anchor="middle" size={i === 1 ? 22 : 16} bold mono={i !== 1} color={c[2]}>{c[1]}</T>
+              <rect x={x} y={40} width={116} height={88} rx={10} fill={C.fill} stroke={C.muted} strokeWidth={1.5} />
+              <T x={x + 58} y={62} anchor="middle" size={16} color={C.muted}>{c[0]}</T>
+              <T x={x + 58} y={100} anchor="middle" size={i === 1 ? 26 : 19} bold mono={i !== 1} color={c[2]}>{c[1]}</T>
             </g>
           )
         })}
-        <T x={16} y={150} size={18} bold color={inside ? C.resist : C.bad}>{`You transmit on ${mhz(tx)} MHz`}</T>
-        <T x={16} y={182} size={15} mono color={C.muted}>{eq}</T>
-        <T x={16} y={216} size={14} color={C.muted}>{practice}</T>
+        <T x={16} y={160} size={22} bold color={inside ? C.resist : C.bad}>{`You transmit on ${mhz(tx)} MHz`}</T>
+        <T x={16} y={194} size={18} mono color={C.muted}>{eq}</T>
+        <T x={16} y={226} size={17} color={C.muted}>{practice}</T>
       </Diagram>
       <div aria-live="polite" style={{ margin: '-4px 0 12px', padding: '10px 12px', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)', color: 'var(--ink)' }}>
         <output style={{ display: 'block', fontSize: 16, lineHeight: 1.45, color: dirColor }}>{dir}</output>
@@ -93,7 +93,6 @@ export function ProgrammingWithChirp_RowBuilder() {
       <Controls>
         <Slider label="Output frequency" value={out} min={lo} max={hi} step={two ? 15 : 25} onChange={setOut} format={(v) => `${mhz(v)} MHz`} color="var(--d-signal)" />
         <Slider label="Tone" value={tone} min={0} max={TONE10.length - 1} step={1} onChange={setTone} format={hz} color="var(--d-current)" />
-        <Readout label="You transmit on" value={mhz(tx)} unit=" MHz" color={inside ? 'var(--d-resist)' : 'var(--d-bad)'} />
       </Controls>
       <div style={{ margin: '-6px 0 8px' }}>
         <span className="ctl-label" style={{ display: 'block', marginBottom: 6 }}>Band</span>
