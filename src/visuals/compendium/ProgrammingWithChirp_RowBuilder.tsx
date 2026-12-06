@@ -35,20 +35,20 @@ export function ProgrammingWithChirp_RowBuilder() {
   let dir = 'OK: Duplex matches typical US practice for this output.'
   let dirColor = 'var(--d-good)'
   if (sign && chosen !== 'none' && chosen !== sign) {
-    dir = `Problem: Offset the wrong way: you would transmit on ${mhz(tx)} MHz; the usual input is ${mhz(usual)} MHz.`
+    dir = `Problem: the offset goes the wrong way. You would transmit on ${mhz(tx)} MHz; the usual input is ${mhz(usual)} MHz.`
     dirColor = 'var(--d-bad)'
   } else if (dup === 'none') {
-    dir = "Problem: No offset: you would transmit on the repeater's own output, where it is not listening."
+    dir = "Problem: with no offset you would transmit on the repeater's own output, where it is not listening."
     dirColor = 'var(--d-bad)'
   } else if (!sign) {
-    dir = 'Check: No typical direction here: set Duplex from the directory listing.'
+    dir = 'Check: there is no typical direction here, so set Duplex from the directory listing.'
     dirColor = 'var(--d-resist)'
   }
   const toneLine = mode === 'tone'
     ? `OK: Tone sends ${hz(tone)} and leaves your receiver open.`
     : mode === 'tsql'
-      ? "Check: TSQL sends the ToneSql column's tone and mutes you until that tone comes back. Most repeaters only need Tone."
-      : 'Problem: No tone: a repeater that needs one will ignore you.'
+      ? `Check: TSQL sends ${hz(tone)} from the ToneSql column and mutes your speaker until that tone comes back. Repeater access usually needs only Tone.`
+      : 'Problem: with no tone, a repeater that needs one will ignore you.'
   const toneColor = mode === 'tone' ? 'var(--d-good)' : mode === 'tsql' ? 'var(--d-resist)' : 'var(--d-bad)'
   const inside = tx >= lo && tx <= hi
   const bandLine = inside
@@ -56,7 +56,7 @@ export function ProgrammingWithChirp_RowBuilder() {
     : `Problem: You would transmit on ${mhz(tx)} MHz, outside the ${two ? '2 m' : '70 cm'} band (${two ? '144 to 148' : '420 to 450'} MHz).`
   const practice = sign ? `Typical US practice: ${sign} ${mhz(off)}` : two ? 'Not a band-plan repeater output: use the directory listing' : 'Local option: use the directory listing'
   const dupWord = dup === 'minus' ? 'minus' : dup === 'plus' ? 'plus' : 'none'
-  const toneBit = mode === 'tone' ? `with a ${hz(tone).replace(' Hz', '')} hertz tone` : mode === 'tsql' ? 'tone mode TSQL, which waits for the tone to come back' : 'with no access tone'
+  const toneBit = mode === 'tone' ? `with a ${hz(tone).replace(' Hz', '')} hertz tone` : mode === 'tsql' ? `tone mode TSQL with ${hz(tone).replace(' Hz', '')} hertz in the ToneSql column, which also mutes your speaker until that tone comes back` : 'with no access tone'
   const dirBit = sign && chosen === sign ? 'duplex matches typical US practice' : sign && dup !== 'none' ? 'the duplex sign is the wrong way for typical US practice' : !sign ? 'no typical direction here, so the directory listing wins' : 'no offset, so you transmit on the output'
   const title = `A ${two ? '2 meter' : '70 centimeter'} repeater row: output ${mhz(out)} megahertz, duplex ${dupWord}, offset ${two ? '0.6' : '5'} megahertz, so you transmit on ${mhz(tx)} megahertz ${toneBit}; ${dirBit}.`
   const cells = [
@@ -64,7 +64,7 @@ export function ProgrammingWithChirp_RowBuilder() {
     ['Duplex', dup === 'minus' ? '−' : dup === 'plus' ? '+' : '(None)', C.power],
     ['Offset', mhz(off), C.power],
     ['Tone Mode', mode === 'tone' ? 'Tone' : mode === 'tsql' ? 'TSQL' : '(None)', C.ink],
-    ['Tone', mode === 'tone' ? hz(tone) : mode === 'tsql' ? 'ToneSql' : '—', mode === 'tone' ? C.current : C.muted],
+    [mode === 'tsql' ? 'ToneSql' : 'Tone', mode === 'none' ? '—' : hz(tone), mode === 'none' ? C.muted : C.current],
   ]
   const eq = dup === 'none' ? `${mhz(out)} (no offset) = ${mhz(tx)}` : `${mhz(out)} ${dup === 'minus' ? '−' : '+'} ${mhz(off)} = ${mhz(tx)}`
   return (
