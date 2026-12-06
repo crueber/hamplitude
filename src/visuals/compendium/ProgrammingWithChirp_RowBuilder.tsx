@@ -41,7 +41,7 @@ export function ProgrammingWithChirp_RowBuilder() {
     dir = "Problem: with no offset you would transmit on the repeater's own output, where it is not listening."
     dirColor = 'var(--d-bad)'
   } else if (!sign) {
-    dir = 'Check: there is no typical direction here, so set Duplex from the directory listing.'
+    dir = two ? 'Check: this is not a band-plan repeater output, so set Duplex from the directory listing.' : 'Check: the ARRL plan leaves 70 cm direction to local option, so set Duplex from the directory listing.'
     dirColor = 'var(--d-resist)'
   }
   const toneLine = mode === 'tone'
@@ -53,7 +53,7 @@ export function ProgrammingWithChirp_RowBuilder() {
   const inside = tx >= lo && tx <= hi
   const bandLine = inside
     ? 'OK: Transmit frequency is inside the band.'
-    : `Problem: You would transmit on ${mhz(tx)} MHz, outside the ${two ? '2 m' : '70 cm'} band (${two ? '144 to 148' : '420 to 450'} MHz).`
+    : `Problem: you would transmit on ${mhz(tx)} MHz, outside the ${two ? '2 m' : '70 cm'} band (${two ? '144 to 148' : '420 to 450'} MHz).`
   const practice = sign ? `Typical US practice: ${sign} ${mhz(off)}` : two ? 'Not a band-plan repeater output: use the directory listing' : 'Local option: use the directory listing'
   const dupWord = dup === 'minus' ? 'minus' : dup === 'plus' ? 'plus' : 'none'
   const toneBit = mode === 'tone' ? `with a ${hz(tone).replace(' Hz', '')} hertz tone` : mode === 'tsql' ? `tone mode TSQL with ${hz(tone).replace(' Hz', '')} hertz in the ToneSql column, which also mutes your speaker until that tone comes back` : 'with no access tone'
@@ -77,7 +77,7 @@ export function ProgrammingWithChirp_RowBuilder() {
             <g key={c[0]}>
               <rect x={x} y={40} width={116} height={78} rx={10} fill={C.fill} stroke={C.muted} strokeWidth={1.5} />
               <T x={x + 58} y={62} anchor="middle" size={14} color={C.muted}>{c[0]}</T>
-              <T x={x + 58} y={92} anchor="middle" size={16} bold mono color={c[2]}>{c[1]}</T>
+              <T x={x + 58} y={92} anchor="middle" size={i === 1 ? 22 : 16} bold mono={i !== 1} color={c[2]}>{c[1]}</T>
             </g>
           )
         })}
