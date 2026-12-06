@@ -1,0 +1,68 @@
+import { ProgrammingWithChirp_RowBuilder } from '@/visuals/compendium/ProgrammingWithChirp_RowBuilder'
+
+## What it is
+
+CHIRP is free, open-source software that reads the channel memory of many handhelds and mobiles into a spreadsheet-like editor. You type or import channels, then write them back. Get the current build from chirpmyradio.com.
+
+<Facts items={[
+  ['Order', 'download, edit, upload'],
+  ['2 m offset', '600 kHz (common)'],
+  ['70 cm offset', '5 MHz (common)'],
+  ['You transmit on', 'output ± offset'],
+  ['Most repeaters need', 'Tone mode, one CTCSS tone'],
+]} />
+
+## Why download from the radio first?
+
+CHIRP edits an image, an exact copy of your radio's memory. That image carries model-specific settings a CSV does not. A radio will not accept a CSV, and another radio's file can overwrite settings you never meant to touch.
+
+Download first and import a CSV, or another radio's channels, into that image. Save it before you edit.
+
+Clone-mode radios transfer the whole image at once and need an upload at the end; live-mode radios take each change as you make it.
+
+Most handhelds use a USB programming cable, and the usual failure is the cable's driver, not the radio. CHIRP's CableGuide explains how to pick one.
+
+## How do you fill in a repeater row?
+
+Put the output in Frequency, Duplex to + or −, Offset to the split (0.600 on 2 m and 5.000 on 70 cm are common), Tone Mode to Tone, and the access tone in Tone, from the directory listing.
+
+You transmit on the output plus or minus the offset, so the wrong sign lands 1.2 MHz away on 2 m, where the repeater never hears you. 146.940 − 0.600 = **146.340 MHz**.
+
+| 2 m output (MHz) | Input (MHz) | Duplex |
+|---|---|---|
+| 145.20–145.50 | 144.60–144.90 | − |
+| 146.61–146.97 | 146.01–146.37 | − |
+| 147.00–147.39 | 147.60–147.99 | + |
+
+On 70 cm the band plan leaves the direction to local option, and local plans vary on 2 m too. The directory listing wins. See <Ref to="repeaters">Setting your radio</Ref> and a <Ref to="repeater-directories">repeater directory</Ref>.
+
+<ProgrammingWithChirp_RowBuilder />
+
+Try the wrong Duplex or TSQL and watch the flags.
+
+## Tone, TSQL or DTCS?
+
+Most repeaters need only **Tone**.
+
+**Tone** sends one CTCSS tone from the Tone column and leaves your receiver open. **TSQL** sends one CTCSS tone from the ToneSql column, not Tone, and mutes your speaker until that tone comes back. **DTCS** sends a digital code from the DTCS Code column and mutes you until the same code comes back. See <Ref to="squelch-and-tones" /> for CTCSS and DCS.
+
+If the repeater does not send the same tone or code back, TSQL or DTCS makes a working repeater sound dead. TSQL with the tone in the Tone column, instead of ToneSql, sends the wrong tone.
+
+## In practice
+
+- **Start from a listing.** Check each row against a directory export or your club's list, and name the channel; see <Ref to="memories-and-scanning" />.
+- **Keep the image as a backup.** Never upload another radio's image.
+- **Test after the upload.** Listen first, key up briefly with your call sign, and listen for the repeater's tail on the <Ref to="handheld-transceivers">handheld</Ref>.
+- **When you can hear it and it ignores you,** check the offset sign, then the tone mode, then the tone. A wrong offset, a wrong CTCSS tone, or a wrong DCS code can each stop you reaching a repeater you can hear.
+
+<ExamLink groups="T2A T2B" />
+
+<Sources items={[
+  ['CHIRP wiki: Beginners Guide (checked December 2026)', 'https://chirpmyradio.com/projects/chirp/wiki/Beginners_Guide', 'clone mode uploads a saved image that includes settings; live mode changes the radio as you edit; import a CSV into a downloaded image'],
+  ['CHIRP wiki: Frequently Asked Questions (checked December 2026)', 'https://chirpmyradio.com/projects/chirp/wiki/FAQ', 'a radio will not accept CSV data; uploading one radio\'s image into another is not recommended for many radios; a missing port is usually the cable driver'],
+  ['CHIRP wiki: Understanding CHIRP\'s columns (checked December 2026)', 'https://chirpmyradio.com/projects/chirp/wiki/MemoryEditorColumns', 'what Duplex, Offset, Tone Mode, Tone, ToneSql and DTCS Code mean'],
+  ['CHIRP wiki: Guide to programming cables (checked December 2026)', 'https://chirpmyradio.com/projects/chirp/wiki/CableGuide', 'how to pick a programming cable for a given radio'],
+  ['ARRL: band plan (checked December 2026)', 'https://www.arrl.org/band-plan', '2 m repeater input and output ranges; 70 cm repeater pairs as local option'],
+]} />
+
+<Related to="memories-and-scanning squelch-and-tones repeaters repeater-directories handheld-transceivers" />
