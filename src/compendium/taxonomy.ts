@@ -555,7 +555,7 @@ export const SECTIONS: SectionDef[] = [
     subs: [
       sub('start', 'Getting started with MeshCore', 'What MeshCore is, and how it differs from Meshtastic.', [
         ['what-is-meshcore', 'What is MeshCore?', 'A LoRa mesh with fixed roles for companions, repeaters and room servers.'],
-        ['meshcore-vs-meshtastic', 'MeshCore and Meshtastic compared', 'Two LoRa meshes that route differently: what each does, and the trade-offs.', 'MeshCore floods once to find a path, then later messages follow that path; group channels still flood. Meshtastic uses managed flooding.'],
+        ['meshcore-vs-meshtastic', 'MeshCore and Meshtastic compared', 'Two LoRa meshes that route differently: what each does, and the trade-offs.', 'Two LoRa meshes: MeshCore floods once to find a path, then later messages follow that path; group channels still flood. Meshtastic uses managed flooding.'],
       ]),
       sub('inside-meshcore', 'Inside MeshCore', 'Roles, routes and how nodes find each other.', [
         ['meshcore-node-roles', 'Node roles', 'Companions, repeaters and room servers, and why end devices do not relay.'],
