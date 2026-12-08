@@ -1,0 +1,57 @@
+import { UtcForHams_Converter } from '@/visuals/compendium/UtcForHams_Converter'
+
+## What it is
+
+**UTC** is the worldwide 24-hour reference time: the time of day at the prime meridian (0° longitude) near Greenwich, England. It is not adjusted for daylight saving time. Nautical time zones have been labeled with letters since the 1920s, the Z zone is equivalent to UTC, and the <Ref to="phonetic-alphabet">phonetic alphabet</Ref> calls Z "Zulu", so 1900Z means 19:00 UTC.
+
+<Facts items={[
+  ['Also written', 'Z or Zulu, e.g. 1900Z'],
+  ['Format', '24-hour clock'],
+  ['Central Time', 'UTC−6 standard, UTC−5 daylight'],
+  ['Changes for DST?', 'never'],
+]} />
+
+## Why do hams log in UTC?
+
+Both stations write the same time no matter where they are. Logs and QSLs then match, and a schedule given in UTC is one moment everywhere. Logbook of the World matches two contacts only if "both QSO descriptions specify start times within 30 minutes of each other." A log in local time, or an hour off after a daylight saving change, misses that window. Contest and net start times are published in UTC (see <Ref to="contesting" />). What to record is covered in <Ref to="logging-and-qsl" />.
+
+## How do you convert local time to UTC?
+
+Add the hours your zone is behind UTC. In the US, UTC is local time plus that offset, and if the sum passes 24:00 the UTC date is the next day. 7 PM CST is 19:00. 19 + 6 = 25, so **01:00 UTC the next day**.
+
+| Zone | Standard time | Daylight time |
+|---|---|---|
+| Eastern | UTC−5 | UTC−4 |
+| Central | UTC−6 | UTC−5 |
+| Mountain | UTC−7 | UTC−6 |
+| Most of Arizona | UTC−7 | no DST |
+| Pacific | UTC−8 | UTC−7 |
+| Hawaii | UTC−10 | no DST |
+
+During daylight saving time the offset shrinks by an hour. The start and end dates are set by law. They have changed before and can change again, so trust the computer's time zone data rather than a memorized date. Most of Arizona and Hawaii do not observe daylight saving time. The Navajo Nation reservation in Arizona does.
+
+<UtcForHams_Converter />
+
+Try a January evening, then a July one, then Phoenix.
+
+## How do you keep your clock right?
+
+Turn on your operating system's automatic network time sync. Then compare the clock with time.gov, which shows how far off your device is. Digital modes are strict. The WSJT-X user guide lists "A means for synchronizing the computer clock to UTC within ±1 second". See <Ref to="ft8-and-ft4" /> for the timing slots. By radio, NIST's WWV announces UTC. See <Ref to="propagation-beacons" /> for the time-station broadcasts.
+
+## In practice
+
+- **Keep a 24-hour UTC clock in the shack.** Label it UTC so it is not read as local time.
+- **Set the logger to UTC.** The contact should be stored in UTC. See <Ref to="logging-software" />.
+- **Log the UTC date with the time.** An evening in the Americas is often already the next day in UTC.
+- **Say the time as Zulu.** "One nine zero zero Zulu" is 1900Z.
+
+<Sources items={[
+  ['NIST: How is UTC(NIST) related to Coordinated Universal Time (checked December 2026)', 'https://www.nist.gov/pml/time-and-frequency-division/how-utcnist-related-coordinated-universal-time-utc-international', 'zulu, the prime meridian, no daylight-saving adjustment, est at utc−5 and edt at utc−4'],
+  ['NIST: Time and Frequency from A to Z, Coordinated Universal Time (checked December 2026)', 'https://www.nist.gov/pml/time-and-frequency-division/popular-links/time-frequency-z/time-and-frequency-z-ch-cy', 'a 24-hour timekeeping system and the time of day at the prime meridian near greenwich, england'],
+  ['NIST: Daylight Saving Time Rules (checked December 2026)', 'https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst', 'not observed in hawaii or arizona, except the navajo indian reservation; the rules have changed before'],
+  ['NIST: time.gov (checked December 2026)', 'https://www.time.gov/', 'official us time, zone offsets, utc as a 24-hour clock, and how far off your device clock is'],
+  ['WSJT-X User Guide (checked December 2026)', 'https://wsjt.sourceforge.io/wsjtx-main_en.html', 'synchronizing the computer clock to utc within ±1 second'],
+  ['Logbook of the World: Frequently Asked Questions (checked December 2026)', 'https://lotw.arrl.org/lotw-help/frequently-asked-questions/?lang=en', 'a match needs both qso start times within 30 minutes of each other'],
+]} />
+
+<Related to="logging-and-qsl logging-software ft8-and-ft4 contesting propagation-beacons glossary" />
