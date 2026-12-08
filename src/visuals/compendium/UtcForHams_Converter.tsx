@@ -9,7 +9,7 @@ const ZONES = [
 ]
 const MINUS = '−'
 const fit = (el: SVGSVGElement | null) => { if (el) el.style.minWidth = '0' }
-const X0 = 36, X1 = 604, SPAN = X1 - X0
+const X0 = 92, X1 = 616, SPAN = X1 - X0
 const xAt = (hour: number) => X0 + (hour / 24) * SPAN
 const bits = (tz: string, ms: number, opt: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: tz, ...opt }).formatToParts(new Date(ms))
 const bit = (ps: Intl.DateTimeFormatPart[], t: Intl.DateTimeFormatPartTypes) => ps.find((p) => p.type === t)?.value ?? ''
@@ -21,7 +21,7 @@ const offText = (mins: number) => { const a = Math.abs(mins), h = Math.floor(a /
 const behind = (mins: number) => { const h = Math.floor(Math.abs(mins) / 60), m = Math.abs(mins) % 60; return `${h} ${h === 1 ? 'hour' : 'hours'}${m ? ` and ${m} minutes` : ''}` }
 const clock12 = (mins: number) => `${Math.floor(mins / 60) % 12 || 12}:${String(mins % 60).padStart(2, '0')} ${mins < 720 ? 'AM' : 'PM'}`
 const hhmm = (mins: number) => `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`
-const place = (x: number, chars: number, size: number, mx: number) => { const half = chars * size * 0.33; const c = Math.abs(mx - x) < half + 14 ? mx + (x < mx ? -(half + 16) : half + 16) : x; return Math.max(14 + half, Math.min(626 - half, c)) }
+const place = (x: number, chars: number, size: number, mx: number, lo = 14) => { const half = chars * size * 0.33; const c = Math.abs(mx - x) < half + 14 ? mx + (x < mx ? -(half + 16) : half + 16) : x; return Math.max(lo + half, Math.min(620 - half, c)) }
 
 /** Local wall time to UTC for six US zones: the date rollover, and whether daylight time is in effect. */
 export function UtcForHams_Converter() {
@@ -41,6 +41,7 @@ export function UtcForHams_Converter() {
   const om = gap ? 0 : offMin(tz, u)
   const std = Math.min(offMin(tz, toUtc(tz, y, 1, 1, 12, 0)), offMin(tz, toUtc(tz, y, 7, 1, 12, 0)))
   const dst = !gap && om > std
+  const noDst = offMin(tz, toUtc(tz, y, 1, 1, 12, 0)) === offMin(tz, toUtc(tz, y, 7, 1, 12, 0))
   const kind = dst ? 'daylight' : 'standard'
   const short = gap ? '' : bit(bits(tz, u, { timeZoneName: 'short' }), 'timeZoneName')
   const utcDay = stamp(u, 'UTC', 'short', 'short')
@@ -53,24 +54,26 @@ export function UtcForHams_Converter() {
   const offH = om / 60
   const midH = (24 - (((-offH % 24) + 24) % 24)) % 24
   const mx = xAt(mins / 60), xMid = xAt(gap ? 18 : midH), onRight = !gap && mins / 60 >= midH
-  const sentence = gap ? `${ampm} ${zone.name} on ${localDay} does not exist. Clocks skip that hour, so it has no UTC time.` : `${ampm} ${short} on ${localDay} is ${four} UTC on ${utcDay}. Offset ${offText(om)}, ${kind} time.${dir ? ` The UTC date is the ${dir} day.` : ''}`
-  const title = gap ? `${ampm} ${zone.name} on ${stamp(localMs, 'UTC', 'long', 'long')} does not exist. Clocks skip that hour, so it has no UTC time.` : `${ampm} ${short} on ${stamp(localMs, 'UTC', 'long', 'long')} is ${four} UTC on ${stamp(u, 'UTC', 'long', 'long')}, ${behind(om)} ${om < 0 ? 'behind' : 'ahead of'} UTC, ${kind} time.`
+  const sentence = gap ? `${ampm} ${zone.name} on ${localDay} does not exist. Clocks skip that hour, so it has no UTC time.` : `${ampm} ${short} on ${localDay} is ${four} UTC on ${utcDay}. Offset ${offText(om)}, ${noDst ? 'standard time all year: no daylight saving time here' : `${kind} time`}.${dir ? ` The UTC date is the ${dir} day.` : ''}`
+  const title = gap ? `${ampm} ${zone.name} on ${stamp(localMs, 'UTC', 'long', 'long')} does not exist. Clocks skip that hour, so it has no UTC time.` : `${ampm} ${short} on ${stamp(localMs, 'UTC', 'long', 'long')} is ${four} UTC on ${stamp(u, 'UTC', 'long', 'long')}, ${behind(om)} ${om < 0 ? 'behind' : 'ahead of'} UTC, ${noDst ? 'standard time all year' : `${kind} time`}.`
   const localShown = gap ? `${ampm} ${zone.name}` : `${ampm} ${short}`
   const utcShown = showZ(mx) ? `${four} UTC ${zulu}` : `${four} UTC`
   const leftDay = stamp(u - mins * 60000, 'UTC', 'short', 'short')
   const rightDay = stamp(u - mins * 60000 + midH * 3600000, 'UTC', 'short', 'short')
-  const note = `${dir} day: ${utcDay}`
+  const note = `UTC date is the ${dir} day: ${utcDay}`
   return (
     <>
-      <Diagram w={640} h={268} svgRef={fit} title={title} caption="Uses your browser's time zone data. Not a clock: pick any date and time.">
-        <T x={16} y={18} size={15} bold color={C.signal}>{`Local: ${zone.name}, ${localDay}`}</T>
-        <T x={624} y={18} anchor="end" size={15} bold color={gap ? C.ink : dst ? C.resist : C.ink}>{gap ? 'No UTC time' : `${offText(om)}, ${kind} time`}</T>
-        <T x={place(mx, localShown.length, 17, -999)} y={46} anchor="middle" size={17} bold color={C.signal}>{localShown}</T>
+      <Diagram w={640} h={250} svgRef={fit} title={title} caption="Uses your browser's time zone data. Not a clock: pick any date and time.">
+        <T x={20} y={20} size={17} bold color={C.signal}>{`${zone.name}, ${localDay}`}</T>
+        <T x={620} y={20} anchor="end" size={17} bold color={gap ? C.ink : dst ? C.resist : C.ink}>{gap ? 'No UTC time' : noDst ? `${offText(om)}, no DST here` : `${offText(om)}, ${kind} time`}</T>
+        <T x={place(mx, localShown.length, 17, -999)} y={50} anchor="middle" size={19} bold color={C.signal}>{localShown}</T>
         <rect x={X0} y={64} width={SPAN} height={32} rx={8} fill={C.signal} opacity={0.16} />
         <rect x={X0} y={64} width={SPAN} height={32} rx={8} fill="none" stroke={C.signal} strokeWidth={2} />
         <Ln x1={mx} y1={64} x2={mx} y2={96} color={C.ink} width={2.5} />
         <circle cx={mx} cy={80} r={6} fill={C.signal} stroke={C.bg} strokeWidth={2} />
-        {[0, 6, 12, 18, 24].map((hr) => <T key={hr} x={xAt(hr)} y={112} anchor="middle" size={14} mono color={C.muted}>{String(hr).padStart(2, '0')}</T>)}
+        <T x={20} y={80} size={17} bold color={C.signal}>Local</T>
+        <T x={20} y={144} size={17} bold color={C.power}>UTC</T>
+        {[0, 6, 12, 18, 24].map((hr) => <T key={hr} x={xAt(hr)} y={112} anchor="middle" size={15} mono color={C.muted}>{String(hr).padStart(2, '0')}</T>)}
         {!gap && !near(mx) && <Ln x1={mx} y1={96} x2={mx} y2={128} color={C.ink} width={2.5} />}
         <defs><clipPath id="utc-strip"><rect x={X0} y={128} width={SPAN} height={32} rx={8} /></clipPath></defs>
         <g clipPath="url(#utc-strip)">
@@ -81,11 +84,11 @@ export function UtcForHams_Converter() {
         {!gap && midH > 0 && Math.abs(mx - xMid) >= 1.5 && <Ln x1={xMid} y1={128} x2={xMid} y2={160} color={C.power} width={2} dash="3 3" />}
         {!gap && <Ln x1={mx} y1={128} x2={mx} y2={160} color={C.ink} width={2.5} />}
         {!gap && <circle cx={mx} cy={144} r={6} fill={C.power} stroke={C.bg} strokeWidth={2} />}
-        {!gap && midH > 0 && <T x={place((X0 + xMid) / 2, leftDay.length, 14, mx)} y={144} anchor="middle" size={14} bold>{leftDay}</T>}
-        {!gap && midH > 0 && X1 - xMid > 108 && <T x={place((xMid + X1) / 2, rightDay.length, 14, mx)} y={144} anchor="middle" size={14} bold>{rightDay}</T>}
+        {!gap && midH > 0 && <T x={place((X0 + xMid) / 2, leftDay.length, 16, mx, X0 + 6)} y={144} anchor="middle" size={16} bold>{leftDay}</T>}
+        {!gap && midH > 0 && X1 - xMid > 120 && <T x={place((xMid + X1) / 2, rightDay.length, 16, mx, X0 + 6)} y={144} anchor="middle" size={16} bold>{rightDay}</T>}
         {gap && <T x={320} y={144} anchor="middle" size={16} bold>This local time does not exist</T>}
-        {!gap && <T x={place(mx, utcShown.length, 18, -999)} y={186} anchor="middle" size={18} bold color={C.power} mono>{utcShown}</T>}
-        {!gap && dir && <T x={place(onRight ? (xMid + X1) / 2 : (X0 + xMid) / 2, note.length, 15, -999)} y={216} anchor="middle" size={15} bold color={C.power}>{note}</T>}
+        {!gap && <T x={place(mx, utcShown.length, 18, -999)} y={186} anchor="middle" size={21} bold color={C.power} mono>{utcShown}</T>}
+        {!gap && dir && <T x={place(onRight ? (xMid + X1) / 2 : (X0 + xMid) / 2, note.length, 15, -999)} y={220} anchor="middle" size={17} bold color={C.power}>{note}</T>}
       </Diagram>
       <div aria-live="polite" style={{ margin: '-4px 0 12px', padding: '10px 12px', border: '1px solid var(--line)', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)', color: 'var(--ink)' }}>
         <output style={{ display: 'block', fontSize: 16, lineHeight: 1.45 }}>{sentence}</output>
