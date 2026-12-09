@@ -54,11 +54,11 @@ link-preview debugger for the social card. New sites can take days to weeks to a
 
 ## Analytics
 
-The site uses a self-hosted **Umami** tracker (cookieless, no personal data, so no consent banner is needed, which matters because the
+The site uses a self-hosted, privacy-friendly analytics tracker at `fathom.packden.us` (no personal data, so no consent banner is needed, which matters because the
 site promises that progress stays in the visitor's browser). GoatCounter was removed.
 
-### Umami (self-hosted)
+### Self-hosted analytics
 
-`index.html` also loads the Umami tracker from `https://umami.packden.us/script.js` (with this site's `data-website-id`). Because every
-prerendered page and `404.html` is built from `index.html`, the tag is on every page. Umami counts client-side navigation itself. Test and
-check scripts that load real pages should block `umami.packden.us` (as `scripts/hydration-check.ts` does) so they are not counted as visits.
+`index.html` also loads the tracker from `https://fathom.packden.us/script.js` (with this site's `data-website-id`). Because every
+prerendered page and `404.html` is built from `index.html`, the tag is on every page. Test and
+check scripts that load real pages should block `fathom.packden.us` (as `scripts/hydration-check.ts` does) so they are not counted as visits.

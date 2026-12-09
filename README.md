@@ -26,7 +26,7 @@ bun scripts/interact.ts [filter]  # drive every slider/button; flags errors and 
 ## Search engines and analytics
 
 Every indexable page is prerendered to static HTML with full SEO metadata (canonical, Open Graph, JSON-LD), plus a sitemap, robots.txt
-and an IndexNow ping on deploy; routes are real URLs, not hashes. Analytics is a self-hosted Umami tracker tag in `index.html`.
+and an IndexNow ping on deploy; routes are real URLs, not hashes. Analytics is a self-hosted, privacy-friendly tracker tag in `index.html`, served from `fathom.packden.us`.
 Going live on a custom domain is a `public/CNAME` file. See **SEO.md** for the go-live checklist and the Search Console / Bing steps.
 
 ## Question pools
