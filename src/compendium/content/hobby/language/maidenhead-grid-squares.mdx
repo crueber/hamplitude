@@ -1,0 +1,68 @@
+import { MaidenheadGridSquares_Zoom } from '@/visuals/compendium/MaidenheadGridSquares_Zoom'
+
+## What it is
+
+A **grid locator**, or Maidenhead grid square, is a letter-number code for a rectangle on the map. Each extra pair of characters shrinks the rectangle. FN31 is quicker to say, send and log than two decimal coordinates.
+
+<Facts items={[
+  ['Example', 'FN31pr (W1AW)'],
+  ['Each pair', 'longitude, then latitude'],
+  ['Lengths', '4 (square) or 6 (subsquare)'],
+]} />
+
+## What do the letters and digits mean?
+
+Each pair splits the cell before it, longitude first, then latitude. So every cell is twice as wide in degrees as it is tall.
+
+| Pair | Name | Characters | Cells | Size |
+|---|---|---|---|---|
+| FN | field | A to R | 18 × 18 worldwide | 20° × 10° |
+| 31 | square | 0 to 9 | 10 × 10 | 2° × 1° |
+| pr | subsquare | a to x | 24 × 24 | 5′ × 2.5′ |
+
+<MaidenheadGridSquares_Zoom />
+
+Tap the grid to zoom in, or move the sliders.
+
+A degree of latitude is about 69 miles. A degree of longitude shrinks toward the poles, to about 69 × cos(latitude) miles. At 40° N, cos(40°) ≈ 0.766:
+
+| Cell | East to west | South to north |
+|---|---|---|
+| Square, 2° × 1° | 2 × 69 × 0.766 ≈ **106 mi** (171 km) | **69 mi** (111 km) |
+| Subsquare, 5′ × 2.5′ | 69 × 0.766 ÷ 12 ≈ **4.4 mi** (7.1 km) | 69 ÷ 24 ≈ **2.9 mi** (4.6 km) |
+
+ARRL rounds a square to about 100 miles east to west and 70 north to south in the continental US.
+
+## How do you work out your own?
+
+Logging software or a callbook lookup usually shows it (see <Ref to="callbooks-and-lookup" />). By hand, add 180 to the longitude and 90 to the latitude so nothing is negative, then divide in stages. W1AW, ARRL's station, is at about 41.71° N, 72.73° W:
+
+| Step | Longitude | Latitude |
+|---|---|---|
+| Make positive | −72.73 + 180 = 107.27 | 41.71 + 90 = 131.71 |
+| Field: ÷ 20 and ÷ 10 | 5 → F, 7.27 left | 13 → N, 1.71 left |
+| Square: ÷ 2 and ÷ 1 | 3, 1.27 left | 1, 0.71 left |
+| Subsquare: × 12 and × 24 | 15.2 → 15 → p | 17.0 → 17 → r |
+
+Letters count from A = 0, so 5 is F and 15 is p. The result is **FN31pr**. ARRL prints the subsquare in lower case and IARU guidance in capitals; both mean the same place.
+
+Your town's coordinates are close enough for four characters. Six need a precise position, such as from a GPS receiver.
+
+## Where will you use it?
+
+- **FT8 and FT4 send it for you.** The standard messages carry your 4-character square (see <Ref to="ft8-and-ft4" />), and <Ref to="wspr" /> beacons report one too.
+- **VHF contests exchange it.** Many VHF contests score by grid, and the ARRL 10 GHz contest exchange uses the 6-character form. On HF four characters are usual; on VHF and UHF six are common. See <Ref to="contesting" /> and <Ref to="weak-signal-vhf" />.
+- **Awards count grids.** ARRL's VHF/UHF Century Club (VUCC) needs a minimum number of grids per band (see <Ref to="awards" />).
+- **On a boundary, list them all.** Logbook of the World lets one station location list up to four adjoining grids.
+
+<ExamLink groups="T8C" />
+
+<Sources items={[
+  ['ARRL: Grid Squares (checked December 2026)', 'https://www.arrl.org/grid-squares', '1° latitude by 2° longitude, about 70 × 100 miles in the continental US, W1AW in FN31, 6-character exchange in the 10 GHz contest'],
+  ['ARRL: About Grid Squares (checked December 2026)', 'https://www.arrl.org/about-grid-squares', 'a 6-character locator needs a much more precise position than a 4-character one'],
+  ['ARRL: VUCC (checked December 2026)', 'https://www.arrl.org/vucc', 'VUCC counts grid locators per band; up to four adjoining grids per LoTW station location'],
+  ['Wikipedia: Maidenhead Locator System (checked December 2026)', 'https://en.wikipedia.org/wiki/Maidenhead_Locator_System', 'longitude first, bases 18, 10 and 24, W1AW in FN31pr, capital letters, HF and VHF precision, FT8'],
+  ['USGS: How much distance does a degree, minute, and second cover on your maps? (checked December 2026)', 'https://www.usgs.gov/faqs/how-much-distance-does-a-degree-minute-and-second-cover-your-maps', 'about 69 miles per degree of latitude; longitude degrees shrink toward the poles'],
+]} />
+
+<Related to="ft8-and-ft4 weak-signal-vhf contesting callbooks-and-lookup logging-software awards" />

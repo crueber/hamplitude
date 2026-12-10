@@ -72,6 +72,7 @@ export const SECTIONS: SectionDef[] = [
         ['operating-etiquette', 'On-air etiquette', 'Listening first, calling CQ, taking turns, and being a good neighbor on the band.'],
         ['logging-and-qsl', 'Logging and QSL confirmations', 'Keeping a log, paper cards, Logbook of the World and eQSL.'],
         ['utc-for-hams', 'UTC for hams: Zulu time and clock accuracy', 'Why logs use UTC, how to convert from local time, and how to keep your clock right.', 'Hams log in UTC, also called Zulu time. Central Time is UTC−6 in standard time and UTC−5 in daylight time, so 7 PM CST is 01:00 UTC the next day.'],
+        ['maidenhead-grid-squares', 'Maidenhead grid squares', 'What a locator like FN31pr means, how to work out yours, and where you send it.', 'A Maidenhead locator like FN31pr gives longitude first: FN is a 20° × 10° field, 31 a 2° × 1° square and pr a 5′ × 2.5′ subsquare.'],
       ]),
     ],
   },
