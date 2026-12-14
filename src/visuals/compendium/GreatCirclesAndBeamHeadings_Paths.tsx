@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { C, Choice, Controls, Diagram, Ln, Readout, Slider, T, fmt } from '../kit'
 
@@ -24,13 +24,23 @@ const hd = (v: number) => (Math.round(v * 10) % 3600 === 0 ? '0.0' : v.toFixed(1
 const ns = (v: number) => (v === 0 ? '0°' : fmt(Math.abs(v), 4) + '° ' + (v < 0 ? 'S' : 'N'))
 const say = (s: string) => s.replace(/° N/g, ' degrees north').replace(/° S/g, ' degrees south').replace(/° E/g, ' degrees east').replace(/° W/g, ' degrees west').replace(/°/g, ' degrees').replace(/ mi\b/g, ' miles')
 const ew = (v: number) => (v === 0 ? '0°' : fmt(Math.abs(v), 5) + '° ' + (v < 0 ? 'W' : 'E'))
-const FX = 20, FY = 50, FW = 300, FH = 150, AX = 480, AY = 186, AR = 124
-const fx = (lon: number) => FX + ((lon + 180) / 360) * FW, fy = (lat: number) => FY + ((90 - lat) / 180) * FH
+// Phone layout (site breakpoint 640 px): the azimuthal view stacks under the flat map, and both span the full width.
+function useNarrow() {
+  const [narrow, setNarrow] = useState(false)
+  useEffect(() => {
+    const mq = matchMedia('(max-width: 640px)'), on = () => setNarrow(mq.matches)
+    on(); mq.addEventListener('change', on); return () => mq.removeEventListener('change', on)
+  }, [])
+  return narrow
+}
 
 /** A great-circle path on a flat map and on an azimuthal-equidistant map centered on home, with short- and long-path headings and distances. */
 export function GreatCirclesAndBeamHeadings_Paths() {
   const [home, setHome] = useState({ ...HOMES.av })
   const [tgt, setTgt] = useState({ ...TARGETS.tokyo })
+  const narrow = useNarrow()
+  const FX = 20, FY = narrow ? 44 : 50, FW = narrow ? 320 : 300, FH = narrow ? 160 : 150, AX = narrow ? 180 : 480, AY = narrow ? 536 : 186, AR = narrow ? 140 : 124
+  const fx = (lon: number) => FX + ((lon + 180) / 360) * FW, fy = (lat: number) => FY + ((90 - lat) / 180) * FH
   const { d, b } = greatCircle(home.lat, home.lon, tgt.lat, tgt.lon)
   const same = d < 1, anti = d > Math.PI * R - 1, pole = Math.abs(home.lat) > 89.99
   const lb = (b + 180) % 360, wrap = b + 180 >= 360, long = AROUND - d
@@ -56,9 +66,9 @@ export function GreatCirclesAndBeamHeadings_Paths() {
   const lbl = (x: number, y: number, s: string, col: string) => <T x={Math.min(Math.max(x + 8, FX + 4), FX + FW - 8 * s.length)} y={y < FY + 16 ? y + 13 : y - 11} size={12} bold color={col} stroke={C.fill} strokeWidth={3} paintOrder="stroke">{s}</T>
   return (
     <>
-      <Diagram w={640} h={340}
+      <Diagram w={narrow ? 360 : 640} h={narrow ? 720 : 340} svgRef={(el) => { if (el) el.style.minWidth = narrow ? '0px' : '' }}
         title={say(verdict ? `From ${ns(home.lat)} ${ew(home.lon)} to ${ns(tgt.lat)} ${ew(tgt.lon)}: ${verdict}.` : `From ${ns(home.lat)} ${ew(home.lon)} to ${tgt.name} at ${ns(tgt.lat)} ${ew(tgt.lon)}: short path about ${hd(b)} degrees true and ${mi(d)} miles; long path about ${hd(lb)} degrees and ${mi(long)} miles. Approximate, spherical Earth.`)}
-        caption="Approximate, spherical Earth. On the right, a straight line from home is a true heading; the rim is your antipode.">
+        caption={`Approximate, spherical Earth. ${narrow ? 'Below the flat map' : 'On the right'}, a straight line from home is a true heading; the rim is your antipode.`}>
         <T x={FX} y={24} size={13} bold color={C.muted}>Flat map: the path bends</T>
         <rect x={FX} y={FY} width={FW} height={FH} fill={C.fill} stroke={C.muted} strokeWidth={1} />
         {[-150, -120, -90, -60, -30, 0, 30, 60, 90, 120, 150].map((v) => <Ln key={'x' + v} x1={fx(v)} y1={FY} x2={fx(v)} y2={FY + FH} color={C.fill2} width={1} />)}
@@ -73,14 +83,14 @@ export function GreatCirclesAndBeamHeadings_Paths() {
         <T x={FX} y={FY + FH + 13} size={12} mono color={C.muted}>180° W</T>
         <T x={FX + FW / 2} y={FY + FH + 13} size={12} mono color={C.muted} anchor="middle">0°</T>
         <T x={FX + FW} y={FY + FH + 13} size={12} mono color={C.muted} anchor="end">180° E</T>
-        {verdict ? <T x={FX} y={250} size={13} bold color={C.resist}>{verdict.split(': ')[0]}:</T> : <T x={FX} y={250} size={12.5} color={C.muted}>haversine and initial bearing, R = 3,958.8 mi</T>}
+        {verdict ? <T x={FX} y={narrow ? 258 : 250} size={13} bold color={C.resist}>{verdict.split(': ')[0]}:</T> : <T x={FX} y={narrow ? 258 : 250} size={12.5} color={C.muted}>haversine and initial bearing, R = 3,958.8 mi</T>}
         {verdict ? <T x={FX} y={274} size={12.5} color={C.muted}>{verdict.split(': ')[1]}</T> : <>
-          <T x={FX} y={276} size={12.5} mono color={C.power}>{`long: ${hd(b)}° + 180°${wrap ? ' − 360°' : ''} = ${hd(lb)}°`}</T>
-          <T x={FX} y={300} size={12.5} mono color={C.power}>{`≈ 24,901 − ${mi(d)} ≈ ${mi(long)} mi`}</T>
+          <T x={FX} y={narrow ? 284 : 276} size={12.5} mono color={C.power}>{`long: ${hd(b)}° + 180°${wrap ? ' − 360°' : ''} = ${hd(lb)}°`}</T>
+          <T x={FX} y={narrow ? 308 : 300} size={12.5} mono color={C.power}>{`≈ 24,901 − ${mi(d)} ≈ ${mi(long)} mi`}</T>
         </>}
-        <T x={FX} y={326} size={12} color={C.muted}>Tap the flat map to move the target.</T>
-        <T x={620} y={326} size={12} color={C.muted} anchor="end">rings 5,000 mi apart</T>
-        <T x={356} y={24} size={13} bold color={C.muted}>Centered on home: true lines</T>
+        <T x={FX} y={narrow ? 334 : 326} size={12} color={C.muted}>Tap the flat map to move the target.</T>
+        <T x={narrow ? 340 : 620} y={narrow ? 706 : 326} size={12} color={C.muted} anchor="end">rings 5,000 mi apart</T>
+        <T x={narrow ? 20 : 356} y={narrow ? 372 : 24} size={13} bold color={C.muted}>Centered on home: true lines</T>
         <circle cx={AX} cy={AY} r={AR} fill={C.fill} stroke={C.muted} strokeWidth={1.5} />
         {[5000, 10000].map((m) => <circle key={m} cx={AX} cy={AY} r={ring(m)} fill="none" stroke={C.fill2} strokeWidth={1.5} strokeDasharray="4 4" />)}
         <Ln x1={AX} y1={AY - AR} x2={AX} y2={AY + AR} color={C.fill2} width={1} />
