@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react'
-import type { MouseEvent } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { C, Choice, Controls, Diagram, Ln, Readout, Slider, T, fmt } from '../kit'
 
 // Spherical Earth, mean radius R = 3,958.8 mi (6,371 km); once around is 2πR, about 24,874 mi. Approximate.
@@ -71,10 +70,9 @@ export function GreatCirclesAndBeamHeadings_Paths() {
         caption={`Approximate, spherical Earth. ${narrow ? 'Below the flat map' : 'On the right'}, a straight line from home is a true heading; the rim is your antipode.`}>
         <T x={FX} y={24} size={13} bold color={C.muted}>Flat map: the path bends</T>
         <rect x={FX} y={FY} width={FW} height={FH} fill={C.fill} stroke={C.muted} strokeWidth={1} />
-        {[-150, -120, -90, -60, -30, 0, 30, 60, 90, 120, 150].map((v) => <Ln key={'x' + v} x1={fx(v)} y1={FY} x2={fx(v)} y2={FY + FH} color={C.fill2} width={1} />)}
-        {[-60, -30, 0, 30, 60].map((v) => <Ln key={'y' + v} x1={FX} y1={fy(v)} x2={FX + FW} y2={fy(v)} color={C.fill2} width={v ? 1 : 2} />)}
-        {!same && !anti && <path d={track(0, dl - 2 * Math.PI)} fill="none" stroke={C.power} strokeWidth={2.5} strokeDasharray="6 5" />}
-        {!same && !anti && <path d={track(0, dl)} fill="none" stroke={C.signal} strokeWidth={3} strokeLinecap="round" />}
+        {[-150, -120, -90, -60, -30, 0, 30, 60, 90, 120, 150].map((v) => <Ln key={'x' + v} x1={fx(v)} y1={FY} x2={fx(v)} y2={FY + FH} color={C.fill2} width={1} />)}{[-60, -30, 0, 30, 60].map((v) => <Ln key={'y' + v} x1={FX} y1={fy(v)} x2={FX + FW} y2={fy(v)} color={C.fill2} width={v ? 1 : 2} />)}
+        {!same && !anti && !pole && <path d={track(0, dl - 2 * Math.PI)} fill="none" stroke={C.power} strokeWidth={2.5} strokeDasharray="6 5" />}
+        {!same && !anti && !pole && <path d={track(0, dl)} fill="none" stroke={C.signal} strokeWidth={3} strokeLinecap="round" />}
         <circle cx={fx(home.lon)} cy={fy(home.lat)} r={5} fill={C.ink} stroke={C.bg} strokeWidth={2} />
         <circle cx={fx(tgt.lon)} cy={fy(tgt.lat)} r={5} fill={C.signal} stroke={C.bg} strokeWidth={2} />
         {lbl(fx(home.lon), fy(home.lat), 'home', C.ink)}
@@ -88,19 +86,21 @@ export function GreatCirclesAndBeamHeadings_Paths() {
           <T x={FX} y={narrow ? 284 : 276} size={12.5} mono color={C.power}>{`long: ${hd(b)}° + 180°${wrap ? ' − 360°' : ''} = ${hd(lb)}°`}</T>
           <T x={FX} y={narrow ? 308 : 300} size={12.5} mono color={C.power}>{`≈ 24,874 − ${mi(d)} ≈ ${mi(long)} mi`}</T>
         </>}
-        <T x={FX} y={narrow ? 334 : 326} size={12} color={C.muted}>Tap the flat map to move the target.</T>
-        <T x={narrow ? 340 : 620} y={narrow ? 706 : 326} size={12} color={C.muted} anchor="end">rings 5,000 mi apart</T>
-        <T x={narrow ? 20 : 356} y={narrow ? 372 : 24} size={13} bold color={C.muted}>Centered on home: true lines</T>
+        <Ln x1={FX} y1={narrow ? 334 : 326} x2={FX + 22} y2={narrow ? 334 : 326} color={C.signal} width={3} /><T x={FX + 28} y={narrow ? 334 : 326} size={12} color={C.muted}>short path</T>
+        <Ln x1={FX + 96} y1={narrow ? 334 : 326} x2={FX + 118} y2={narrow ? 334 : 326} color={C.power} width={2.5} dash="6 5" /><T x={FX + 124} y={narrow ? 334 : 326} size={12} color={C.muted}>long path</T>
+        <T x={FX + 186} y={narrow ? 334 : 326} size={12} color={C.muted}>tap map to move target</T>
+        <T x={narrow ? 340 : 620} y={narrow ? 706 : 326} size={12} color={C.muted} anchor="end">rings 5,000 mi apart</T><T x={narrow ? 20 : 356} y={narrow ? 372 : 24} size={13} bold color={C.muted}>Centered on home: true lines</T>
         <circle cx={AX} cy={AY} r={AR} fill={C.fill} stroke={C.muted} strokeWidth={1.5} />
+        {anti && !pole && <circle cx={AX} cy={AY} r={AR} fill="none" stroke={C.signal} strokeWidth={3} />}
         {[5000, 10000].map((m) => <circle key={m} cx={AX} cy={AY} r={ring(m)} fill="none" stroke={C.fill2} strokeWidth={1.5} strokeDasharray="4 4" />)}
         <Ln x1={AX} y1={AY - AR} x2={AX} y2={AY + AR} color={C.fill2} width={1} />
         <Ln x1={AX - AR} y1={AY} x2={AX + AR} y2={AY} color={C.fill2} width={1} />
         {[['N', AX, AY - AR - 12, 'middle'], ['E', AX + AR + 8, AY, 'start'], ['S', AX, AY + AR + 13, 'middle'], ['W', AX - AR - 8, AY, 'end']].map(([s, x, y, an]) => <T key={s} x={x as number} y={y as number} size={13} bold color={C.muted} anchor={an as 'middle'}>{s}</T>)}
-        {!same && !anti && <><Ln x1={AX} y1={AY} x2={lx} y2={ly} color={C.power} width={2.5} dash="6 5" />
+        {!same && !anti && !pole && <><Ln x1={AX} y1={AY} x2={lx} y2={ly} color={C.power} width={2.5} dash="6 5" />
           <Ln x1={rx} y1={ry} x2={tx} y2={ty} color={C.power} width={2.5} dash="6 5" />
           <Ln x1={AX} y1={AY} x2={tx} y2={ty} color={C.signal} width={3} /></>}
         <circle cx={AX} cy={AY} r={5} fill={C.ink} stroke={C.bg} strokeWidth={2} />
-        {!same && <circle cx={tx} cy={ty} r={5} fill={C.signal} stroke={C.bg} strokeWidth={2} />}
+        {!same && !anti && !pole && <circle cx={tx} cy={ty} r={5} fill={C.signal} stroke={C.bg} strokeWidth={2} />}
       </Diagram>
       <Controls>
         <div><span className="ctl-label" style={{ display: 'block', marginBottom: 6 }}>Home</span>
