@@ -5,10 +5,10 @@ import { GreatCirclesAndBeamHeadings_Paths } from '@/visuals/compendium/GreatCir
 A **great circle** is any circle around the globe whose center is the Earth's center, like the equator. The shortest route between two places follows one, so that is the line to aim a beam antenna along. On a flat map the route looks bent, which is why the right heading can look wrong.
 
 <Facts items={[
-  ['Once around', 'about 24,901 mi (40,075 km)'],
+  ['Once around', 'about 24,874 mi (40,030 km), on this sphere'],
   ['Short path', 'the shorter arc of the circle'],
   ['Long-path heading', 'short-path heading + 180°'],
-  ['Long-path distance', 'about 24,901 mi − short path'],
+  ['Long-path distance', 'about 24,874 mi − short path'],
 ]} />
 
 ## Why does a flat map point you the wrong way?
@@ -27,27 +27,19 @@ From Apple Valley, MN (44.73° N, 93.22° W), with these target coordinates:
 
 | Target | Short path | Long path |
 |---|---|---|
-| Tokyo (35.68° N, 139.69° E) | 319.5°, 5,970 mi | 139.5°, 18,930 mi |
-| Moscow (55.76° N, 37.62° E) | 26.7°, 4,930 mi | 206.7°, 19,970 mi |
-| Sydney (33.87° S, 151.21° E) | 259.1°, 9,000 mi | 79.1°, 15,900 mi |
+| Tokyo (35.68° N, 139.69° E) | 319.5°, 5,970 mi | 139.5°, 18,900 mi |
+| Moscow (55.76° N, 37.62° E) | 26.7°, 4,930 mi | 206.7°, 19,950 mi |
+| Sydney (33.87° S, 151.21° E) | 259.1°, 9,000 mi | 79.1°, 15,870 mi |
 
-The long path leaves the opposite way: for Tokyo, 319.5° + 180° = **139.5°**. It covers the rest of the circle, about 24,901 − 5,970 ≈ **18,930 mi** (30,460 km). Every figure here is approximate, because a sphere can be off by up to about 0.3% from the real, slightly flattened Earth. When the long path is worth trying is a propagation question; see <Ref to="grey-line-and-long-path" />.
+The long path leaves the opposite way: for Tokyo, 319.5° + 180° = **139.5°**. It covers the rest of the circle, about 24,874 − 5,970 ≈ **18,900 mi** (30,420 km). Every figure here is approximate, because a sphere can be off by up to about 0.3% from the real, slightly flattened Earth. When the long path is worth trying is a propagation question; see <Ref to="grey-line-and-long-path" />.
 
 ## In practice
 
-- **Aim by true north.** Great-circle headings are true bearings, and a compass reads magnetic north. The difference, declination, changes with place and over time, so look yours up in NOAA's calculator (linked below); see <Ref to="rdf-basics" />.
+- **Aim by true north.** Great-circle headings are true bearings, and a compass reads magnetic north. The difference, declination, changes with place and over time, so look yours up in [NOAA's declination calculator](https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml); see <Ref to="rdf-basics" />.
 - **Calibrate the rotator to a true bearing.** Then the dial reads what the formulas give; see <Ref to="rotators" />, which also covers how much a few degrees matter.
 - **A grid square is close enough.** The center of a 4-character square is never more than about 80 mi from you, and 80 mi sideways at 5,000 mi moves the heading by about 1°; see <Ref to="maidenhead-grid-squares" />.
 - **Peak on the signal.** Once you are close, swing the beam and listen.
 
 <ExamLink groups="G2D E3B" />
-
-<Sources items={[
-  ['Wikipedia: Great-circle navigation (checked December 2026)', 'https://en.wikipedia.org/wiki/Great-circle_navigation', 'a great-circle route is the shortest distance between two points on the globe'],
-  ['Wikipedia: Azimuthal equidistant projection (checked December 2026)', 'https://en.wikipedia.org/wiki/Azimuthal_equidistant_projection', 'true distance and direction from the center point; the antipode spreads into a large circle'],
-  ['Movable Type Scripts: Calculate distance, bearing and more between latitude/longitude points (checked December 2026)', 'https://www.movable-type.co.uk/scripts/latlong.html', 'haversine distance, initial bearing, 6,371 km mean radius, spherical errors up to about 0.3%, heading changes along the path'],
-  ['Caltech IPAC Cool Cosmos: How large is Earth? (checked December 2026)', 'https://coolcosmos.ipac.caltech.edu/ask/57-How-large-is-Earth', 'about 24,901 miles (40,075 km) around the equator'],
-  ['NOAA NCEI: Magnetic Field Calculators (checked December 2026)', 'https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml', 'magnetic declination for your location and date'],
-]} />
 
 <Related to="grey-line-and-long-path rotators rdf-basics maidenhead-grid-squares yagi-uda dxing" />

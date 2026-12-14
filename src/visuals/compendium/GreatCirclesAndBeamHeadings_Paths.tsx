@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { C, Choice, Controls, Diagram, Ln, Readout, Slider, T, fmt } from '../kit'
 
-// Spherical Earth, mean radius 3,958.8 mi (6,371 km); about 24,901 mi around the equator (NASA/IPAC). Approximate.
-const R = 3958.8, AROUND = 24901, RAD = Math.PI / 180
+// Spherical Earth, mean radius R = 3,958.8 mi (6,371 km); once around is 2πR, about 24,874 mi. Approximate.
+const R = 3958.8, AROUND = 2 * Math.PI * 3958.8, RAD = Math.PI / 180
 const HOMES = { av: { name: 'Apple Valley', lat: 44.73, lon: -93.22 }, w1aw: { name: 'W1AW', lat: 41.71, lon: -72.73 } }
 const TARGETS = { tokyo: { name: 'Tokyo', lat: 35.68, lon: 139.69 }, moscow: { name: 'Moscow', lat: 55.76, lon: 37.62 }, sydney: { name: 'Sydney', lat: -33.87, lon: 151.21 } }
 type V = [number, number, number]
@@ -86,7 +86,7 @@ export function GreatCirclesAndBeamHeadings_Paths() {
         {verdict ? <T x={FX} y={narrow ? 258 : 250} size={13} bold color={C.resist}>{verdict.split(': ')[0]}:</T> : <T x={FX} y={narrow ? 258 : 250} size={12.5} color={C.muted}>haversine and initial bearing, R = 3,958.8 mi</T>}
         {verdict ? <T x={FX} y={274} size={12.5} color={C.muted}>{verdict.split(': ')[1]}</T> : <>
           <T x={FX} y={narrow ? 284 : 276} size={12.5} mono color={C.power}>{`long: ${hd(b)}° + 180°${wrap ? ' − 360°' : ''} = ${hd(lb)}°`}</T>
-          <T x={FX} y={narrow ? 308 : 300} size={12.5} mono color={C.power}>{`≈ 24,901 − ${mi(d)} ≈ ${mi(long)} mi`}</T>
+          <T x={FX} y={narrow ? 308 : 300} size={12.5} mono color={C.power}>{`≈ 24,874 − ${mi(d)} ≈ ${mi(long)} mi`}</T>
         </>}
         <T x={FX} y={narrow ? 334 : 326} size={12} color={C.muted}>Tap the flat map to move the target.</T>
         <T x={narrow ? 340 : 620} y={narrow ? 706 : 326} size={12} color={C.muted} anchor="end">rings 5,000 mi apart</T>
