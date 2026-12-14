@@ -170,7 +170,7 @@ export const SECTIONS: SectionDef[] = [
         ['pll-and-synthesizers', 'PLLs and frequency synthesizers', 'Locking a variable oscillator to a stable reference.'],
         ['power-supplies', 'Power supplies and regulators', 'Transformer, rectifier, filter, regulator; linear versus switching.'],
         ['matching-networks', 'Impedance matching networks', 'L, Pi and T networks and how they transform impedance.'],
-        ['attenuators', 'Attenuators and pads', 'Reducing signal level without upsetting the impedance.'],
+        ['attenuators', 'Attenuators and pads', 'Reducing signal level without upsetting the impedance.', 'An attenuator, or pad, cuts a signal by a fixed number of decibels. A 10 dB Pi pad for 50 ohms uses a 71.2 ohm series resistor and 96.2 ohm shunts.'],
       ]),
       sub('digital', 'Digital electronics and DSP', 'Logic, conversion and signal processing.', [
         ['logic-gates', 'Logic gates', 'AND, OR, NOT, NAND, NOR and XOR.'],

@@ -48,6 +48,11 @@ export function clip(s: string, n = 158): string {
 
 const NOINDEX = 'noindex, follow'
 
+/** Hand-written meta descriptions for compendium section hubs, by section slug. */
+const SECTION_DESCRIPTIONS: Record<string, string> = {
+  reference: 'Ham radio reference: propagation tools, spotting networks, callbooks, repeater directories, band charts, band plans, coax loss, formulas and a glossary.',
+}
+
 function breadcrumb(items: [string, string][]): object {
   return {
     '@context': 'https://schema.org',
@@ -127,7 +132,7 @@ export function seoFor(rawPath: string): Seo {
     if (!sub) {
       return {
         title: `${s.title}: ham radio compendium | ${SITE_NAME}`,
-        description: clip(`${s.blurb} ${s.subs.length} topics, ${s.subs.reduce((n, b) => n + b.articles.length, 0)} articles.`),
+        description: SECTION_DESCRIPTIONS[s.slug] ?? clip(`${s.blurb} ${s.subs.length} topics, ${s.subs.reduce((n, b) => n + b.articles.length, 0)} articles.`),
         path, type: 'website',
         jsonLd: [breadcrumb([['Home', '/'], ['Compendium', '/compendium'], [s.title, `/compendium/${s.slug}`]])],
       }
