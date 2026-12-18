@@ -61,6 +61,7 @@ export const SECTIONS: SectionDef[] = [
         ['call-signs', 'Call signs and what they mean', 'Prefixes, numbers, suffixes and how a call is assigned.'],
         ['vanity-and-special-event-calls', 'Vanity and special-event calls', 'Choosing your own call, and temporary event call signs.'],
         ['part-97-in-plain-words', 'Part 97 in plain words', 'The FCC rules every amateur operates under, organized by what you want to do.'],
+        ['sixty-meter-band', 'The 60-meter band', 'Four 100 W ERP channels, a 9.15 W ERP segment, and the dial offsets and power math that keep you within the rules.', 'The US 60 m band: four channels at 5332, 5348, 5373 and 5405 kHz with 100 W ERP, plus 5351.5 to 5366.5 kHz at 9.15 W ERP. Signals stay within 2.8 kHz.'],
         ['control-operators', 'Control operators and control points', 'Who is responsible for a station, and how remote and automatic control fit in.'],
         ['operating-abroad', 'Operating abroad', 'ITU regions, reciprocal licensing and CEPT.'],
       ]),
