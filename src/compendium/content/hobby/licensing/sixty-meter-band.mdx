@@ -2,7 +2,7 @@ import { SixtyMeterBand_BandMap } from '@/visuals/compendium/SixtyMeterBand_Band
 
 ## What it is
 
-The **60 m band** is the amateur allocation around 5.3 to 5.4 MHz. It is not one continuous band: you get four narrow channels and one 15 kHz segment, with different power limits.
+The **60 m band** is the amateur allocation around 5.3 to 5.4 MHz. It is four narrow channels and one 15 kHz segment, with different power limits.
 
 <Facts items={[
   ['100 W ERP channels', 'centered on 5332, 5348, 5373, 5405 kHz'],
@@ -13,7 +13,7 @@ The **60 m band** is the amateur allocation around 5.3 to 5.4 MHz. It is not one
 
 ## Where may you transmit on 60 m, and at what power?
 
-Only in 5351.5 to 5366.5 kHz and on the four channels, in the US (97.303(h), as of December 2026). The channels, centered on 5332, 5348, 5373 and 5405 kHz, allow **100 W ERP**. The segment allows **9.15 W ERP**. Phone, RTTY, data and CW are allowed, none wider than 2.8 kHz (97.307(f)(14)).
+Only in 5351.5 to 5366.5 kHz and on the four channels, in the US (97.303(h), as of December 2026). The four channels allow **100 W ERP**. The segment allows **9.15 W ERP**. Phone, RTTY, data and CW are allowed, none wider than 2.8 kHz; keep data and RTTY transmissions short to avoid interfering with US Government stations (97.307(f)(14)(ii)).
 
 <SixtyMeterBand_BandMap />
 
@@ -21,9 +21,9 @@ Amateurs are secondary on 60 m. They must not cause harmful interference to, and
 
 ## Why is the dial 1.5 kHz below the channel center?
 
-Because 60 m voice is **upper sideband** (<Ref to="single-sideband" />), and a USB radio's dial shows the suppressed carrier, with the voice above it. On the channels, 97.303(h) lets phone, data and RTTY set the carrier 1.5 kHz below the center, so the signal straddles the center. CW goes on the center itself.
+Because 60 m voice is upper sideband (<Ref to="single-sideband" />), and a USB dial reads the suppressed carrier. On the channels, 97.303(h) lets phone, data and RTTY set the carrier 1.5 kHz below the center, so the signal straddles the center. CW goes on the center itself. 97.303(h) also lets data and RTTY use that offset, but the ARRL band plan centers CW and digital on the channel center.
 
-| Channel center (kHz) | USB, data or RTTY dial (kHz) | CW dial (kHz) |
+| Channel center (kHz) | USB dial (kHz) | CW dial, and digital per the ARRL band plan (kHz) |
 |---|---|---|
 | 5332 | 5330.5 | 5332 |
 | 5348 | 5346.5 | 5348 |
@@ -39,16 +39,16 @@ Inside 5351.5 to 5366.5 kHz you may tune anywhere, but the whole signal must sta
 | Step | Dipole | 3 dBd antenna |
 |---|---|---|
 | Gain as a power ratio | ×1 | ×2.0 |
-| PEP allowed in the segment | **9.15 W** | 9.15 ÷ 2.0 ≈ **4.6 W** |
-| PEP allowed on a channel | **100 W** | 100 ÷ 2.0 ≈ **50 W** |
+| PEP allowed in the segment | **9.15 W** | 9.15 ÷ 2.0 ≈ 4.6 W |
+| PEP allowed on a channel | 100 W | 100 ÷ 2.0 ≈ 50 W |
 
-A dipole fed with 9.15 W ERP radiates 15 W EIRP, the same power measured against an isotropic antenna. With a non-dipole antenna, keep its gain data or your gain calculations in your station records (97.313(i)).
+A dipole at 9.15 W ERP radiates 15 W EIRP. With a non-dipole antenna, keep its gain data or your gain calculations in your station records (97.313(i)).
 
 ## In practice
 
 - **Check the limit where you transmit.** Moving from a channel into the segment drops it from 100 W ERP to 9.15 W ERP.
 - **Watch the upper edge on USB.** The voice sits above the dial.
-- **Expect company.** Secondary users give way to the primary services. Regional coverage is one reason 60 m is used; see <Ref to="nvis" />.
+- Expect company. For regional coverage, see <Ref to="nvis" />.
 - **Rules differ abroad.** See the <Ref to="amateur-band-chart">amateur band chart</Ref>, <Ref to="license-classes" /> for who may use which bands, and <Ref to="part-97-in-plain-words" /> for the wider rulebook.
 
 <Callout kind="warn" title="Not legal advice">This is a summary of 47 CFR Part 97 as of December 2026, not legal advice. Rules change, so check the current text before you transmit.</Callout>

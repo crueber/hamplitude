@@ -42,6 +42,7 @@ export function SixtyMeterBand_BandMap() {
   const whyParts = why ? why.split('; ') : []
   const whyLines = whyParts.length > 2 ? [whyParts.slice(0, 2).join('; '), ...whyParts.slice(2)] : [why]
   const dy = n && whyLines.length > 1 ? 22 : 0
+  const switchUnit = (u: 'dBd' | 'dBi') => { if (u === unit) return; setGain(Math.min(12, Math.max(-10, Math.round((gain + (u === 'dBi' ? 2.15 : -2.15)) * 20) / 20))); setUnit(u) }
   const widthText = cw ? 'CW, drawn about ' + f1(CW_DRAW) + ' kHz wide' : f1(bw) + ' kHz wide (max 2.8)'
   return (
     <>
@@ -87,7 +88,7 @@ export function SixtyMeterBand_BandMap() {
         {!cw && <Slider label="Signal width" value={bwSet} min={0.2} max={3} step={0.1} onChange={setBw} format={(v) => f1(v) + ' kHz'} color="var(--d-signal)" />}
         <Slider label="Transmitter power, PEP" value={pep} min={1} max={200} step={1} onChange={setPep} format={(v) => v + ' W'} color="var(--d-power)" />
         <Slider label="Antenna gain" value={gain} min={-10} max={12} step={0.05} onChange={setGain} format={(v) => fmt(v, 3) + ' ' + unit} color="var(--d-resist)" />
-        {grp('Gain unit', <Choice label="Gain unit" value={unit} onChange={setUnit} options={[{ value: 'dBd', label: 'dBd' }, { value: 'dBi', label: 'dBi' }]} />)}
+        {grp('Gain unit', <Choice label="Gain unit" value={unit} onChange={switchUnit} options={[{ value: 'dBd', label: 'dBd' }, { value: 'dBi', label: 'dBi' }]} />)}
         <Readout label="Dial frequency" value={f1(dial)} unit=" kHz" color="var(--d-signal)" />
         <Readout label={'ERP (limit ' + limit + ' W)'} value={pw(erp)} color={over ? 'var(--d-bad)' : 'var(--d-power)'} />
       </Controls>
