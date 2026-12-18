@@ -35,13 +35,17 @@ export function SixtyMeterBand_BandMap() {
   const W = n ? 360 : 640, X0 = n ? 16 : 30, X1 = W - X0
   const mx = (f: number) => X0 + ((f - 5326) / 84) * (X1 - X0)
   const z0 = seg ? 5349 : center - 3.5, z1 = seg ? 5369 : center + 3.5, zx = (f: number) => X0 + ((f - z0) / (z1 - z0)) * (X1 - X0)
-  const MY = n ? 62 : 52, ZT = n ? 128 : 124, ZY = ZT + (n ? 44 : 36), ZH = 34
+  const MY = n ? 62 : 52, ZT = n ? 128 : 124, ZY = ZT + (n ? 52 : 36), ZH = 34
   const sig = ok ? C.signal : C.bad
   const ticks = seg ? [5351.5, 5355, 5359, 5363, 5366.5] : [center - 3, center - 1.5, center, center + 1.5, center + 3]
+  const erpLine = 'ERP ' + fmt(pep, 4) + ' × ' + fmt(ratio, 3) + ' = ' + pw(erp) + ' (limit ' + limit + ' W)'
+  const whyParts = why ? why.split('; ') : []
+  const whyLines = whyParts.length > 2 ? [whyParts.slice(0, 2).join('; '), ...whyParts.slice(2)] : [why]
+  const dy = n && whyLines.length > 1 ? 22 : 0
   const widthText = cw ? 'CW, drawn about ' + f1(CW_DRAW) + ' kHz wide' : f1(bw) + ' kHz wide (max 2.8)'
   return (
     <>
-      <Diagram w={W} h={n ? 356 : 326} svgRef={(el) => { if (el) el.style.minWidth = n ? '0px' : '' }}
+      <Diagram w={W} h={n ? 408 + dy : 326} svgRef={(el) => { if (el) el.style.minWidth = n ? '0px' : '' }}
         title={'60 meter band: ' + (seg ? 'tuned in the 5351.5 to 5366.5 kilohertz segment, limit 9.15 watts ERP' : 'channel centered on ' + center + ' kilohertz, limit 100 watts ERP') + '. ' + MODE[mode] + ' dial ' + f1(dial) + ' kilohertz; signal from ' + f1(lo) + ' to ' + f1(hi) + ' kilohertz. ERP ' + pw(erp) + ' from ' + pep + ' watts PEP and ' + fmt(gain, 3) + ' ' + unit + '. ' + (ok ? 'Within the limits.' : 'Not within the limits: ' + why + '.')}
         caption="Dial frequencies in kHz. USB and data are drawn from the dial upward; CW is drawn as a narrow signal on the dial. Shaded channel blocks are 2.8 kHz wide, drawn for scale. Rules as of December 2026.">
         <T x={X0} y={20} size={13} bold color={C.muted}>The 60 m band, 5330.5 to 5406.4 kHz</T>
@@ -54,7 +58,7 @@ export function SixtyMeterBand_BandMap() {
         <Ln x1={mx(dial)} y1={MY - 14} x2={mx(dial)} y2={MY + 14} color={C.ink} width={2} />
         <T x={X0} y={MY + 26} size={12} color={C.good}>green: 100 W ERP channels</T>
         <T x={X1} y={MY + 26} size={12} anchor="end" color={C.resist}>amber: 9.15 W ERP segment</T>
-        <T x={X0} y={ZT} size={13} bold color={seg ? C.resist : C.good}>{seg ? '9.15 W ERP segment, zoomed in' : 'Channel ' + center + ' kHz, zoomed in'}</T>
+        <T x={X0} y={n ? ZT - 10 : ZT} size={13} bold color={seg ? C.resist : C.good}>{seg ? '9.15 W ERP segment, zoomed in' : 'Channel ' + center + ' kHz, zoomed in'}</T>
         {seg ? <>
           <rect x={X0} y={ZY - ZH / 2} width={zx(SEG[0]) - X0} height={ZH} fill={C.fill} /><rect x={zx(SEG[1])} y={ZY - ZH / 2} width={X1 - zx(SEG[1])} height={ZH} fill={C.fill} />
           <rect x={zx(SEG[0])} y={ZY - ZH / 2} width={zx(SEG[1]) - zx(SEG[0])} height={ZH} fill={C.resist} fillOpacity={0.14} />
@@ -70,9 +74,11 @@ export function SixtyMeterBand_BandMap() {
         <Ln x1={X0} y1={ZY + ZH / 2 + 30} x2={X1} y2={ZY + ZH / 2 + 30} color={C.muted} width={1.2} />
         {ticks.map((f) => <g key={f}><Ln x1={zx(f)} y1={ZY + ZH / 2 + 30} x2={zx(f)} y2={ZY + ZH / 2 + 35} color={C.muted} width={1.2} />
           <T x={zx(f)} y={ZY + ZH / 2 + 44} size={12} mono anchor="middle" color={C.muted}>{seg ? f2(f) : f1(f)}</T></g>)}
-        <T x={X0} y={n ? 290 : 272} size={13} bold color={ok ? C.good : C.bad}>{ok ? 'Within the 60 m limits' : 'Outside the limits: ' + why}</T>
-        <T x={X0} y={n ? 312 : 294} size={12.5} color={C.muted}>{'signal ' + f1(lo) + ' to ' + f1(hi) + ' kHz, ' + widthText}</T>
-        <T x={X0} y={n ? 334 : 314} size={12.5} mono color={over ? C.bad : C.ink}>{'ERP ' + fmt(pep, 4) + ' × ' + fmt(ratio, 3) + ' = ' + pw(erp) + ' (limit ' + limit + ' W); EIRP ' + pw(eirp)}</T>
+        <T x={X0} y={n ? 298 : 272} size={13} bold color={ok ? C.good : C.bad}>{ok ? 'Within the 60 m limits' : n ? 'Outside the limits:' : 'Outside the limits: ' + why}</T>
+        {n && !ok && whyLines.map((w, i) => <T key={w} x={X0} y={320 + 22 * i} size={13} bold color={C.bad}>{w}</T>)}
+        <T x={X0} y={n ? 342 + dy : 294} size={12.5} color={C.muted}>{'signal ' + f1(lo) + ' to ' + f1(hi) + ' kHz, ' + (n && cw ? 'CW, about ' + f1(CW_DRAW) + ' kHz wide' : widthText)}</T>
+        <T x={X0} y={n ? 364 + dy : 314} size={12.5} mono color={over ? C.bad : C.ink}>{n ? erpLine : erpLine + '; EIRP ' + pw(eirp)}</T>
+        {n && <T x={X0} y={386 + dy} size={12.5} mono color={C.muted}>{'EIRP ' + pw(eirp)}</T>}
       </Diagram>
       <Controls>
         {grp('Where', <Choice label="Where" value={place} onChange={setPlace} options={PLACES.map((p) => ({ value: p, label: p === 'seg' ? '5351.5–5366.5 kHz' : p }))} />)}
