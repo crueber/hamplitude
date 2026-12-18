@@ -34,8 +34,8 @@ export function SixtyMeterBand_BandMap() {
   const why = [wide && 'wider than 2.8 kHz', outLo && 'crosses 5351.5 kHz', outHi && 'crosses 5366.5 kHz', over && 'over ' + limit + ' W ERP'].filter(Boolean).join('; ')
   const W = n ? 360 : 640, X0 = n ? 16 : 30, X1 = W - X0
   const mx = (f: number) => X0 + ((f - 5326) / 84) * (X1 - X0)
-  const z0 = seg ? 5349 : center - 3.5, z1 = seg ? 5369 : center + 3.5, zx = (f: number) => X0 + ((f - z0) / (z1 - z0)) * (X1 - X0)
-  const MY = n ? 62 : 52, ZT = n ? 128 : 124, ZY = ZT + (n ? 52 : 36), ZH = 34
+  const z0 = seg ? 5349 : center - 3.5, z1 = seg ? 5370.5 : center + 3.5, zx = (f: number) => X0 + ((f - z0) / (z1 - z0)) * (X1 - X0)
+  const MY = n ? 62 : 60, ZT = n ? 128 : 124, ZY = ZT + (n ? 52 : 36), ZH = 34
   const sig = ok ? C.signal : C.bad
   const ticks = seg ? [5351.5, 5355, 5359, 5363, 5366.5] : [center - 3, center - 1.5, center, center + 1.5, center + 3]
   const erpLine = 'ERP ' + fmt(pep, 4) + ' × ' + fmt(ratio, 3) + ' = ' + pw(erp) + ' (limit ' + limit + ' W)'
@@ -47,11 +47,11 @@ export function SixtyMeterBand_BandMap() {
     <>
       <Diagram w={W} h={n ? 408 + dy : 326} svgRef={(el) => { if (el) el.style.minWidth = n ? '0px' : '' }}
         title={'60 meter band: ' + (seg ? 'tuned in the 5351.5 to 5366.5 kilohertz segment, limit 9.15 watts ERP' : 'channel centered on ' + center + ' kilohertz, limit 100 watts ERP') + '. ' + MODE[mode] + ' dial ' + f1(dial) + ' kilohertz; signal from ' + f1(lo) + ' to ' + f1(hi) + ' kilohertz. ERP ' + pw(erp) + ' from ' + pep + ' watts PEP and ' + fmt(gain, 3) + ' ' + unit + '. ' + (ok ? 'Within the limits.' : 'Not within the limits: ' + why + '.')}
-        caption="Dial frequencies in kHz. USB and data are drawn from the dial upward; CW is drawn as a narrow signal on the dial. Shaded channel blocks are 2.8 kHz wide, drawn for scale. Rules as of December 2026.">
-        <T x={X0} y={20} size={13} bold color={C.muted}>The 60 m band, 5330.5 to 5406.4 kHz</T>
+        caption="Frequencies in kHz. USB and data are drawn upward from the dial. Shaded channels span center −1.5 to +1.3 kHz.">
+        <T x={X0} y={n ? 20 : 13} size={13} bold color={C.muted}>The 60 m band, 5330.5 to 5406.4 kHz</T>
         <rect x={mx(5330.5)} y={MY - 12} width={mx(5406.4) - mx(5330.5)} height={24} fill={C.fill} stroke={C.muted} strokeWidth={1} />
         {CENTERS.map((c) => <g key={c}>
-          <rect x={mx(c - 1.4)} y={MY - 12} width={mx(c + 1.4) - mx(c - 1.4)} height={24} fill={C.good} fillOpacity={String(c) === place ? 0.55 : 0.22} stroke={C.good} strokeWidth={String(c) === place ? 2.5 : 1.2} />
+          <rect x={mx(c - 1.5)} y={MY - 12} width={mx(c + 1.3) - mx(c - 1.5)} height={24} fill={C.good} fillOpacity={String(c) === place ? 0.55 : 0.22} stroke={C.good} strokeWidth={String(c) === place ? 2.5 : 1.2} />
           <T x={mx(c)} y={MY - 22} size={12} mono anchor="middle" bold={String(c) === place} color={String(c) === place ? C.ink : C.muted}>{n && String(c) !== place ? '' : c}</T></g>)}
         <rect x={mx(SEG[0])} y={MY - 12} width={mx(SEG[1]) - mx(SEG[0])} height={24} fill={C.resist} fillOpacity={seg ? 0.55 : 0.22} stroke={C.resist} strokeWidth={seg ? 2.5 : 1.2} />
         {(!n || seg) && <T x={mx(5359)} y={MY - 22} size={12} mono anchor="middle" bold={seg} color={seg ? C.ink : C.muted}>5351.5–5366.5</T>}
@@ -64,7 +64,7 @@ export function SixtyMeterBand_BandMap() {
           <rect x={zx(SEG[0])} y={ZY - ZH / 2} width={zx(SEG[1]) - zx(SEG[0])} height={ZH} fill={C.resist} fillOpacity={0.14} />
           {[SEG[0], SEG[1]].map((e) => <Ln key={e} x1={zx(e)} y1={ZY - ZH / 2 - 8} x2={zx(e)} y2={ZY + ZH / 2 + 8} color={C.resist} width={2.5} />)}
         </> : <>
-          <rect x={zx(center - 1.4)} y={ZY - ZH / 2} width={zx(center + 1.4) - zx(center - 1.4)} height={ZH} fill={C.good} fillOpacity={0.14} />
+          <rect x={zx(center - 1.5)} y={ZY - ZH / 2} width={zx(center + 1.3) - zx(center - 1.5)} height={ZH} fill={C.good} fillOpacity={0.14} />
           <Ln x1={zx(center)} y1={ZY - ZH / 2 - 8} x2={zx(center)} y2={ZY + ZH / 2 + 8} color={C.muted} width={1.5} dash="4 4" />
           <T x={zx(center)} y={ZY - ZH / 2 - 16} size={12} anchor="middle" color={C.muted}>center {center}</T>
         </>}
