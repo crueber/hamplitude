@@ -15,7 +15,7 @@ A **software-defined radio (SDR)** receiver digitizes a whole slice of spectrum 
 
 <SdrListening_Window />
 
-A traditional receiver hears one signal at a time. An SDR hears a whole **window** at once, and its width is set by how fast the converter samples. The software turns the window into a spectrum and a scrolling **waterfall** where each signal is a bright trace, then demodulates whichever one you pick. Moving the center frequency slides the window, and you can record the whole window to listen to later. The signal chain behind this is in <Ref to="direct-conversion-and-sdr" />.
+A traditional receiver hears one signal at a time. An SDR hears a whole **window** at once, and its width is set by how fast the converter samples. The software turns the window into a spectrum and a scrolling **waterfall** where each signal is a bright trace (see <Ref to="reading-a-waterfall" />), then demodulates whichever one you pick. Moving the center frequency slides the window, and you can record the whole window to listen to later. The signal chain behind this is in <Ref to="direct-conversion-and-sdr" />.
 
 Seeing everything is the big advantage: you notice a signal you were not tuned to, spot interference, and watch the band open and close. The cost is **detail**: a wide window shows less of each signal.
 

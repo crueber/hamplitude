@@ -1,0 +1,45 @@
+import { ReadingAWaterfall_Modes } from '@/visuals/compendium/ReadingAWaterfall_Modes'
+
+## What it is
+
+A **waterfall** is a picture of the radio spectrum that scrolls as time passes. Frequency runs across, time runs down, and brightness or color shows strength, so each signal leaves a trace whose width and pattern reveal its mode. Many displays add a spectrum scope above it, which plots strength against frequency for this instant.
+
+<Facts items={[
+  ['Across', 'frequency'],
+  ['Down', 'time, newest usually at the top'],
+  ['Brightness or color', 'signal strength'],
+  ['Spectrum scope', 'strength now, as height'],
+]} />
+
+## How do common modes look on a waterfall?
+
+By width and pattern: narrow or wide, steady or broken, one trace or two. Digital-mode software usually shows audio frequency across the receiver's passband.
+
+<ReadingAWaterfall_Modes />
+
+Switch modes in the drawing. CW is a single tone switched on and off (<Ref to="what-is-cw" />), so it draws a thin line broken into dots and dashes. SSB voice fills a ragged band about 2.4 to 3 kHz wide (<Ref to="ssb-voice" />), and its bright patches move with the syllables. RTTY alternates between two tones, so it draws two narrow traces, usually 170 Hz apart (<Ref to="rtty" />). FT8 sends one of eight tones at a time and occupies about 50 Hz, so each station is a narrow block that lasts most of a 15-second slot, and stations answering each other alternate slots (<Ref to="ft8-and-ft4" />).
+
+| Signal | Trace on the waterfall | Width |
+|---|---|---|
+| CW | one thin line, broken by keying | about 150 Hz |
+| SSB voice | one ragged band | about 2.4 to 3 kHz |
+| RTTY | two narrow traces, mark and space | 170 Hz apart |
+| PSK31 | one thin, steady line | about 31 Hz |
+| FT8 | narrow blocks in 15-second slots | about 50 Hz |
+
+On a wide span, a narrow signal shrinks to a line. PSK31 (<Ref to="psk31" />) is thinner than CW, but on a wide span the two can look alike.
+
+## What do vertical lines beside a signal mean?
+
+Lines on either side of a data or RTTY signal mean it is **overmodulated**: the transmitter is being driven too hard, often by too much audio. Set the drawing to Overdriven: RTTY grows evenly spaced copies of its two tones, FT8 grows copies of each block, and SSB spreads into ragged skirts. The cure is to turn the audio level down until the radio's ALC barely moves, as <Ref to="digital-mode-software" /> explains.
+
+## In practice
+
+- **Look back in time.** A trace that stopped a moment ago marks a frequency where a station was active, and a gap that stays empty is a clear spot to call CQ.
+- **Set the span to the job.** A wide span shows who is on the band; a narrow one shows the detail that tells modes apart.
+- **Adjust the floor and colors.** If the noise floor is set too high, weak traces disappear; if it is too low, noise looks like signals.
+- **Expect differences between displays.** Colors, scroll direction and speed vary between programs and radios, so check the axes first. For the displays themselves, see <Ref to="sdr-listening" /> and <Ref to="sdr-transceivers" />.
+
+<ExamLink groups="G8C" />
+
+<Related to="sdr-listening digital-mode-software ft8-and-ft4 sdr-transceivers rtty what-is-cw dsp-basics" />

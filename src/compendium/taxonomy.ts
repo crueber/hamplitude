@@ -431,6 +431,7 @@ export const SECTIONS: SectionDef[] = [
       sub('experimenting', 'Experimenting and technology', 'Where radio meets computing.', [
         ['aredn-mesh', 'AREDN and mesh networks', 'High-speed data on amateur spectrum.'],
         ['sdr-listening', 'SDR listening', 'RTL-SDR and software radios as receivers.'],
+        ['reading-a-waterfall', 'Reading a waterfall', 'How to tell CW, SSB, RTTY and FT8 apart on a spectrum display, and how to spot an overdriven signal.', 'A waterfall shows frequency across, time down, strength as brightness. CW is a thin keyed line, RTTY two traces 170 Hz apart; side lines show overdrive.'],
         ['websdr-and-kiwisdr', 'WebSDR and KiwiSDR: hearing your own signal', 'How to hear your own signal on a browser receiver, and why a nearby one may be silent.', 'Hear your own HF signal on a WebSDR or KiwiSDR from any browser. KiwiSDR receivers tune up to 30 MHz; one inside your skip zone often hears nothing.'],
         ['raspberry-pi-and-arduino', 'Raspberry Pi and Arduino projects', 'Computing for radio.'],
         ['remote-operation', 'Remote stations', 'Operating a station over the internet.'],
