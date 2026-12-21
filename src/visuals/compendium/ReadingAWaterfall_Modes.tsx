@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { C, Choice, Controls, Diagram, Ln, T } from '../kit'
 type Mode = 'cw' | 'ssb' | 'rtty' | 'ft8'
 const MODES: { id: Mode; label: string }[] = [{ id: 'cw', label: 'CW' }, { id: 'ssb', label: 'SSB' }, { id: 'rtty', label: 'RTTY' }, { id: 'ft8', label: 'FT8' }]
-// Illustrative drawing of one station's signal in the audio passband, 0 to 3000 Hz. Widths follow the site's mode pages:
+// Illustrative drawing of one station's signal in the audio passband, 0 to 3500 Hz. Widths follow the site's mode pages:
 // CW a thin keyed line, SSB voice about 2.4 to 3 kHz, RTTY mark and space 170 Hz apart, FT8 8 tones spanning about 50 Hz.
 const INFO: Record<Mode, { name: string; look: string[]; spot: string }> = {
   cw: { name: 'CW', look: ['A thin line that breaks into', 'dots and dashes as it is keyed.'], spot: 'Clean CW: one thin trace with keying gaps' },
@@ -10,8 +10,9 @@ const INFO: Record<Mode, { name: string; look: string[]; spot: string }> = {
   rtty: { name: 'RTTY', look: ['Two narrow traces, mark and space,', '170 Hz apart, swapping as bits change.'], spot: 'Clean RTTY: two traces 170 Hz apart' },
   ft8: { name: 'FT8', look: ['Narrow blocks about 50 Hz wide in', '15-second slots, staggered by station.'], spot: 'Clean FT8: narrow 15-second blocks, staggered' },
 }
-const OVER: Record<Mode, string> = { cw: 'Overdriven: extra lines beside the signal', ssb: 'Overdriven: SSB spreads into ragged skirts', rtty: 'Overdriven: extra lines beside the signal', ft8: 'Overdriven: extra lines beside the signal' }
+const OVER: Record<Mode, string> = { cw: 'Overdriven: key clicks smear beside each pulse', ssb: 'Overdriven: SSB spreads into ragged skirts', rtty: 'Overdriven: extra lines beside the signal', ft8: 'Overdriven: extra lines beside the signal' }
 const SPAN = 3500, ROWS = 36
+const KEY = [0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0]
 const hash = (a: number, b: number) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s) }
 // Deterministic ±1 wobble so speech looks ragged rather than a solid block.
 const wob = (r: number, k: number) => (hash(r, k) - 0.5) * 2
@@ -20,12 +21,15 @@ const wob = (r: number, k: number) => (hash(r, k) - 0.5) * 2
 function level(m: Mode, f: number, r: number, over: boolean): number {
   let v = 0
   if (m === 'cw') {
-    const on = [1, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1][r] === 1
+    // "CQ" in Morse, read top to bottom: dash 3 rows, dot 1, 1-row gaps within a letter, 3-row gaps between letters.
+    const on = KEY[r] === 1
     const d = Math.abs(f - 700)
     if (on) v = d < 22 ? 0.95 : d < 50 ? 0.45 : 0
-    if (over && on) for (const k of [1, 2, 3]) if (Math.abs(d - 110 * k) < 14) v = Math.max(v, 0.55 - 0.1 * k)
+    // Key clicks: a broadband smear across the row where the key goes down or comes up.
+    const edge = on && (r === 0 || KEY[r - 1] === 0 || r === ROWS - 1 || KEY[r + 1] === 0)
+    if (over && edge && d >= 50) v = Math.max(v, 0.5 * Math.exp(-(d - 50) / 260) * (0.7 + 0.3 * hash(Math.round(f / 30), r)))
   } else if (m === 'ssb') {
-    // USB voice above the 1000 Hz dial: talk, a pause, talk again.
+    // SSB voice drawn from about 590 to 3050 Hz: talk, a pause, talk again.
     const talk = !(r >= 14 && r <= 17)
     const lo = 590 + 40 * wob(r, 1), hi = 3050 + 90 * wob(r, 2)
     const env = 0.52 + 0.1 * Math.sin((f - 500) / 330) + 0.06 * wob(Math.floor(f / 130), r)
@@ -62,13 +66,13 @@ function level(m: Mode, f: number, r: number, over: boolean): number {
   return v
 }
 const grp = (label: string, node: ReactNode) => <div><span className="ctl-label" style={{ display: 'block', marginBottom: 6 }}>{label}</span>{node}</div>
-/** An illustrative spectrum and waterfall of one station in CW, SSB, RTTY or FT8, with an overdrive switch that adds lines beside the signal. */
+/** An illustrative spectrum and waterfall of CW, SSB and RTTY signals, and of three FT8 stations, with an overdrive switch that adds lines beside the signal. */
 export function ReadingAWaterfall_Modes() {
   const [mode, setMode] = useState<Mode>('rtty'), [drive, setDrive] = useState<'clean' | 'over'>('clean')
   const over = drive === 'over', info = INFO[mode]
   const W = 640, X0 = 64, X1 = W - 24, PW = X1 - X0
   const fx = (f: number) => X0 + (f / SPAN) * PW
-  const ST = 40, SB = 104, WT = SB + 10, RH = 4.8, WH = ROWS * RH, WB = WT + WH
+  const ST = 36, SB = 98, WT = SB + 8, RH = 4.4, WH = ROWS * RH, WB = WT + WH
   const COLS = 224, cwpx = PW / COLS
   const lv = (c: number, r: number) => { const f = ((c + 0.5) / COLS) * SPAN; return Math.min(1, 0.05 + 0.09 * hash(c, r) + level(mode, f, r, over)) }
   const spec = Array.from({ length: COLS }, (_, c) => `${(X0 + (c + 0.5) * cwpx).toFixed(1)},${(SB - lv(c, 0) * (SB - ST)).toFixed(1)}`).join(' ')
@@ -76,10 +80,10 @@ export function ReadingAWaterfall_Modes() {
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) cells.push(<rect key={r * COLS + c} x={(X0 + c * cwpx).toFixed(1)} y={(WT + r * RH).toFixed(1)} width={(cwpx + 0.3).toFixed(1)} height={(RH + 0.3).toFixed(1)} fill={C.signal} fillOpacity={lv(c, r).toFixed(2)} />)
   const ticks = [0, 500, 1000, 1500, 2000, 2500, 3000, 3500]
   const status = over ? OVER[mode] : info.spot
-  const lookY = WB + 34, stY = lookY + 26
+  const lookY = WB + 32, stY = lookY + 24
   return (
     <>
-      <Diagram w={W} h={stY + 16}
+      <Diagram w={W} h={stY + 12}
         title={`Illustrative spectrum and waterfall of a ${info.name} signal${over ? ', overdriven: extra lines appear on either side of the signal' : ''}. Frequency runs across from 0 to 3500 hertz, time runs down the waterfall with the newest line at the top, and brighter color means a stronger signal. ${info.look.join(' ')}`}
         caption="Illustrative drawing, not a live receiver. Frequency across, time down, brighter means stronger.">
         <T x={X0} y={18} size={13} bold color={C.muted}>Spectrum: strength right now</T>
