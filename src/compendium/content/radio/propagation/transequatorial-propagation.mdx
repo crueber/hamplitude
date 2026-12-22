@@ -1,0 +1,48 @@
+import { TransequatorialPropagation_Path } from '@/visuals/compendium/TransequatorialPropagation_Path'
+
+## What it is
+
+**Transequatorial propagation** (TEP) carries signals between stations on opposite sides of the **geomagnetic equator**, along a path that runs roughly north-south across it. It can open 10 m, 6 m and sometimes 2 m over thousands of miles.
+
+<Facts items={[
+  ['Path', 'roughly north-south, across the geomagnetic equator'],
+  ['Typical span', 'about 2,000 to 3,000 miles'],
+  ['Longest span', 'about 5,000 miles'],
+  ['Best season', 'near the equinoxes, at high sunspot numbers'],
+]} />
+
+## Why the geomagnetic equator, and not the geographic one?
+
+Because TEP depends on Earth's magnetic field, whose axis is tilted from the spin axis. The two equators can lie up to about 12° apart. At American longitudes the geomagnetic equator runs south of the geographic one, and at Asian longitudes it runs north.
+
+The cause is the **equatorial ionization anomaly**: crests of high electron density in the F region, roughly 10° to 20° magnetic latitude on either side of the magnetic equator. Electric and magnetic fields lift electrons over the magnetic equator, and they slide down the field lines to either side, building the crests through the afternoon.
+
+## How does the signal cross the equator?
+
+It goes from one crest to the other, with no ground reflection in between. Skipping that bounce, and passing through the absorbing D layer only twice, helps keep signals strong. The crests also tilt slightly toward the equator, so the ray meets them at a shallow angle and can return at higher frequencies than an ordinary F2 path allows.
+
+<TransequatorialPropagation_Path />
+
+| | Afternoon TEP | Evening TEP |
+|---|---|---|
+| Local time | late afternoon to early evening | about 1900 to 2300 |
+| Frequencies | 10 m and 6 m, up to about 60 MHz | reaches 144 MHz (2 m), rarely 432 MHz |
+| Signal | strong, with moderate multipath | rapid flutter and deep fading |
+| Modes | SSB voice works | CW and narrow modes work better |
+
+Evening TEP is tied to equatorial spread F, when the nighttime F region breaks into bubbles of lower density. It can support much higher frequencies, at the cost of flutter that can make SSB unreadable.
+
+## How is TEP different from other openings?
+
+Ordinary <Ref to="skywave-and-skip">skywave</Ref> returns to the ground after each hop, and each bounce costs signal. <Ref to="sporadic-e" /> comes from thin patches in the E region and peaks in summer, while TEP depends on the F region and peaks near the equinoxes. The <Ref to="grey-line-and-long-path">gray line</Ref> follows the day-night boundary, not the magnetic equator. Like F2 openings on <Ref to="six-meters" />, TEP favors an active Sun; see <Ref to="solar-cycle-and-indices" /> and <Ref to="ionosphere-layers" />.
+
+## In practice
+
+- **Know the classic paths.** The best-known routes run from the Caribbean to southern South America, from southern Europe to southern Africa, and from Australia and New Zealand to Japan.
+- **It need not be due north-south.** Paths somewhat off magnetic north-south can still work.
+- **Watch the clock and the calendar.** Listen in the late afternoon and evening near the equinoxes, especially when solar activity is high.
+- **Match the mode to the hour.** Try SSB on 10 m and 6 m in the afternoon; later, use CW or a narrow digital mode if the signal flutters.
+
+<ExamLink groups="E3B" />
+
+<Related to="six-meters sporadic-e ionosphere-layers skywave-and-skip solar-cycle-and-indices grey-line-and-long-path" />

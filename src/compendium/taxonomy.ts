@@ -99,6 +99,7 @@ export const SECTIONS: SectionDef[] = [
         ['solar-cycle-and-indices', 'The solar cycle and propagation indices', 'Sunspots, solar flux, and the A and K indices.'],
         ['grey-line-and-long-path', 'Gray line and long path', 'Dawn-and-dusk enhancement, and signals that go the long way around.'],
         ['great-circles-and-beam-headings', 'Great circles and beam headings', 'Why the shortest path bends on a flat map, and how to work out short-path and long-path headings.', 'From Minnesota, the short path to Tokyo leaves at about 320°, northwest over Alaska. The long path is 180° away and about 24,874 mi minus the short path.'],
+        ['transequatorial-propagation', 'Transequatorial propagation', 'North-south paths across the geomagnetic equator that open 10 m, 6 m and sometimes 2 m.', 'TEP links stations across the geomagnetic equator, typically 2,000 to 3,000 miles apart. Afternoon TEP reaches 6 m; evening TEP may reach 2 m.'],
         ['sporadic-e', 'Sporadic E', 'Short-lived patches of ionization that open VHF over long distances.'],
         ['tropospheric-propagation', 'Tropospheric ducting and scatter', 'Weather that bends VHF and UHF well past the horizon.'],
         ['meteor-scatter', 'Meteor scatter', 'Bouncing signals off ionized meteor trails.'],
