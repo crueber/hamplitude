@@ -8,17 +8,18 @@ import { EXAMS_DEK, FEATURE_BLURB, LEAD, LEAD_BOLD, TAGLINE, useLandingData } fr
 import '@/styles/home.css'
 import { classHref } from '@/lib/href'
 
-/* The featured article's diagram is the one shared, interactive visual the site already has for it.
+/* The featured article's diagram is the interactive visual from that article.
    Lazy so the home bundle stays light; the prerender waits for it, so the static HTML includes the diagram. */
-const IonosphereBounce = lazy(() => import('@/visuals/shared/IonosphereBounce').then((m) => ({ default: m.IonosphereBounce })))
+const TransequatorialPropagation_Path = lazy(() => import('@/visuals/compendium/TransequatorialPropagation_Path').then((m) => ({ default: m.TransequatorialPropagation_Path })))
 
 /** Static stand-in while the interactive diagram loads. */
 function DiagramFallback() {
   return (
-    <svg viewBox="0 0 640 300" style={{ display: 'block', width: '100%', height: 'auto' }} role="img" aria-label="HF signal reflecting off the ionosphere">
-      <rect x="20" y="50" width="600" height="56" rx="10" fill="none" stroke="var(--d-muted)" strokeDasharray="5 5" />
-      <rect x="20" y="252" width="600" height="34" rx="8" fill="var(--d-fill)" stroke="var(--d-muted)" />
-      <polyline points="110,230 320,82 530,230" fill="none" stroke="var(--d-good)" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 7" />
+    <svg viewBox="0 0 640 336" style={{ display: 'block', width: '100%', height: 'auto' }} role="img" aria-label="Transequatorial path crossing the geomagnetic equator from one ionization crest to the other">
+      <path d="M0,200 Q320,170 640,200 L640,336 L0,336 Z" fill="var(--d-fill)" stroke="var(--d-muted)" strokeWidth="2" />
+      <ellipse cx="232" cy="142" rx="42" ry="18" fill="none" stroke="var(--d-muted)" strokeDasharray="5 4" />
+      <ellipse cx="408" cy="142" rx="42" ry="18" fill="none" stroke="var(--d-muted)" strokeDasharray="5 4" />
+      <path d="M84,178 Q212,152 232,142 L408,142 Q428,152 556,178" fill="none" stroke="var(--d-good)" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 7" />
     </svg>
   )
 }
@@ -26,7 +27,7 @@ function DiagramFallback() {
 function FeatureDiagram() {
   return (
     <Suspense fallback={<DiagramFallback />}>
-      <IonosphereBounce />
+      <TransequatorialPropagation_Path />
     </Suspense>
   )
 }

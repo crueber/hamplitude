@@ -4,7 +4,7 @@ import { useStore } from '@/lib/store'
 import { licenseStats, pct } from '@/lib/stats'
 import { SECTIONS, articleHref, getArticle, getSub, sectionArticleCount } from '@/compendium/taxonomy'
 
-export const FEATURE_PATH = 'radio/propagation/ionosphere-layers'
+export const FEATURE_PATH = 'radio/propagation/transequatorial-propagation'
 export const COLLECTION = { section: 'activities', sub: 'repeater-setup' }
 const COLLECTION_PICKS = [
   'activities/repeater-setup/repeater-roadmap',
@@ -19,7 +19,7 @@ export const LEAD_BOLD = 'Everything an operator should understand.'
 export const LEAD =
   'Hundreds of pages that break down ham radio concepts. Each concept is related with pictures and interactive widgets that help you deeply understand how they work, so you can get the most out of your practice!'
 export const FEATURE_BLURB =
-  'The reason HF reaches across oceans and VHF does not. Flip the diagram to see the same signal at two frequencies: one comes back down, the other leaves for good.'
+  'Why 6-meter and 2-meter signals can cross the geomagnetic equator without ever touching the ground in between. Flip the diagram between the afternoon and evening paths to see how each opening differs.'
 export const EXAMS_DEK =
   'The exam lessons teach the same ideas in the order the official question pools ask them, with practice questions and a full mock exam. Every compendium article points to the lessons that cover it.'
 
