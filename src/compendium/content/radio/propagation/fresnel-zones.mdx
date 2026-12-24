@@ -1,0 +1,42 @@
+import { FresnelZones_Clearance } from '@/visuals/compendium/FresnelZones_Clearance'
+
+## What it is
+
+The **first Fresnel zone** is the football-shaped space around the direct line between two antennas. Any path that bounces or bends off its outer edge travels half a wavelength farther than the direct path. Waves that arrive by the longer route can be out of phase with the direct wave, so an obstacle that pokes into the zone causes diffraction loss and partial cancellation rather than a sharp shadow, even when the two antennas can still see each other.
+
+<Facts items={[
+  ['Shape', 'an ellipsoid with the antennas at its two ends'],
+  ['Edge', 'paths half a wavelength longer than the direct one'],
+  ['Midpoint radius', '½ × √(λ × D)'],
+  ['Rule of thumb', 'keep 60% of the first zone clear'],
+]} />
+
+## Why do lower frequencies need more clearance?
+
+Because the zone grows with the square root of the wavelength. At the middle of a path of length D, the first-zone radius is ½ × √(λ × D), or about 8.66 × √(D in km ÷ f in GHz) meters. A longer path widens it too, but only with the square root of distance. Halving the frequency, or making the path four times as long, makes the zone about 1.4 times wider.
+
+| Band, 5 km path | Midpoint radius | 60% of it |
+|---|---|---|
+| 146 MHz (2 m) | 50.7 m (166 ft) | 30.4 m (100 ft) |
+| 446 MHz (70 cm) | 29.0 m (95 ft) | 17.4 m (57 ft) |
+| 915 MHz (33 cm) | 20.2 m (66 ft) | 12.1 m (40 ft) |
+| 2.4 GHz (13 cm) | 12.5 m (41 ft) | 7.5 m (25 ft) |
+| 5.8 GHz (6 cm) | 8.0 m (26 ft) | 4.8 m (16 ft) |
+
+## How much clearance is enough?
+
+Keep at least **60% of the first Fresnel zone** clear of obstacles. ITU-R P.526 treats a path as line of sight, with negligible diffraction loss, once the clearance reaches 60% of the first-zone radius. When an obstacle just touches the line of sight, a knife-edge obstacle costs about **6 dB**, leaving about a quarter of the power. If it rises above the line, the loss grows quickly.
+
+<FresnelZones_Clearance />
+
+Try the sliders: raise the obstacle until the status changes, then switch frequencies to see how much sooner a lower band runs into trouble.
+
+## In practice
+
+- **Count the Earth's bulge.** Over a long path the curve of the Earth rises into the zone. With the usual 4/3-Earth allowance, the bulge at the middle of a path D km long is about D² ÷ 68 meters: about 0.4 m on a 5 km path, but about 5.9 m on 20 km.
+- **Watch for real obstacles.** Trees and foliage absorb and scatter, roofs and ridge lips block, and a ridge lip close to one end can matter even when the middle of the path looks clear.
+- **Fix the clearance, not the power.** Raise either antenna, move an antenna off a ridge lip, or, where the hardware allows, move to a higher band with a thinner zone. More power cannot buy back a blocked path; see <Ref to="line-of-sight" />.
+
+<ExamLink groups="E9A" />
+
+<Related to="line-of-sight microwaves aredn-mesh repeater-coverage-and-antennas frequency-and-wavelength tropospheric-propagation" />

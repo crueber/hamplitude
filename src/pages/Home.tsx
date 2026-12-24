@@ -8,18 +8,20 @@ import { EXAMS_DEK, FEATURE_BLURB, LEAD, LEAD_BOLD, TAGLINE, useLandingData } fr
 import '@/styles/home.css'
 import { classHref } from '@/lib/href'
 
-/* The featured article's diagram is the interactive visual from that article.
+/* The featured article's diagram is the one shared, interactive visual the site already has for it.
    Lazy so the home bundle stays light; the prerender waits for it, so the static HTML includes the diagram. */
-const TransequatorialPropagation_Path = lazy(() => import('@/visuals/compendium/TransequatorialPropagation_Path').then((m) => ({ default: m.TransequatorialPropagation_Path })))
+const FresnelZones_Clearance = lazy(() => import('@/visuals/compendium/FresnelZones_Clearance').then((m) => ({ default: m.FresnelZones_Clearance })))
 
 /** Static stand-in while the interactive diagram loads. */
 function DiagramFallback() {
   return (
-    <svg viewBox="0 0 640 336" style={{ display: 'block', width: '100%', height: 'auto' }} role="img" aria-label="Transequatorial path crossing the geomagnetic equator from one ionization crest to the other">
-      <path d="M0,200 Q320,170 640,200 L640,336 L0,336 Z" fill="var(--d-fill)" stroke="var(--d-muted)" strokeWidth="2" />
-      <ellipse cx="232" cy="142" rx="42" ry="18" fill="none" stroke="var(--d-muted)" strokeDasharray="5 4" />
-      <ellipse cx="408" cy="142" rx="42" ry="18" fill="none" stroke="var(--d-muted)" strokeDasharray="5 4" />
-      <path d="M84,178 Q212,152 232,142 L408,142 Q428,152 556,178" fill="none" stroke="var(--d-good)" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 7" />
+    <svg viewBox="0 0 640 348" style={{ display: 'block', width: '100%', height: 'auto' }} role="img" aria-label="First Fresnel zone around a line-of-sight path, with an obstacle below it">
+      <ellipse cx="320" cy="118" rx="260" ry="34" fill="var(--d-signal)" fillOpacity="0.12" stroke="var(--d-signal)" strokeWidth="2" />
+      <line x1="60" y1="118" x2="580" y2="118" stroke="var(--d-ink)" strokeWidth="2" strokeDasharray="6 4" />
+      <line x1="60" y1="228" x2="580" y2="228" stroke="var(--d-muted)" strokeWidth="2" />
+      <line x1="60" y1="228" x2="60" y2="118" stroke="var(--d-ink)" strokeWidth="5" />
+      <line x1="580" y1="228" x2="580" y2="118" stroke="var(--d-ink)" strokeWidth="5" />
+      <rect x="307" y="174" width="26" height="54" rx="3" fill="var(--d-resist)" fillOpacity="0.55" stroke="var(--d-resist)" strokeWidth="2" />
     </svg>
   )
 }
@@ -27,7 +29,7 @@ function DiagramFallback() {
 function FeatureDiagram() {
   return (
     <Suspense fallback={<DiagramFallback />}>
-      <TransequatorialPropagation_Path />
+      <FresnelZones_Clearance />
     </Suspense>
   )
 }

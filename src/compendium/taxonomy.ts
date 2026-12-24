@@ -92,6 +92,7 @@ export const SECTIONS: SectionDef[] = [
       sub('propagation', 'How signals travel', 'Why a signal reaches across town, the world, or nowhere at all.', [
         ['ground-wave', 'Ground wave and surface wave', 'Low-frequency signals that follow the curve of the Earth.'],
         ['line-of-sight', 'Line of sight and the radio horizon', 'Why VHF and UHF reach about as far as you can see, and a little further.'],
+        ['fresnel-zones', 'Fresnel zones', 'Why a line-of-sight path needs clear space around the direct ray, and how much.', 'The first Fresnel zone is the football-shaped space around a direct radio path. Keep 60% of it clear; grazing line of sight costs about 6 dB.'],
         ['ionosphere-layers', 'The ionosphere', 'The D, E and F layers: what they are and what they do to radio waves.'],
         ['skywave-and-skip', 'Skywave, hops and the skip zone', 'How HF signals return to Earth hundreds or thousands of miles away.'],
         ['muf-and-luf', 'MUF, LUF and the best frequency', 'The highest and lowest usable frequencies for a path.'],

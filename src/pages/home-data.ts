@@ -6,7 +6,7 @@ import { SECTIONS, articleHref, getArticle, getSub, sectionArticleCount } from '
 
 // Home page shows a featured article OR a featured collection, never both.
 // A featured article wins: the collection is only shown when FEATURE_PATH is null.
-export const FEATURE_PATH: string | null = 'radio/propagation/transequatorial-propagation'
+export const FEATURE_PATH: string | null = 'radio/propagation/fresnel-zones'
 export const COLLECTION: { section: string; sub: string } | null = null
 const COLLECTION_PICKS: string[] = []
 
@@ -15,7 +15,7 @@ export const LEAD_BOLD = 'Everything an operator should understand.'
 export const LEAD =
   'Hundreds of pages that break down ham radio concepts. Each concept is related with pictures and interactive widgets that help you deeply understand how they work, so you can get the most out of your practice!'
 export const FEATURE_BLURB =
-  'Why 6-meter and 2-meter signals can cross the geomagnetic equator without ever touching the ground in between. Flip the diagram between the afternoon and evening paths to see how each opening differs.'
+  'Seeing the other antenna is not enough: the space around the direct path has to stay clear too. Move the obstacle in the widget and change frequency to see how much of the first Fresnel zone a path needs.'
 export const EXAMS_DEK =
   'The exam lessons teach the same ideas in the order the official question pools ask them, with practice questions and a full mock exam. Every compendium article points to the lessons that cover it.'
 

@@ -26,6 +26,7 @@
  "radio/waves/noise-and-snr": "1613tlq",
  "radio/propagation/ground-wave": "ui7v8z",
  "radio/propagation/line-of-sight": "mrp9i9",
+ "radio/propagation/fresnel-zones": "irzokf",
  "radio/propagation/ionosphere-layers": "1fk4am2",
  "radio/propagation/skywave-and-skip": "174g0sd",
  "radio/propagation/muf-and-luf": "3s16hi",
