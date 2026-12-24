@@ -109,22 +109,6 @@ export function Home() {
         <div className="hm-panels" ref={panelsRef}>
           {/* ───── explore ───── */}
           <div role="tabpanel" id="hm-panel-explore" aria-labelledby="hm-tab-explore" className="hm-panel" hidden={tab !== 'explore'}>
-            <section className="hm-block" aria-labelledby="hm-index-title">
-              <p className="hm-label">Compendium</p>
-              <h2 className="hm-h2 hm-sr" id="hm-index-title">Compendium sections</h2>
-              <ol className="hm-tiles" aria-label="Compendium sections">
-                {sections.map((s) => (
-                  <li key={s.slug}>
-                    <Link to={articleHref(s.slug)} className="hm-tile">
-                      <span className="hm-tile-ico"><SectionIcon name={s.icon} size={22} /></span>
-                      <span className="hm-tile-name">{s.title}</span>
-                      <span className="hm-tile-n">{s.count} articles</span>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            </section>
-
             {feature && (
               <article className="hm-block hm-feature" aria-labelledby="hm-feature-title">
                 <div className="hm-feature-copy">
@@ -160,6 +144,22 @@ export function Home() {
                 </div>
               </section>
             )}
+
+            <section className="hm-block" aria-labelledby="hm-index-title">
+              <p className="hm-label">Compendium</p>
+              <h2 className="hm-h2 hm-sr" id="hm-index-title">Compendium sections</h2>
+              <ol className="hm-tiles" aria-label="Compendium sections">
+                {sections.map((s) => (
+                  <li key={s.slug}>
+                    <Link to={articleHref(s.slug)} className="hm-tile">
+                      <span className="hm-tile-ico"><SectionIcon name={s.icon} size={22} /></span>
+                      <span className="hm-tile-name">{s.title}</span>
+                      <span className="hm-tile-n">{s.count} articles</span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </section>
           </div>
 
           {/* ───── exam study guides ───── */}

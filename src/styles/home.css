@@ -147,6 +147,10 @@
   border-top: 1px solid var(--line-strong);
 }
 
+/* the featured article now leads the explore panel: drop the top margin it carried when it followed the tiles,
+   so it starts where the first block under the tabs always started */
+#hm-panel-explore > .hm-feature:first-child { margin-top: 0; }
+
 /* the live diagram must fit its card at any width: scroll inside the card rather than clip */
 .hm-feature-vis { overflow-x: auto; }
 
