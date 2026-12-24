@@ -4,15 +4,11 @@ import { useStore } from '@/lib/store'
 import { licenseStats, pct } from '@/lib/stats'
 import { SECTIONS, articleHref, getArticle, getSub, sectionArticleCount } from '@/compendium/taxonomy'
 
-export const FEATURE_PATH = 'radio/propagation/transequatorial-propagation'
-export const COLLECTION = { section: 'activities', sub: 'repeater-setup' }
-const COLLECTION_PICKS = [
-  'activities/repeater-setup/repeater-roadmap',
-  'activities/repeater-setup/planning-a-repeater',
-  'activities/repeater-setup/repeater-frequency-coordination',
-  'activities/repeater-setup/fcc-rules-for-repeaters',
-  'activities/repeater-setup/repeater-hardware-and-duplexers',
-]
+// Home page shows a featured article OR a featured collection, never both.
+// A featured article wins: the collection is only shown when FEATURE_PATH is null.
+export const FEATURE_PATH: string | null = 'radio/propagation/transequatorial-propagation'
+export const COLLECTION: { section: string; sub: string } | null = null
+const COLLECTION_PICKS: string[] = []
 
 export const TAGLINE = { a: "Don't memorize ham radio.", b: 'Understand it.' }
 export const LEAD_BOLD = 'Everything an operator should understand.'
@@ -28,9 +24,9 @@ export const fmtDate = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDate
 /** Everything the landing page shows, resolved once. */
 export function useLandingData() {
   const cards = useStore((s) => s.cards)
-  const feature = getArticle(FEATURE_PATH)
-  const collSub = getSub(COLLECTION.section, COLLECTION.sub)
-  const collPicks = COLLECTION_PICKS.flatMap((p) => { const a = getArticle(p); return a ? [{ path: p, a }] : [] })
+  const feature = FEATURE_PATH ? getArticle(FEATURE_PATH) : undefined
+  const collSub = !feature && COLLECTION ? getSub(COLLECTION.section, COLLECTION.sub) : undefined
+  const collPicks = collSub ? COLLECTION_PICKS.flatMap((p) => { const a = getArticle(p); return a ? [{ path: p, a }] : [] }) : []
   const sections = SECTIONS.filter((s) => !s.adjacent).map((s) => ({ ...s, count: sectionArticleCount(s) }))
   const licenses = LICENSES.map((l) => {
     const p = POOLS[l]
@@ -43,8 +39,8 @@ export function useLandingData() {
     }
   })
   return {
-    feature, featureHref: articleHref(FEATURE_PATH),
-    collSub, collHref: articleHref(`${COLLECTION.section}/${COLLECTION.sub}`), collPicks: collPicks.map(({ path, a }) => ({ href: articleHref(path), title: a.title, summary: a.summary })),
+    feature, featureHref: FEATURE_PATH ? articleHref(FEATURE_PATH) : '',
+    collSub, collHref: COLLECTION ? articleHref(`${COLLECTION.section}/${COLLECTION.sub}`) : '', collPicks: collPicks.map(({ path, a }) => ({ href: articleHref(path), title: a.title, summary: a.summary })),
     sections, licenses,
   }
 }
