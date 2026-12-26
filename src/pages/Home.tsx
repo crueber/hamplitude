@@ -10,18 +10,18 @@ import { classHref } from '@/lib/href'
 
 /* The featured article's diagram is the one shared, interactive visual the site already has for it.
    Lazy so the home bundle stays light; the prerender waits for it, so the static HTML includes the diagram. */
-const FresnelZones_Clearance = lazy(() => import('@/visuals/compendium/FresnelZones_Clearance').then((m) => ({ default: m.FresnelZones_Clearance })))
+const WarcBands_Explorer = lazy(() => import('@/visuals/compendium/WarcBands_Explorer').then((m) => ({ default: m.WarcBands_Explorer })))
 
 /** Static stand-in while the interactive diagram loads. */
 function DiagramFallback() {
   return (
-    <svg viewBox="0 0 640 348" style={{ display: 'block', width: '100%', height: 'auto' }} role="img" aria-label="First Fresnel zone around a line-of-sight path, with an obstacle below it">
-      <ellipse cx="320" cy="118" rx="260" ry="34" fill="var(--d-signal)" fillOpacity="0.12" stroke="var(--d-signal)" strokeWidth="2" />
-      <line x1="60" y1="118" x2="580" y2="118" stroke="var(--d-ink)" strokeWidth="2" strokeDasharray="6 4" />
-      <line x1="60" y1="228" x2="580" y2="228" stroke="var(--d-muted)" strokeWidth="2" />
-      <line x1="60" y1="228" x2="60" y2="118" stroke="var(--d-ink)" strokeWidth="5" />
-      <line x1="580" y1="228" x2="580" y2="118" stroke="var(--d-ink)" strokeWidth="5" />
-      <rect x="307" y="174" width="26" height="54" rx="3" fill="var(--d-resist)" fillOpacity="0.55" stroke="var(--d-resist)" strokeWidth="2" />
+    <svg viewBox="0 0 640 372" style={{ display: 'block', width: '100%', height: 'auto' }} role="img" aria-label="WARC bands on the HF spectrum, with frequency segments and operating limits">
+      <path d="M24,78 H616" fill="none" stroke="var(--d-muted)" strokeWidth="1.5" />
+      {[129, 317, 477].map((x) => <circle key={x} cx={x} cy="78" r="6" fill="var(--d-signal)" />)}
+      <rect x="24" y="153" width="249" height="46" rx="5" fill="var(--d-fill)" stroke="var(--d-signal)" strokeWidth="2" />
+      <rect x="273" y="153" width="343" height="46" rx="5" fill="var(--d-fill)" stroke="var(--d-resist)" strokeWidth="2" />
+      {[24, 225, 426].map((x) => <rect key={x} x={x} y="236" width="190" height="62" rx="10" fill="var(--d-fill)" />)}
+      <path d="M396,350 H496 M516,350 H616" fill="none" stroke="var(--d-signal)" strokeWidth="3" />
     </svg>
   )
 }
@@ -29,7 +29,7 @@ function DiagramFallback() {
 function FeatureDiagram() {
   return (
     <Suspense fallback={<DiagramFallback />}>
-      <FresnelZones_Clearance />
+      <WarcBands_Explorer />
     </Suspense>
   )
 }

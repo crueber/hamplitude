@@ -1,0 +1,52 @@
+import { WarcBands_Explorer } from '@/visuals/compendium/WarcBands_Explorer'
+
+## What it is
+
+The **WARC bands** are three narrow HF amateur bands: 30 m, 17 m and 12 m. They sit in the gaps between 40 m, 20 m, 15 m and 10 m, and most major HF contests leave them alone. They were allocated at the 1979 World Administrative Radio Conference (WARC-79) in Geneva.
+
+<Facts items={[
+  ['30 m width', '50 kHz'],
+  ['17 m and 12 m width', '100 kHz each'],
+  ['US license', 'General or higher'],
+  ['Contest convention', 'voluntary, from the IARU'],
+]} />
+
+## What can you transmit on each WARC band?
+
+In the US, General and Amateur Extra licensees have the same full privileges on all three bands, with no Extra-only segments (97.301(b), (d), as of December 2026). Advanced licensees have the same access (97.301(c)).
+
+<WarcBands_Explorer />
+
+Switch between the three bands to compare their segments and limits.
+
+On 17 m and 12 m, the lower segment allows CW, RTTY and data. The upper segment allows phone, image and CW (97.305(a), (c)). Both bands are primary amateur allocations (97.301, 97.303), and the maximum power is 1,500 W **PEP** (peak envelope power) (97.313(b)).
+
+Use upper sideband (USB) for voice on 17 m and 12 m. USB on these bands is an amateur convention, as on 20 m, 15 m and 10 m, not a Part 97 regulation; see <Ref to="band-plans">band plans</Ref>.
+
+## Why is 30 meters different?
+
+Thirty meters bridges 40 m and 20 m, but allows only CW, RTTY and data: no phone or image transmissions (97.305(a), (c)). Its power limit is **200 W PEP** (97.313(c)(1)).
+
+On 30 m, amateurs are **secondary** to the fixed services of other nations, which communicate between fixed locations. You must not cause them harmful interference, and you must accept interference from them. If you cause harmful interference, make whatever adjustments are needed, including stopping your transmission (97.303(j)). The <Ref to="sixty-meter-band">60 m band</Ref> is another secondary allocation.
+
+## In practice
+
+- **Try them on contest weekends.** Major HF <Ref to="contesting">contests</Ref> avoid all three bands under a voluntary convention of the International Amateur Radio Union (IARU), the worldwide federation of national amateur radio societies. These narrow bands remain available for ordinary conversations and long-distance contacts.
+- **Try the band in between.** If 40 m and 20 m are not working, try 30 m for CW or data. If 15 m is quiet, try 17 m; 12 m typically works best during the day when the Sun is active. See <Ref to="muf-and-luf">MUF and LUF</Ref>.
+- **Check your antenna.** Older tribanders, beams built for 20 m, 15 m and 10 m, often skip the WARC bands, as do many <Ref to="multiband-dipoles">fan dipoles</Ref>. A separate <Ref to="half-wave-dipole">half-wave dipole</Ref> at 18.118 MHz is 468 ÷ 18.118 ≈ **25.8 ft** (7.9 m); at 24.940 MHz it is about 18.8 ft (5.7 m).
+- **Lower your power for 30 m.** Check the transmitter setting whenever you change to that band.
+- **Leave room at the upper edge.** A USB signal lies above the dial frequency, so keep the dial a few kilohertz below 18.168 or 24.990 MHz (97.307(b)).
+
+<Callout kind="warn" title="Plain words, not legal advice">This summary of the US rules is in plain words, not legal advice. Rules change, so check the current text of Part 97; other countries differ.</Callout>
+
+<ExamLink groups="G1A G1C G2A E2C" />
+
+<Sources items={[
+  ['47 CFR 97.301: Authorized frequency bands', 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-D/section-97.301', 'paragraphs (b), (c) and (d): 30 m, 17 m and 12 m for Extra, Advanced and General'],
+  ['47 CFR 97.303: Frequency sharing requirements', 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-D/section-97.303', 'paragraph (j): 30 m secondary to fixed stations of other nations'],
+  ['47 CFR 97.305: Authorized emission types', 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-D/section-97.305', 'paragraphs (a) and (c): CW anywhere authorized; 30 m RTTY and data; 17 m and 12 m RTTY and data below the split, phone and image above'],
+  ['47 CFR 97.307: Emission standards', 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-D/section-97.307', 'paragraph (b): emissions from modulation must stay inside the band or segment'],
+  ['47 CFR 97.313: Transmitter power standards', 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-D/section-97.313', 'paragraph (b): 1.5 kW PEP; (c)(1): 200 W PEP on 10.10-10.15 MHz'],
+]} />
+
+<Related to="amateur-band-chart band-plans contesting sixty-meter-band multiband-dipoles ten-meters-for-technicians" />
