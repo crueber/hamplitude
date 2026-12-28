@@ -9,9 +9,8 @@ const FREQS = [
   { f: 5.8, label: '5.8 GHz' },
 ]
 const C0 = 299792458 // speed of light, m/s
-const XL = 60, XR = 580, RAY = 118, BASE = 228, MAXPX = 66 // drawing: antennas at XL/XR, direct ray at RAY, flat ground at BASE
+const XL = 60, XR = 580, RAY = 118, MAXBASE = 228, TOP = 34 // drawing: antennas at XL/XR, direct ray at RAY, ground no lower than MAXBASE, nothing above TOP
 const FT = 3.28084
-const MINR = 22 // px: the zone is drawn at least this tall at mid-path so it stays visible on short microwave paths
 const minus = (s: string) => s.replace('-', '−')
 
 /** Path profile with the first Fresnel zone and its 60% clearance envelope around the direct ray, plus one obstacle whose position and height set the clearance and the status. */
@@ -27,22 +26,23 @@ export function FresnelZones_Clearance() {
   const frac = clear / rObs // clearance as a share of the first-zone radius there
   const state = frac >= 0.6 ? 'clear' : frac > 0 ? 'encroached' : 'grazing'
   const col = state === 'clear' ? C.good : state === 'encroached' ? C.resist : C.bad
-  const status = state === 'clear' ? 'Clear (≥60%)' : state === 'encroached' ? 'Encroached (<60%)' : 'Grazing / blocked (~6+ dB loss)'
-  const kFit = Math.min(MAXPX / Math.max(r1mid, 60 - oh, oh), (BASE - RAY) / r1mid) // px per meter: fits the zone, the clearance and the obstacle
-  const k = Math.max(kFit, Math.min(MINR / r1mid, (BASE - 34) / Math.max(oh, 1))) // never let the minimum zone size push a tall obstacle up into the title
+  const status = state === 'clear' ? 'Clear (≥60%)' : state === 'encroached' ? 'Encroached (<60%)' : clear === 0 ? 'Grazing (~6 dB loss)' : 'Blocked (~6+ dB loss)'
+  // px per meter, one vertical scale for the zone, the obstacle and the 60 m antennas: the ground stays at or above MAXBASE, and the zone top and a tall obstacle stay below TOP
+  const k = Math.min((MAXBASE - RAY) / 60, (RAY - TOP) / Math.max(r1mid, oh - 60))
+  const BASE = RAY + 60 * k // ground: exactly 60 m below the ray on the same scale
   const sx = (km: number) => XL + ((XR - XL) * km) / D
   const ell = (s: number) => Array.from({ length: 81 }, (_, i) => { const u = i / 80; return `${i ? 'L' : 'M'}${(XL + (XR - XL) * u).toFixed(1)},${(RAY - s * k * r1mid * 2 * Math.sqrt(u * (1 - u))).toFixed(1)}` })
   const zone = [...ell(1), ...ell(-1).reverse().map((p) => p.replace('M', 'L'))].join(' ') + ' Z'
   const inner = [...ell(0.6), ...ell(-0.6).reverse().map((p) => p.replace('M', 'L'))].join(' ') + ' Z'
-  const ox = sx(d1), oy = BASE - oh * k, below = RAY + r1mid * k
+  const ox = sx(d1), oy = RAY + clear * k, below = RAY + r1mid * k
   const m = (v: number) => `${minus(fmt(v, 3))} m`
   const mf = (v: number) => `${minus(fmt(v, 3))} m (${minus(String(Math.round(v * FT)))} ft)`
   const fl = FREQS.find((q) => q.f === f)!.label
   const pct = Math.round(frac * 100)
   const u = (ox - XL) / (XR - XL), zEdge = RAY + k * r1mid * 2 * Math.sqrt(u * (1 - u)) // bottom edge of the zone at the obstacle
   const labLeft = ox > 440
-  let labSide = oy > zEdge + 4 && oy > RAY + 14
-  let labX = labSide ? (labLeft ? ox - 19 : ox + 19) : ox, labY = labSide ? (oy + BASE) / 2 : Math.min(oy, 2 * RAY - zEdge) - 16
+  let labSide = oh === 0 || (oy > zEdge + 4 && oy > RAY + 14)
+  let labX = labSide ? (labLeft ? ox - 19 : ox + 19) : ox, labY = oh === 0 ? BASE - 8 : labSide ? (oy + BASE) / 2 : Math.min(oy, 2 * RAY - zEdge) - 16 // a flat obstacle: label beside the dot, just above the ground line
   if (!labSide && labY < 34) { labSide = true; labX = labLeft ? ox - 19 : ox + 19; labY = Math.max(oy + 26, 42) } // a tall obstacle near the top: put the label beside it instead of off the top
   return (
     <>
@@ -66,8 +66,8 @@ export function FresnelZones_Clearance() {
         <rect x={20} y={252} width={600} height={86} rx={10} fill={C.fill} stroke={C.muted} strokeWidth={1.5} />
         <T x={36} y={271} size={13} bold color={C.signal}>First Fresnel zone at midpoint</T>
         <T x={36} y={290} size={13} mono>{mf(r1mid)}</T>
-        <T x={36} y={311} size={13} bold color={C.good}>60% clearance needed</T>
-        <T x={36} y={329} size={13} mono>{mf(0.6 * r1mid)}</T>
+        <T x={36} y={311} size={13} bold color={C.good}>60% needed at obstacle</T>
+        <T x={36} y={329} size={13} mono>{mf(0.6 * rObs)}</T>
         <T x={330} y={271} size={13} bold color={C.resist}>Clearance at the obstacle</T>
         <T x={330} y={290} size={13} mono>{pct > 999 ? `${mf(clear)}, far below the zone` : `${mf(clear)}, ${minus(String(pct))}% of the zone`}</T>
         <T x={330} y={311} size={13} bold color={C.muted}>Status</T>
